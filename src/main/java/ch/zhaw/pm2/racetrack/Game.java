@@ -13,6 +13,9 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  */
 public class Game implements GameSpecification {
     public static final int NO_WINNER = -1;
+    private List<Car> cars;
+    private Car currentCar;
+
 
     /**
      * Return the index of the current active car.
@@ -21,8 +24,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getCurrentCarIndex() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return cars.indexOf(currentCar);
     }
 
     /**
@@ -105,10 +107,14 @@ public class Game implements GameSpecification {
      */
     @Override
     public void switchToNextActiveCar() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
-    }
 
+        if (getCurrentCarIndex() + 1 > cars.size()) {
+            currentCar = cars.get(0);
+        } else {
+            currentCar = cars.get(getCurrentCarIndex() + 1);
+        }
+    }
+    
     /**
      * Returns all of the grid positions in the path between two positions, for use in determining line of sight.
      * Determine the 'pixels/positions' on a raster/grid using Bresenham's line algorithm.
