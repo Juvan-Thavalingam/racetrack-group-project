@@ -139,4 +139,12 @@ public class Car implements CarSpecification {
     public MoveStrategy getMoveStrategy() {
         return this.moveStrategy;
     }
+
+    /**
+     * Get current position of the car.
+     * @return PositionVector
+     */
+    public PositionVector getPosition() {
+        return position;
+    }
 }
