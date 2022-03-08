@@ -34,8 +34,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return cars.get(carIndex).getCarID();
     }
 
     /**
@@ -114,7 +113,7 @@ public class Game implements GameSpecification {
             currentCar = cars.get(getCurrentCarIndex() + 1);
         }
     }
-    
+
     /**
      * Returns all of the grid positions in the path between two positions, for use in determining line of sight.
      * Determine the 'pixels/positions' on a raster/grid using Bresenham's line algorithm.
