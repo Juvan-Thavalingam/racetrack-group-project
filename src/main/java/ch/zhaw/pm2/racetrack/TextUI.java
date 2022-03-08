@@ -32,7 +32,21 @@ public class TextUI {
     private void initializeTerminal() {
         terminalProperties = textTerminal.getProperties();
         terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
-        //textTerminal.setBookmark("EmptyScreen");
+        textTerminal.setBookmark("EmptyScreen");
+    }
+
+    public void printWelcome() {
+        textTerminal.println("Welcome to RaceTrack.");
+    }
+
+    public void endTextTerminal() {
+        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
+
+        if (endIt) {
+            textIO.dispose();
+        } else {
+            endTextTerminal();
+        }
     }
 
 
