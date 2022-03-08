@@ -62,8 +62,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getCurrentVelocity();
     }
 
     /**
