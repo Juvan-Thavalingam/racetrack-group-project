@@ -6,9 +6,7 @@ import org.beryx.textio.TextTerminal;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ConsoleApp {
     private TextUI textUI;
@@ -45,7 +43,16 @@ public class ConsoleApp {
 
          }
     private String selectTrack() {
-    //Todo
+        List<String> availableTracks = getFilesFromSpecificFolder(new File("tracks"));
         return null;
     }
+
+    private List<String> getFilesFromSpecificFolder(File folder) {
+        if (folder.exists()) {
+            String[] fileName = folder.list();
+            return new ArrayList<>(Arrays.asList(fileName));
+        }
+        return new ArrayList<>();
+    }
+
 }
