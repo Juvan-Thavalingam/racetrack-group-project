@@ -54,6 +54,7 @@ import java.io.FileNotFoundException;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
+    private ConsoleApp consoleApp;
 
     // TODO: Add necessary variables
 
@@ -113,8 +114,10 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        if(consoleApp.getCarList().size() > carIndex + 1){
+            throw new UnsupportedOperationException();
+        }
+        return consoleApp.getCarList().get(carIndex);
     }
 
     /**
