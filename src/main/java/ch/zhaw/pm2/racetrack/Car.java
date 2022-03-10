@@ -147,4 +147,12 @@ public class Car implements CarSpecification {
     public PositionVector getPosition() {
         return position;
     }
+
+    /**
+     * Get current velocity of the car.
+     * @return PositionVector
+     */
+    public PositionVector getCurrentVelocity() {
+        return velocity;
+    }
 }

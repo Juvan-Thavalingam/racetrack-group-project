@@ -2,6 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
@@ -62,8 +63,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getCurrentVelocity();
     }
 
     /**
@@ -150,4 +150,84 @@ public class Game implements GameSpecification {
         // TODO: implementation
         throw new UnsupportedOperationException();
     }
+
+    /**
+     * This method detect the affected PositionVectors.
+     * @param startPosition start PositionVector
+     * @param endPosition end PositionVector
+     * @return list of affected PositionVectors
+     */
+    public List<PositionVector> printBresenhamPath(PositionVector startPosition, PositionVector endPosition) {
+
+        List<PositionVector> vectorList = new ArrayList<>();
+
+        // Use Bresenham's algorithm to determine positions.
+        // Relative Distance (x & y axis) between end- and starting position
+        int diffX = endPosition.getX() - startPosition.getX();
+        int diffY = endPosition.getY() - startPosition.getY();
+
+        // Absolute distance (x & y axis) between end- and starting position
+        int distX = Math.abs(diffX);
+        int distY = Math.abs(diffY);
+
+        // Direction of vector on x & y axis (-1: to left/down, 0: none, +1 : to right/up)
+        int dirX = Integer.signum(diffX);
+        int dirY = Integer.signum(diffY);
+
+        // Determine which axis is the fast direction and set parallel/diagonal step values
+        int parallelStepX, parallelStepY;
+        int diagonalStepX, diagonalStepY;
+        int distanceSlowAxis, distanceFastAxis;
+
+        if (distX > distY) {
+            // x axis is the 'fast' direction
+            parallelStepX = dirX; parallelStepY = 0; // parallel step only moves in x direction
+            diagonalStepX = dirX; diagonalStepY = dirY; // diagonal step moves in both directions
+            distanceSlowAxis = distY;
+            distanceFastAxis = distX;
+
+        } else {
+            // y axis is the 'fast' direction
+            parallelStepX = 0; parallelStepY = dirY; // parallel step only moves in y direction
+            diagonalStepX = dirX; diagonalStepY = dirY; // diagonal step moves in both directions
+            distanceSlowAxis = distX;
+            distanceFastAxis = distY;
+
+        }
+
+        // initialize path loop
+        int x = startPosition.getX();
+        int y = startPosition.getY();
+        int error = distanceFastAxis/2; // set to half distance to get a good starting value
+
+        // Print starting position (add to the list)
+        vectorList.add(startPosition);
+
+        // path loop:
+        // by default step parallel to the fast axis.
+        // if error value gets negative take a diagonal step
+        // this happens approximately every (distanceFastAxis / distanceSlowAxis) steps
+        for (int step = 0; step < distanceFastAxis; step++) {
+            error -= distanceSlowAxis; // update error value
+
+            if (error < 0) {
+                error += distanceFastAxis; // correct error value to be positive again
+
+                // step into slow direction; diagonal step
+                x += diagonalStepX;
+                y += diagonalStepY;
+
+            } else {
+                // step into fast direction; parallel step
+                x += parallelStepX;
+                y += parallelStepY;
+            }
+
+            // Print position (add to the list)
+            vectorList.add(new PositionVector(x, y));
+        }
+
+        return vectorList;
+    }
+
 }
