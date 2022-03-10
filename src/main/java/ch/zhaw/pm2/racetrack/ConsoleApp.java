@@ -47,8 +47,20 @@ public class ConsoleApp {
         return null;
     }
 
-    List<String> availableMoves = getMoves();
-    String selectedMove = textUI.chooseStrategy(car, availableMoves);
+    private void selectStrategy(Car car) {
+        Config.StrategyType strategy = Config.StrategyType.NOTHING;
+
+        List<String> availableMoves = getMoves();
+        String selectedMove = textUI.chooseStrategy(car, availableMoves);
+
+        if (selectedMove.equals("Do Nothing")) {
+            strategy = Config.StrategyType.DO_NOT_MOVE;
+        } else if (selectedMove.equals("Move list")) {
+            strategy = Config.StrategyType.MOVE_LIST;
+        } else if (selectedMove.equals("User input")) {
+            strategy = Config.StrategyType.USER;
+        }
+    }
 
     private List<String> getMoves() {
         return new ArrayList<>(Arrays.asList("Do Nothing", "Move list", "User input", "Follow path"));
