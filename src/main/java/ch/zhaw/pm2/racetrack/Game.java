@@ -13,6 +13,17 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  */
 public class Game implements GameSpecification {
     public static final int NO_WINNER = -1;
+    private List<Car> carList;
+    private Car currentCar;
+
+
+    /**
+     * This method adds a car to the carList.
+     * @param car specifies the car
+     */
+    public void addCar(Car car){
+        carList.add(car);
+    }
 
     /**
      * Return the index of the current active car.
@@ -21,8 +32,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getCurrentCarIndex() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.indexOf(currentCar);
     }
 
     /**
@@ -32,8 +42,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getCarID();
     }
 
     /**
@@ -43,8 +52,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarPosition(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getPosition();
     }
 
     /**
@@ -105,8 +113,12 @@ public class Game implements GameSpecification {
      */
     @Override
     public void switchToNextActiveCar() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        if (getCurrentCarIndex() + 1 == carList.size()) {
+            currentCar = carList.get(0);
+        } else {
+            currentCar = carList.get(getCurrentCarIndex() + 1);
+        }
     }
 
     /**
