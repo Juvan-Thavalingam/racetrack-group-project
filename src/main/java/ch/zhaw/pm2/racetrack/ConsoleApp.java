@@ -44,7 +44,7 @@ public class ConsoleApp {
          }
     private String selectTrack() {
         List<String> availableTracks = getFilesFromSpecificFolder(new File("tracks"));
-        return null;
+        return textUI.chooseTrack(availableTracks);
     }
 
     private void selectStrategy(Car car) {

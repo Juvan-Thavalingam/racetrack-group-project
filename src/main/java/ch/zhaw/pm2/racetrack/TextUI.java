@@ -50,6 +50,10 @@ public class TextUI {
         }
     }
 
+    public String chooseTrack(List<String> availableTracks) {
+        return textIO.newStringInputReader().withNumberedPossibleValues(availableTracks).read("Select a track file:");
+    }
+
     public String chooseStrategy(Car car, List<String> availableMoves) {
         return textIO.newStringInputReader().withNumberedPossibleValues(availableMoves).read("Select strategy for car (" + car.getCarID() + "):");
     }
