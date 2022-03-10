@@ -47,6 +47,13 @@ public class ConsoleApp {
         return null;
     }
 
+    List<String> availableMoves = getMoves();
+    String selectedMove = textUI.chooseStrategy(car, availableMoves);
+
+    private List<String> getMoves() {
+        return new ArrayList<>(Arrays.asList("Do Nothing", "Move list", "User input", "Follow path"));
+    }
+
     private List<String> getFilesFromSpecificFolder(File folder) {
         if (folder.exists()) {
             String[] fileName = folder.list();
