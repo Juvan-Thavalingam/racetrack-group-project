@@ -7,9 +7,7 @@ public class ConsoleApp {
     private final File[] track = new File("./tracks").listFiles();
 
 
-    public static void main(String args[]){
-        System.out.println("Hello World!");
-
+    public static void main(String args[]) {
         new ConsoleApp().run();
         // TODO: startet den GameController
     }
@@ -18,14 +16,12 @@ public class ConsoleApp {
         setup();
     }
 
-
-
     private void setup() {
 
         textUI = new TextUI();
         textUI.printWelcome();
-        textUI.getTrackFile(track);
-        //textUI.endTextTerminal();
+        System.out.println(textUI.getTrackFile(track));
+        textUI.endTextTerminal();
     }
 
 }

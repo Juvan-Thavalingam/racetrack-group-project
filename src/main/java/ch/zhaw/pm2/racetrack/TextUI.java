@@ -6,6 +6,7 @@ import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
 import java.io.File;
+import java.util.ArrayList;
 
 /**
  * This class is for all the input of the race game. It uses TextIO to read the input
@@ -49,14 +50,30 @@ public class TextUI {
         }
     }
 
-
     /**
      * Ask which track should be selected from File.
      *
      * @return the track file
      */
     public File getTrackFile(File[] tracks) {
-        return textIO.<File>newGenericInputReader(null).withNumberedPossibleValues(tracks).read("Choose a track:");
+
+        ArrayList<String> trackNames = new ArrayList<>();
+
+
+        for (File track : tracks) {
+            trackNames.add(track.getName());
+        }
+
+       String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read("Choose a track:");
+
+        for (int i = 0; i < trackNames.size(); i++) {
+            if (trackName.equals(tracks[i].getName())) {
+                return tracks[i];
+            }
+        }
+        return null;
     }
+
+
 
 }
