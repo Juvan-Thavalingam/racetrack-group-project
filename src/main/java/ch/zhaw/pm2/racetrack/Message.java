@@ -1,0 +1,76 @@
+package ch.zhaw.pm2.racetrack;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * This class handles all kind of messages.
+ *
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
+ */
+public class Message {
+
+    Map<String, String> instructionList = new HashMap<>();
+    Map<String, String> informationList = new HashMap<>();
+    Map<String, String> errorList = new HashMap<>();
+
+    /**
+     * Creates a Message object with three initialised lists.
+     */
+    public Message() {
+        initInstruction();
+        initInformation();
+        initErrors();
+    }
+
+    /**
+     * This method initialise the instruction message list.
+     */
+    private void initInstruction(){
+        instructionList.put("", "");
+    }
+
+    /**
+     * This method initialise the information message list.
+     */
+    private void initInformation(){
+        informationList.put("", "");
+    }
+
+    /**
+     * This method initialise the error message list.
+     */
+    private void initErrors(){
+        errorList.put("", "");
+    }
+
+    /**
+     * This method returns the corresponding instruction.
+     * @param key for the message
+     * @return related message
+     */
+    public String getInstruction(String key) {
+        return instructionList.get(key);
+    }
+
+    /**
+     * This method returns the corresponding information.
+     * @param key for the message
+     * @return related message
+     */
+    public String getInformation(String key) {
+        return informationList.get(key);
+    }
+
+    /**
+     * This method returns the corresponding error.
+     * @param key for the message
+     * @return related message
+     */
+    public String getError(String key) {
+        return errorList.get(key);
+    }
+
+
+}
