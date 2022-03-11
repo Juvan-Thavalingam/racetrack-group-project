@@ -41,7 +41,11 @@ public class TextUI {
     }
 
     public void printNoFileFound() {
-        textTerminal.println("No track found in File");
+        textTerminal.println("No track found in folder track");
+    }
+
+    public void printNoFolderFound() {
+        textTerminal.println("No track Folder found");
     }
 
     public void askToEndTextTerminal() {

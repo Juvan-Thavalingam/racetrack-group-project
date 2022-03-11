@@ -27,6 +27,10 @@ public class ConsoleApp {
     private void initializeTrackFileList() {
         trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
 
+        if (trackFileList == null){
+            textUI.printNoFolderFound();
+            textUI.askToEndTextTerminal();
+        }
         if (trackFileList.length == EMPTY) {
             textUI.printNoFileFound();
             textUI.askToEndTextTerminal();
