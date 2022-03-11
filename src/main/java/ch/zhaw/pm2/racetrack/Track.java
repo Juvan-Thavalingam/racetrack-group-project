@@ -54,7 +54,11 @@ import java.io.FileNotFoundException;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
+
     private Game game;
+
+    
+
 
     // TODO: Add necessary variables
 
@@ -116,8 +120,10 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
+
         // throw new UnsupportedOperationException();
         return getCar(carIndex).getCarID();
+
 
     }
 
