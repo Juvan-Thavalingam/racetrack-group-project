@@ -4,11 +4,8 @@ import java.io.File;
 
 public class ConsoleApp {
     private TextUI textUI;
-    private File[] trackFileList = null;
-
-    public ConsoleApp() {
-        trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
-    }
+    private File[] trackFileList;
+    private static final int EMPTY = 0;
 
 
     public static void main(String args[]) {
@@ -24,8 +21,18 @@ public class ConsoleApp {
 
         textUI = new TextUI();
         textUI.printWelcome();
-        File track = textUI.getTrackFile(trackFileList);
-        System.out.println(track.getName());
-        textUI.endTextTerminal();
+        initializeTrackFileList();
+    }
+
+    private void initializeTrackFileList() {
+        trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
+
+        if (trackFileList.length == EMPTY) {
+            textUI.printNoFileFound();
+            textUI.askToEndTextTerminal();
+        } else {
+            File track = textUI.getTrackFile(trackFileList);
+            System.out.println(track);
+        }
     }
 }

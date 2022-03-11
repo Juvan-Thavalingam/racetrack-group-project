@@ -44,13 +44,13 @@ public class TextUI {
         textTerminal.println("No track found in File");
     }
 
-    public void endTextTerminal() {
+    public void askToEndTextTerminal() {
         boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
 
         if (endIt) {
             textIO.dispose();
         } else {
-            endTextTerminal();
+            askToEndTextTerminal();
         }
     }
 
