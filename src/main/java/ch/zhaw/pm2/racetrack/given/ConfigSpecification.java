@@ -3,8 +3,8 @@ package ch.zhaw.pm2.racetrack.given;
 import java.io.File;
 
 /**
- * This interface specifies stuff we use to test Racetrack for grading. It shall not be altered! <br/> 
- * It defines how the Game can be configured. 
+ * This interface specifies stuff we use to test Racetrack for grading. It shall not be altered! <br/>
+ * It defines how the Game can be configured.
  */
 public interface ConfigSpecification {
     int MAX_CARS = 9;
@@ -25,7 +25,7 @@ public interface ConfigSpecification {
      * Possible Move Strategies selected by the Console to configure the Cars. (This shall not be altered!)
      */
     public enum StrategyType {
-        DO_NOT_MOVE, USER, MOVE_LIST, PATH_FOLLOWER
+        DO_NOT_MOVE, USER, MOVE_LIST, PATH_FOLLOWER, NOTHING
     }
 
     /**
