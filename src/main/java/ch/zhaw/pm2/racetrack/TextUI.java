@@ -40,6 +40,10 @@ public class TextUI {
         textTerminal.println("Welcome to RaceTrack.");
     }
 
+    public void printNoFileFound() {
+        textTerminal.println("No track found in File");
+    }
+
     public void endTextTerminal() {
         boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
 
@@ -55,20 +59,20 @@ public class TextUI {
      *
      * @return the track file
      */
-    public File getTrackFile(File[] tracks) {
+    public File getTrackFile(File[] trackFileList) {
 
         ArrayList<String> trackNames = new ArrayList<>();
 
 
-        for (File track : tracks) {
+        for (File track : trackFileList) {
             trackNames.add(getFileNameWithoutExtension(track));
         }
 
         String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read("Choose a track:");
 
         for (int i = 0; i < trackNames.size(); i++) {
-            if (trackName.equals(getFileNameWithoutExtension(tracks[i]))) {
-                return tracks[i];
+            if (trackName.equals(getFileNameWithoutExtension(trackFileList[i]))) {
+                return trackFileList[i];
             }
         }
         return null;

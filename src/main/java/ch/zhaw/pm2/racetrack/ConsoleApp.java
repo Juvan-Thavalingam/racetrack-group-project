@@ -4,8 +4,11 @@ import java.io.File;
 
 public class ConsoleApp {
     private TextUI textUI;
-    private final static String folder = "./tracks";
-    private final File[] tracks = new File(folder).listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
+    private File[] trackFileList = null;
+
+    public ConsoleApp() {
+        trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
+    }
 
 
     public static void main(String args[]) {
@@ -21,7 +24,8 @@ public class ConsoleApp {
 
         textUI = new TextUI();
         textUI.printWelcome();
-        System.out.println(textUI.getTrackFile(tracks));
+        File track = textUI.getTrackFile(trackFileList);
+        System.out.println(track.getName());
         textUI.endTextTerminal();
     }
 }
