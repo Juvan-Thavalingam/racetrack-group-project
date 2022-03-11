@@ -61,19 +61,35 @@ public class TextUI {
 
 
         for (File track : tracks) {
-            trackNames.add(track.getName());
+            trackNames.add(getFileNameWithoutExtension(track));
         }
 
-       String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read("Choose a track:");
+        String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read("Choose a track:");
 
         for (int i = 0; i < trackNames.size(); i++) {
-            if (trackName.equals(tracks[i].getName())) {
+            if (trackName.equals(getFileNameWithoutExtension(tracks[i]))) {
                 return tracks[i];
             }
         }
         return null;
     }
 
+    private String getFileNameWithoutExtension(File file) {
+        String fileName = "";
+
+        try {
+            if (file != null && file.exists()) {
+                String name = file.getName();
+                fileName = name.replaceFirst("[.][^.]+$", "");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            fileName = "";
+        }
+
+        return fileName;
+
+    }
 
 
 }
