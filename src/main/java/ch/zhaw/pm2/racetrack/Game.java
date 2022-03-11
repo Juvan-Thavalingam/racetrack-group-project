@@ -17,6 +17,16 @@ public class Game implements GameSpecification {
     private List<Car> carList;
     private Car currentCar;
 
+    /**
+     * Constructs the Game Object and creates the cars
+     * TODO:
+     *
+     * @param track the track on which the game is played
+     */
+    public Game(Track track) {
+
+    }
+
 
     /**
      * This method adds a car to the carList.
