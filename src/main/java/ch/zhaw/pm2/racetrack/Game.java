@@ -135,29 +135,6 @@ public class Game implements GameSpecification {
      */
     @Override
     public List<PositionVector> calculatePath(PositionVector startPosition, PositionVector endPosition) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * Does indicate if a car would have a crash with a WALL space or another car at the given position.
-     * @param carIndex The zero-based carIndex number
-     * @param position A PositionVector of the possible crash position
-     * @return A boolean indicator if the car would crash with a WALL or another car.
-     */
-    @Override
-    public boolean willCarCrash(int carIndex, PositionVector position) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
-    }
-
-    /**
-     * This method detect the affected PositionVectors.
-     * @param startPosition start PositionVector
-     * @param endPosition end PositionVector
-     * @return list of affected PositionVectors
-     */
-    public List<PositionVector> printBresenhamPath(PositionVector startPosition, PositionVector endPosition) {
 
         List<PositionVector> vectorList = new ArrayList<>();
 
@@ -228,6 +205,18 @@ public class Game implements GameSpecification {
         }
 
         return vectorList;
+    }
+
+    /**
+     * Does indicate if a car would have a crash with a WALL space or another car at the given position.
+     * @param carIndex The zero-based carIndex number
+     * @param position A PositionVector of the possible crash position
+     * @return A boolean indicator if the car would crash with a WALL or another car.
+     */
+    @Override
+    public boolean willCarCrash(int carIndex, PositionVector position) {
+        // TODO: implementation
+        throw new UnsupportedOperationException();
     }
 
 }
