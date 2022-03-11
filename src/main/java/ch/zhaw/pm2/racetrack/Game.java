@@ -17,6 +17,9 @@ public class Game implements GameSpecification {
     private Car currentCar;
 
 
+    public List<Car> getCarList(){
+        return  carList;
+    }
     /**
      * This method adds a car to the carList.
      * @param car specifies the car

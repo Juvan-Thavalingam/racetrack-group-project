@@ -54,7 +54,7 @@ import java.io.FileNotFoundException;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
-    private ConsoleApp consoleApp;
+    private Game game;
 
     // TODO: Add necessary variables
 
@@ -91,7 +91,8 @@ public class Track implements TrackSpecification {
     @Override
     public int getCarCount() {
         // TODO: implementation
-        throw new UnsupportedOperationException();
+        //throw new UnsupportedOperationException();
+        return game.getCarList().size();
     }
 
     /**
@@ -103,7 +104,8 @@ public class Track implements TrackSpecification {
     @Override
     public Car getCar(int carIndex) {
         // TODO: implementation
-        throw new UnsupportedOperationException();
+        return game.getCarList().get(carIndex);
+        //throw new UnsupportedOperationException();
     }
 
     /**
