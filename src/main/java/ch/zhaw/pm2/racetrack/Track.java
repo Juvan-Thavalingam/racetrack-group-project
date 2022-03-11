@@ -57,7 +57,7 @@ public class Track implements TrackSpecification {
 
     private Game game;
 
-    
+
 
 
     // TODO: Add necessary variables
@@ -71,6 +71,7 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
         // TODO: implementation
+
         throw new UnsupportedOperationException();
     }
 
