@@ -5,8 +5,7 @@ import java.io.File;
 public class ConsoleApp {
     private TextUI textUI;
     private final static String folder = "./tracks";
-    private final File[] tracks = new File(folder).listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")
-        || pathname.isDirectory());
+    private final File[] tracks = new File(folder).listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
 
 
     public static void main(String args[]) {
@@ -25,5 +24,4 @@ public class ConsoleApp {
         System.out.println(textUI.getTrackFile(tracks));
         textUI.endTextTerminal();
     }
-
 }
