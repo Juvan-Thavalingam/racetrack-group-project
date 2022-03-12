@@ -4,7 +4,6 @@ import java.io.File;
 
 public class ConsoleApp {
     private TextUI textUI;
-    private File[] trackFileList;
     private static final int EMPTY = 0;
 
 
@@ -25,9 +24,23 @@ public class ConsoleApp {
     }
 
     private void initializeTrackFileList() {
-        trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
+        File[] trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
 
-        if (trackFileList == null){
+        try {
+            if (trackFileList.length == EMPTY) {
+                textUI.printNoFileFound();
+                textUI.askToEndTextTerminal();
+            } else {
+                File track = textUI.getTrackFile(trackFileList);
+                System.out.println(track);
+            }
+        } catch (NullPointerException exception) {
+            textUI.printNoFolderFound();
+            textUI.askToEndTextTerminal();
+        }
+
+        //TODO: Ask
+        /*if (trackFileList == null){
             textUI.printNoFolderFound();
             textUI.askToEndTextTerminal();
         }
@@ -37,6 +50,6 @@ public class ConsoleApp {
         } else {
             File track = textUI.getTrackFile(trackFileList);
             System.out.println(track);
-        }
+        }*/
     }
 }
