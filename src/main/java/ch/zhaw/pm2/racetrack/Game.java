@@ -13,17 +13,21 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  * and if we have a winner.
  */
 public class Game implements GameSpecification {
+
     public static final int NO_WINNER = -1;
     private List<Car> carList;
     private Car currentCar;
+    private Track track;
 
 
     /**
-     * This method adds a car to the carList.
-     * @param car specifies the car
+     * This constructor creates a Game object that includes a Track object.
+     * @param track defines the desired track for the game.
      */
-    public void addCar(Car car){
-        carList.add(car);
+    public Game (Track track) {
+        this.track = track;
+        //carList = track.getCars(); Autos müssen vom Track geholt werden.
+        currentCar = carList.get(0);
     }
 
     /**
@@ -148,7 +152,11 @@ public class Game implements GameSpecification {
     @Override
     public boolean willCarCrash(int carIndex, PositionVector position) {
         // TODO: implementation
-        throw new UnsupportedOperationException();
+        if (track.getSpaceType(position) == SpaceType.WALL) {
+            // Was soll mit dem betroffenem Auto passieren?
+            //carList.get(carIndex);
+            return true;
+        }
     }
 
     /**
