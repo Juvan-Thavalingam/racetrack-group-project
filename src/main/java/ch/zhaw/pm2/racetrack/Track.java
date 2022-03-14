@@ -4,6 +4,9 @@ import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 /**
  * This class represents the racetrack board.
@@ -54,13 +57,9 @@ import java.io.FileNotFoundException;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
-
     private Game game;
-
-    
-
-
-    // TODO: Add necessary variables
+    private List<String> trackList = new ArrayList<>();
+    private List<Character> carList = new ArrayList<>();
 
     /**
      * Initialize a Track from the given track file.
@@ -70,8 +69,34 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+       /** try {
+            Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
+            trackFile.exists();
+        } catch (FileNotFoundException f) {
+            return;
+        }*/
+
+       // TODO: InvalidTrackFormatException
+
+        Scanner scan = new Scanner(trackFile);
+        while (scan.hasNextLine()) {
+            trackList.add(scan.nextLine());
+        }
+        for (int zeile = 0; zeile < trackList.size(); zeile++) {
+            for (int spalte = 0; spalte < trackList.get(zeile).length(); spalte++) {
+                String car = String.valueOf(trackList.get(zeile).charAt(spalte));
+                if (car.matches("^[\s,#,>]")) {
+                } else {
+                    carList.add(trackList.get(zeile).charAt(spalte));
+                }
+            }
+        }
+        //throw new UnsupportedOperationException();
+    }
+
+    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+        Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
+
     }
 
     /**
@@ -94,7 +119,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public int getCarCount() {
-        // TODO: implementation
         //throw new UnsupportedOperationException();
         return game.getCarList().size();
     }
@@ -107,7 +131,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Car getCar(int carIndex) {
-        // TODO: implementation
         return game.getCarList().get(carIndex);
         //throw new UnsupportedOperationException();
     }
@@ -120,7 +143,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-
         // throw new UnsupportedOperationException();
         return getCar(carIndex).getCarID();
 
