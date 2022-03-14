@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package ch.zhaw.pm2.racetrack.userInterface;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,26 +27,28 @@ public class Message {
     /**
      * This method initialise the instruction message list.
      */
-    private void initInstruction(){
-        instructionList.put("", "");
+    private void initInstruction() {
+        instructionList.put("chooseTrack", "Please choose a track");
     }
 
     /**
      * This method initialise the information message list.
      */
-    private void initInformation(){
-        informationList.put("", "");
+    private void initInformation() {
+        informationList.put("welcome", "Welcome to RaceTrack.");
     }
 
     /**
      * This method initialise the error message list.
      */
-    private void initErrors(){
-        errorList.put("", "");
+    private void initErrors() {
+        errorList.put("noTrack", "No track file found in the folder track");
+        errorList.put("noTrackFolder","No track Folder found");
     }
 
     /**
      * This method returns the corresponding instruction.
+     *
      * @param key for the message
      * @return related message
      */
@@ -56,6 +58,7 @@ public class Message {
 
     /**
      * This method returns the corresponding information.
+     *
      * @param key for the message
      * @return related message
      */
@@ -65,12 +68,11 @@ public class Message {
 
     /**
      * This method returns the corresponding error.
+     *
      * @param key for the message
      * @return related message
      */
     public String getError(String key) {
         return errorList.get(key);
     }
-
-
 }

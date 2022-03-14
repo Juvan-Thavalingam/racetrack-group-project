@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package ch.zhaw.pm2.racetrack.userInterface;
 
 import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIO;
@@ -20,12 +20,15 @@ public class TextUI {
     private final TextIO textIO;
     private final TextTerminal textTerminal;
     private TerminalProperties terminalProperties;
+    private Message message;
+
     private final static int PANEL_WIDTH = 900;
     private final static int PANEL_HEIGHT = 900;
 
 
     public TextUI() {
         textIO = TextIoFactory.getTextIO();
+        message = new Message();
         textTerminal = textIO.getTextTerminal();
         initializeTerminal();
     }
@@ -37,25 +40,16 @@ public class TextUI {
     }
 
     public void printWelcome() {
-        textTerminal.println("Welcome to RaceTrack.");
+        textTerminal.println(message.getInformation("welcome"));
+
     }
 
     public void printNoFileFound() {
-        textTerminal.println("No track found in folder track");
+        textTerminal.println(message.getError("noTrack"));
     }
 
     public void printNoFolderFound() {
-        textTerminal.println("No track Folder found");
-    }
-
-    public void askToEndTextTerminal() {
-        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
-
-        if (endIt) {
-            textIO.dispose();
-        } else {
-            askToEndTextTerminal();
-        }
+        textTerminal.println(message.getError("noTrackFolder"));
     }
 
     /**
@@ -72,7 +66,7 @@ public class TextUI {
             trackNames.add(getFileNameWithoutExtension(track));
         }
 
-        String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read("Choose a track:");
+        String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read(message.getInstruction("chooseTrack"));
 
         for (int i = 0; i < trackNames.size(); i++) {
             if (trackName.equals(getFileNameWithoutExtension(trackFileList[i]))) {
@@ -99,5 +93,14 @@ public class TextUI {
 
     }
 
+    //TODO Delete, only debug method
+    public void askToEndTextTerminal() {
+        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
 
+        if (endIt) {
+            textIO.dispose();
+        } else {
+            askToEndTextTerminal();
+        }
+    }
 }
