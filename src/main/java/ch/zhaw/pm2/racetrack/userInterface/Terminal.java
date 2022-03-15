@@ -1,10 +1,7 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
-import ch.zhaw.pm2.racetrack.Car;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
-import ch.zhaw.pm2.racetrack.strategy.MoveStrategy;
 import org.beryx.textio.TerminalProperties;
-import org.beryx.textio.TextIO;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
@@ -18,9 +15,9 @@ import java.util.ArrayList;
  * @author Philipp
  */
 
-public class TextUI {
+public class Terminal {
 
-    private final TextIO textIO;
+    private final org.beryx.textio.TextIO textIO;
     private final TextTerminal<?> textTerminal; //ask
     private TerminalProperties<?> terminalProperties;
     private final Message message;
@@ -29,25 +26,31 @@ public class TextUI {
     private final static int PANEL_HEIGHT = 900;
 
 
-    public TextUI() {
+    public Terminal() {
         textIO = TextIoFactory.getTextIO();
         message = new Message();
         textTerminal = textIO.getTextTerminal();
         initializeTerminal();
     }
 
-    public void printWelcome() {
-        textTerminal.println(message.getInformation("welcome"));
-
+    private void initializeTerminal() {
+        terminalProperties = textTerminal.getProperties();
+        terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
+        textTerminal.setBookmark("EmptyScreen");
     }
 
-    public void printNoFileFound() {
-        textTerminal.println(message.getError("noTrack"));
+    public void printInstructionMessage(String key) {
+        textTerminal.println(message.getInformation(key));
     }
 
-    public void printNoFolderFound() {
-        textTerminal.println(message.getError("noTrackFolder"));
+    public void printInformationMessage(String key) {
+        textTerminal.println(message.getInformation(key));
     }
+
+    public void printErrorMessage(String key) {
+        textTerminal.println(message.getError(key));
+    }
+
 
     /**
      * Ask which track should be selected from File.
@@ -57,7 +60,6 @@ public class TextUI {
     public File selectTrackFile(File[] trackFileList) {
 
         ArrayList<String> trackNames = new ArrayList<>();
-
 
         for (File track : trackFileList) {
             trackNames.add(getFileNameWithoutExtension(track));
@@ -71,10 +73,6 @@ public class TextUI {
             }
         }
         return null;
-    }
-
-    public ConfigSpecification.StrategyType selectStrategy(char carId) {
-        return textIO.newEnumInputReader(ConfigSpecification.StrategyType.class).read();
     }
 
     private String getFileNameWithoutExtension(File file) {
@@ -92,20 +90,13 @@ public class TextUI {
         return fileName;
     }
 
-    private void initializeTerminal() {
-        terminalProperties = textTerminal.getProperties();
-        terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
-        textTerminal.setBookmark("EmptyScreen");
-    }
-
-    //TODO Delete, only debug method
-    public void askToEndTextTerminal() {
-        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
-
-        if (endIt) {
-            textIO.dispose();
-        } else {
-            askToEndTextTerminal();
-        }
+    /**
+     * Ask which Strategy should be selected for the specific car.
+     *
+     * @param carId specific car ID
+     * @return the Strategy Enum
+     */
+    public ConfigSpecification.StrategyType selectStrategy(char carId) {
+        return textIO.newEnumInputReader(ConfigSpecification.StrategyType.class).read();
     }
 }

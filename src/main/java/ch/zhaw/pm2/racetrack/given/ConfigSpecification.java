@@ -3,8 +3,8 @@ package ch.zhaw.pm2.racetrack.given;
 import java.io.File;
 
 /**
- * This interface specifies stuff we use to test Racetrack for grading. It shall not be altered! <br/> 
- * It defines how the Game can be configured. 
+ * This interface specifies stuff we use to test Racetrack for grading. It shall not be altered! <br/>
+ * It defines how the Game can be configured.
  */
 public interface ConfigSpecification {
     int MAX_CARS = 9;
@@ -50,5 +50,10 @@ public interface ConfigSpecification {
         public char getValue() {
             return value;
         }
+    }
+
+    //TODO: Ask
+    public enum PrintType {
+        INSTRUCTION, INFORMATION, ERROR
     }
 }
