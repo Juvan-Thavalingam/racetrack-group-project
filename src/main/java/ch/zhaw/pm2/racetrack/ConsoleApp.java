@@ -1,5 +1,8 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.CarSpecification;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
+import ch.zhaw.pm2.racetrack.given.GameSpecification;
 import ch.zhaw.pm2.racetrack.userInterface.TextUI;
 
 import java.io.File;
@@ -23,6 +26,13 @@ public class ConsoleApp {
         textUI = new TextUI();
         textUI.printWelcome();
         initializeTrackFileList();
+        initializeStrategy();
+
+    }
+
+    private void initializeStrategy() {
+        ConfigSpecification.StrategyType strategy = textUI.selectStrategy('A');
+        System.out.println(strategy);
     }
 
     private void initializeTrackFileList() {
@@ -33,7 +43,7 @@ public class ConsoleApp {
                 textUI.printNoFileFound();
                 textUI.askToEndTextTerminal();
             } else {
-                File track = textUI.getTrackFile(trackFileList);
+                File track = textUI.selectTrackFile(trackFileList);
                 System.out.println(track);
             }
         } catch (NullPointerException exception) {

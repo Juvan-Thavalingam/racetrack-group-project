@@ -1,5 +1,8 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
+import ch.zhaw.pm2.racetrack.Car;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
+import ch.zhaw.pm2.racetrack.strategy.MoveStrategy;
 import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIO;
 import org.beryx.textio.TextIoFactory;
@@ -18,9 +21,9 @@ import java.util.ArrayList;
 public class TextUI {
 
     private final TextIO textIO;
-    private final TextTerminal textTerminal;
-    private TerminalProperties terminalProperties;
-    private Message message;
+    private final TextTerminal<?> textTerminal; //ask
+    private TerminalProperties<?> terminalProperties;
+    private final Message message;
 
     private final static int PANEL_WIDTH = 900;
     private final static int PANEL_HEIGHT = 900;
@@ -31,12 +34,6 @@ public class TextUI {
         message = new Message();
         textTerminal = textIO.getTextTerminal();
         initializeTerminal();
-    }
-
-    private void initializeTerminal() {
-        terminalProperties = textTerminal.getProperties();
-        terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
-        textTerminal.setBookmark("EmptyScreen");
     }
 
     public void printWelcome() {
@@ -57,7 +54,7 @@ public class TextUI {
      *
      * @return the track file
      */
-    public File getTrackFile(File[] trackFileList) {
+    public File selectTrackFile(File[] trackFileList) {
 
         ArrayList<String> trackNames = new ArrayList<>();
 
@@ -76,6 +73,10 @@ public class TextUI {
         return null;
     }
 
+    public ConfigSpecification.StrategyType selectStrategy(char carId) {
+        return textIO.newEnumInputReader(ConfigSpecification.StrategyType.class).read();
+    }
+
     private String getFileNameWithoutExtension(File file) {
         String fileName = "";
 
@@ -84,13 +85,17 @@ public class TextUI {
                 String name = file.getName();
                 fileName = name.replaceFirst("[.][^.]+$", "");
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception exception) {
+            exception.printStackTrace();
             fileName = "";
         }
-
         return fileName;
+    }
 
+    private void initializeTerminal() {
+        terminalProperties = textTerminal.getProperties();
+        terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
+        textTerminal.setBookmark("EmptyScreen");
     }
 
     //TODO Delete, only debug method
