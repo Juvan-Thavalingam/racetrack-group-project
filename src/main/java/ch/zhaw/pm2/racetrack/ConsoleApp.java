@@ -1,15 +1,14 @@
 package ch.zhaw.pm2.racetrack;
 
-import ch.zhaw.pm2.racetrack.given.CarSpecification;
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
-import ch.zhaw.pm2.racetrack.given.GameSpecification;
-import ch.zhaw.pm2.racetrack.userInterface.TextUI;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
+import ch.zhaw.pm2.racetrack.userInterface.UserInterface;
 
 import java.io.File;
 
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*;
+
 public class ConsoleApp {
-    private TextUI textUI;
-    private static final int EMPTY = 0;
+    private UserInterface userInterface;
 
 
     public static void main(String args[]) {
@@ -22,46 +21,17 @@ public class ConsoleApp {
     }
 
     private void setup() {
-
-        textUI = new TextUI();
-        textUI.printWelcome();
-        initializeTrackFileList();
-        initializeStrategy();
-
+        userInterface = new UserInterface();
+        userInterface.printMessage(INFORMATION, "welcome");
+        File file = userInterface.selectTrackFile();
+        System.out.println(file);
+        StrategyType type = userInterface.selectStrategyType('A');
+        System.out.println(type);
+        userInterface.closeTerminal();
     }
 
     private void initializeStrategy() {
-        ConfigSpecification.StrategyType strategy = textUI.selectStrategy('A');
+        StrategyType strategy = userInterface.selectStrategyType('A');
         System.out.println(strategy);
-    }
-
-    private void initializeTrackFileList() {
-        File[] trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
-
-        try {
-            if (trackFileList.length == EMPTY) {
-                textUI.printNoFileFound();
-                textUI.askToEndTextTerminal();
-            } else {
-                File track = textUI.selectTrackFile(trackFileList);
-                System.out.println(track);
-            }
-        } catch (NullPointerException exception) {
-            textUI.printNoFolderFound();
-            textUI.askToEndTextTerminal();
-        }
-
-        //TODO: Ask
-        /*if (trackFileList == null){
-            textUI.printNoFolderFound();
-            textUI.askToEndTextTerminal();
-        }
-        if (trackFileList.length == EMPTY) {
-            textUI.printNoFileFound();
-            textUI.askToEndTextTerminal();
-        } else {
-            File track = textUI.getTrackFile(trackFileList);
-            System.out.println(track);
-        }*/
     }
 }

@@ -1,7 +1,8 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
 import org.beryx.textio.TerminalProperties;
+import org.beryx.textio.TextIO;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
@@ -51,43 +52,14 @@ public class Terminal {
         textTerminal.println(message.getError(key));
     }
 
-
     /**
-     * Ask which track should be selected from File.
+     * Ask which Track should be selected.
      *
-     * @return the track file
+     * @param trackNames List with all Track Names
+     * @return The selected Track
      */
-    public File selectTrackFile(File[] trackFileList) {
-
-        ArrayList<String> trackNames = new ArrayList<>();
-
-        for (File track : trackFileList) {
-            trackNames.add(getFileNameWithoutExtension(track));
-        }
-
-        String trackName = textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read(message.getInstruction("chooseTrack"));
-
-        for (int i = 0; i < trackNames.size(); i++) {
-            if (trackName.equals(getFileNameWithoutExtension(trackFileList[i]))) {
-                return trackFileList[i];
-            }
-        }
-        return null;
-    }
-
-    private String getFileNameWithoutExtension(File file) {
-        String fileName = "";
-
-        try {
-            if (file != null && file.exists()) {
-                String name = file.getName();
-                fileName = name.replaceFirst("[.][^.]+$", "");
-            }
-        } catch (Exception exception) {
-            exception.printStackTrace();
-            fileName = "";
-        }
-        return fileName;
+    public String getTrackName(ArrayList<String> trackNames) {
+        return textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read(message.getInstruction("chooseTrack"));
     }
 
     /**
@@ -96,7 +68,11 @@ public class Terminal {
      * @param carId specific car ID
      * @return the Strategy Enum
      */
-    public ConfigSpecification.StrategyType selectStrategy(char carId) {
-        return textIO.newEnumInputReader(ConfigSpecification.StrategyType.class).read();
+    public StrategyType getStrategy(char carId) {
+        return textIO.newEnumInputReader(StrategyType.class).read();
+    }
+
+    public void closeTerminal() {
+        textTerminal.abort();
     }
 }
