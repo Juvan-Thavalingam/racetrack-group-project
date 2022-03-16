@@ -25,7 +25,7 @@ public interface ConfigSpecification {
      * Possible Move Strategies selected by the Console to configure the Cars. (This shall not be altered!)
      */
     public enum StrategyType {
-        DO_NOT_MOVE, USER, MOVE_LIST, PATH_FOLLOWER
+        DO_NOT_MOVE, USER, MOVE_LIST, PATH_FOLLOWER, NOTHING
     }
 
     /**

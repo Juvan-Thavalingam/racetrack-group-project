@@ -49,6 +49,14 @@ public class Car implements CarSpecification {
     }
 
     /**
+     * Get the id of the car.
+     * @return a char containing the id of the car
+     */
+    public char getCarID() {
+        return id;
+    }
+
+    /**
      * Set this Car position directly, regardless of current position and velocity.
      * This should only be used by the game controller in rare cases to set the crash or winning position.
      * The next position is normaly automatically calculated and set in the {@link #move()} method.
@@ -130,5 +138,21 @@ public class Car implements CarSpecification {
      */
     public MoveStrategy getMoveStrategy() {
         return this.moveStrategy;
+    }
+
+    /**
+     * Get current position of the car.
+     * @return PositionVector
+     */
+    public PositionVector getPosition() {
+        return position;
+    }
+
+    /**
+     * Get current velocity of the car.
+     * @return PositionVector
+     */
+    public PositionVector getCurrentVelocity() {
+        return velocity;
     }
 }
