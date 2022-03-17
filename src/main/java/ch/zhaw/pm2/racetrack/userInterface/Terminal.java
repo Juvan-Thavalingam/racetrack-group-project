@@ -2,11 +2,9 @@ package ch.zhaw.pm2.racetrack.userInterface;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
 import org.beryx.textio.TerminalProperties;
-import org.beryx.textio.TextIO;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
-import java.io.File;
 import java.util.ArrayList;
 
 /**
@@ -17,7 +15,6 @@ import java.util.ArrayList;
  */
 
 public class Terminal {
-
     private final org.beryx.textio.TextIO textIO;
     private final TextTerminal<?> textTerminal; //ask
     private TerminalProperties<?> terminalProperties;

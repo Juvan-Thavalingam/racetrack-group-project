@@ -5,7 +5,6 @@ import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType;
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*; //TODO: ask
 
-
 import java.io.File;
 import java.util.ArrayList;
 
