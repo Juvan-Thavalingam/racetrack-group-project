@@ -62,7 +62,8 @@ public class Track implements TrackSpecification {
     private Game game;
     private HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private List<String> trackList = new ArrayList<>();
-    private List<Character> carList = new ArrayList<>();
+    private List<Character> carCharList = new ArrayList<>();
+    private final List<ConfigSpecification.SpaceType> spaceTypeList = new ArrayList<>();
 
     /**
      * Initialize a Track from the given track file.
@@ -95,7 +96,12 @@ public class Track implements TrackSpecification {
             } //TODO: Frage + 1 oder nicht
         }
         getCarsOfTrack(trackFile);
+
+        //Test Main
         System.out.println(trackMap.get(new PositionVector(25, 23)));
+        putSpaceTypeInList();
+        System.out.println(spaceTypeList.size());
+        System.out.println(spaceTypeList.get(0));
 
     }
 
@@ -122,7 +128,7 @@ public class Track implements TrackSpecification {
                 String car = String.valueOf(trackList.get(zeile).charAt(spalte));
                 if (car.matches("^[\s,#,>]")) {
                 } else {
-                    carList.add(trackList.get(zeile).charAt(spalte));
+                    carCharList.add(trackList.get(zeile).charAt(spalte));
                 }
             }
         }
@@ -141,20 +147,29 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
-        if (ConfigSpecification.SpaceType.TRACK.equals(trackMap.get(position))) {
+        if (ConfigSpecification.SpaceType.TRACK.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.TRACK;
-        } else if (ConfigSpecification.SpaceType.FINISH_DOWN.equals(trackMap.get(position))) {
+        } else if (ConfigSpecification.SpaceType.FINISH_DOWN.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.FINISH_DOWN;
-        } else if (ConfigSpecification.SpaceType.FINISH_LEFT.equals(trackMap.get(position))) {
+        } else if (ConfigSpecification.SpaceType.FINISH_LEFT.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.FINISH_LEFT;
-        } else if (ConfigSpecification.SpaceType.FINISH_RIGHT.equals(trackMap.get(position))) {
+        } else if (ConfigSpecification.SpaceType.FINISH_RIGHT.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.FINISH_RIGHT;
-        } else if (ConfigSpecification.SpaceType.FINISH_UP.equals(trackMap.get(position))) {
+        } else if (ConfigSpecification.SpaceType.FINISH_UP.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.FINISH_UP;
-        } else if (ConfigSpecification.SpaceType.WALL.equals(trackMap.get(position))) {
+        } else if (ConfigSpecification.SpaceType.WALL.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.WALL;
         }
         return ConfigSpecification.SpaceType.WALL;
+    }
+
+    private void putSpaceTypeInList(){
+        spaceTypeList.add(ConfigSpecification.SpaceType.TRACK);
+        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_DOWN);
+        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_LEFT);
+        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_RIGHT);
+        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_UP);
+        spaceTypeList.add(ConfigSpecification.SpaceType.WALL);
     }
 
     /**
@@ -164,7 +179,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public int getCarCount() {
-        return carList.size();
+        return game.getCarList().size();
     }
 
     /**
@@ -187,7 +202,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-        // throw new UnsupportedOperationException();
         return getCar(carIndex).getCarID();
 
 
@@ -226,9 +240,23 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCharAtPosition(int y, int x, Config.SpaceType currentSpace) {
-        trackMap.get(new PositionVector(23, 26));
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        for(int index = 0; index < spaceTypeList.size(); index++){
+            if(trackMap.get(new PositionVector(x,y)) == (spaceTypeList.get(index).toString().charAt(0))){
+                String spaceType = spaceTypeList.get(index).toString();
+                char spaceTypeChar = spaceType.charAt(0);
+                return spaceTypeChar;
+            }
+        }
+        for(int carIndex = 0; carIndex < carCharList.size(); carIndex++){
+            if(trackMap.get(new PositionVector(x,y)).equals(carCharList.get(carIndex))){
+                if(game.getCarList().get(carIndex).isCrashed()){
+                    return CRASH_INDICATOR;
+                } else {
+                    return carCharList.get(carIndex);
+                }
+            }
+        }
+        return 0;
     }
 
     /**
@@ -242,3 +270,4 @@ public class Track implements TrackSpecification {
         throw new UnsupportedOperationException();
     }
 }
+
