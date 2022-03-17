@@ -2,6 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
+import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -108,8 +109,24 @@ public class Game implements GameSpecification {
      */
     @Override
     public void doCarTurn(Direction acceleration) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        PositionVector currentPosition;
+        PositionVector newPosition;
+
+        currentPosition = currentCar.getPosition();
+        currentCar.accelerate(acceleration);
+        newPosition = currentCar.getPosition();
+
+        if (!currentCar.isCrashed()) {
+            for (PositionVector position : calculatePath(currentPosition, newPosition)) {
+
+            }
+        }
+
+        if (!currentCar.isCrashed()) {
+            currentCar.move();
+        }
+
     }
 
     /**
