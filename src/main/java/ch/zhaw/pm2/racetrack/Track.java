@@ -1,9 +1,14 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Scanner;
 
 /**
  * This class represents the racetrack board.
@@ -54,13 +59,10 @@ import java.io.FileNotFoundException;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
-
     private Game game;
-
-
-
-
-    // TODO: Add necessary variables
+    private HashMap<PositionVector, Character> trackMap = new HashMap<>();
+    private List<String> trackList = new ArrayList<>();
+    private List<Character> carList = new ArrayList<>();
 
     /**
      * Initialize a Track from the given track file.
@@ -70,9 +72,64 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
-        // TODO: implementation
+       /** try {
+            Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
+            trackFile.exists();
+        } catch (FileNotFoundException f) {
+            return;
+        }*/
 
-        throw new UnsupportedOperationException();
+       // TODO: InvalidTrackFormatException
+
+        Scanner scan = new Scanner(trackFile);
+        while (scan.hasNextLine()) {
+            trackList.add(scan.nextLine());
+        }
+        scan.close();
+
+        String zeilenText;
+        for (int zeile = 0; zeile < trackList.size(); zeile++) {
+            zeilenText = trackList.get(zeile);
+            for (int spalte = 0; spalte < zeilenText.length(); spalte++) {
+                trackMap.put(new PositionVector(spalte + 1, zeile + 1), zeilenText.charAt(spalte));
+            } //TODO: Frage + 1 oder nicht
+        }
+        getCarsOfTrack(trackFile);
+        System.out.println(trackMap.get(new PositionVector(25, 23)));
+
+    }
+
+    private boolean existsFile(File trackFile) throws FileNotFoundException {
+        try {
+            Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
+            trackFile.exists();
+            return true;
+        } catch (FileNotFoundException | InvalidTrackFormatException f) {
+            throw new FileNotFoundException("File not exists!");
+        }
+    }
+
+    private boolean checkValidTrack(File trackFile) throws InvalidTrackFormatException {
+        // TODO
+
+
+        return true;
+    }
+
+    public void getCarsOfTrack(File trackFile) {
+        for (int zeile = 0; zeile < trackList.size(); zeile++) {
+            for (int spalte = 0; spalte < trackList.get(zeile).length(); spalte++) {
+                String car = String.valueOf(trackList.get(zeile).charAt(spalte));
+                if (car.matches("^[\s,#,>]")) {
+                } else {
+                    carList.add(trackList.get(zeile).charAt(spalte));
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+        Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
     }
 
     /**
@@ -84,8 +141,20 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        if (ConfigSpecification.SpaceType.TRACK.equals(trackMap.get(position))) {
+            return ConfigSpecification.SpaceType.TRACK;
+        } else if (ConfigSpecification.SpaceType.FINISH_DOWN.equals(trackMap.get(position))) {
+            return ConfigSpecification.SpaceType.FINISH_DOWN;
+        } else if (ConfigSpecification.SpaceType.FINISH_LEFT.equals(trackMap.get(position))) {
+            return ConfigSpecification.SpaceType.FINISH_LEFT;
+        } else if (ConfigSpecification.SpaceType.FINISH_RIGHT.equals(trackMap.get(position))) {
+            return ConfigSpecification.SpaceType.FINISH_RIGHT;
+        } else if (ConfigSpecification.SpaceType.FINISH_UP.equals(trackMap.get(position))) {
+            return ConfigSpecification.SpaceType.FINISH_UP;
+        } else if (ConfigSpecification.SpaceType.WALL.equals(trackMap.get(position))) {
+            return ConfigSpecification.SpaceType.WALL;
+        }
+        return ConfigSpecification.SpaceType.WALL;
     }
 
     /**
@@ -95,9 +164,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public int getCarCount() {
-        // TODO: implementation
-        //throw new UnsupportedOperationException();
-        return game.getCarList().size();
+        return carList.size();
     }
 
     /**
@@ -108,7 +175,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Car getCar(int carIndex) {
-        // TODO: implementation
         return game.getCarList().get(carIndex);
         //throw new UnsupportedOperationException();
     }
@@ -121,7 +187,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-
         // throw new UnsupportedOperationException();
         return getCar(carIndex).getCarID();
 
@@ -136,8 +201,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarPos(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return game.getCarPosition(carIndex);
     }
 
     /**
@@ -148,8 +212,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return game.getCarVelocity(carIndex);
     }
 
     /**
@@ -163,6 +226,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCharAtPosition(int y, int x, Config.SpaceType currentSpace) {
+        trackMap.get(new PositionVector(23, 26));
         // TODO: implementation
         throw new UnsupportedOperationException();
     }
