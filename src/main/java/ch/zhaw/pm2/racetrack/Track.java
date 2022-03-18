@@ -272,21 +272,62 @@ public class Track implements TrackSpecification {
      */
     @Override
     public String toString() {
-        StringBuilder track = new StringBuilder();
+        String track = "";
 
-        int width = trackList.size();
-        int high = trackList.get(0).length();
+        int width = getMaxMapX();
+        int high = getMaxMapY();
 
-        for (int y = 0; y < width; y++) {
-            for (int x = 0; x < high; x++) {
-                track.append(trackMap.get(new PositionVector(x, y)));
-            }
-            if (y != width - 1) {
-                track.append('\n');
+        for (int y = 0; y <= high; y++) {
+            for (int x = 0; x <= width; x++) {
+                track = track + trackMap.get(new PositionVector(x, y));
+
+                if (x == width) {
+                    track = track + "\n";
+                }
             }
 
         }
         return track.toString();
+    }
+
+    /**
+     * Get the max X of the trackMap.
+     * @return the max X as int.
+     */
+    private int getMaxMapX() {
+
+        int maxX = 0;
+
+        for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
+
+            if (entry.getKey().getX() > maxX) {
+                maxX = entry.getKey().getX();
+            }
+
+        }
+
+        return maxX;
+
+    }
+
+    /**
+     * Get the max Y of the trackMap.
+     * @return the max Y as int.
+     */
+    private int getMaxMapY() {
+
+        int maxY = 0;
+
+        for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
+
+            if (entry.getKey().getY() > maxY) {
+                maxY = entry.getKey().getY();
+            }
+
+        }
+
+        return maxY;
+
     }
 }
 
