@@ -29,6 +29,8 @@ public class Message {
      */
     private void initInstruction() {
         instructionList.put("chooseTrack", "Please choose a track");
+        instructionList.put("chooseStrategy", "Please choose a strategy");
+
     }
 
     /**
@@ -44,6 +46,7 @@ public class Message {
     private void initErrors() {
         errorList.put("noTrack", "No track file found in the folder track");
         errorList.put("noTrackFolder","No track Folder found");
+
     }
 
     /**
