@@ -5,12 +5,7 @@ import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-
-import java.util.HashMap;
-
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * This class represents the racetrack board.
@@ -64,8 +59,8 @@ public class Track implements TrackSpecification {
     private Game game;
 
     private HashMap<PositionVector, Character> trackMap = new HashMap<>();
-    private List<String> trackList = new ArrayList<>();
-    private List<Character> carCharList = new ArrayList<>();
+    private final List<String> trackList = new ArrayList<>();
+    private final List<Character> carCharList = new ArrayList<>();
     private final List<ConfigSpecification.SpaceType> spaceTypeList = new ArrayList<>();
 
     /**
@@ -76,24 +71,14 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
-
-        /** try {
-         Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
-         trackFile.exists();
-         } catch (FileNotFoundException f) {
-         return;
-         }*/
-
-        // TODO: InvalidTrackFormatException
-
-
+        //TODO: invalidTrackFormatException
         Scanner scan = new Scanner(trackFile);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
 
         scan.close();
-
+        //TODO: 2 Methode für List init und Map init
         String zeilenText;
         for (int zeile = 0; zeile < trackList.size(); zeile++) {
             zeilenText = trackList.get(zeile);
@@ -101,7 +86,6 @@ public class Track implements TrackSpecification {
                 trackMap.put(new PositionVector(spalte + 1, zeile + 1), zeilenText.charAt(spalte));
             }
         }
-        getCarsOfTrack(trackFile);
 
         //Test Main
         System.out.println(trackMap.get(new PositionVector(25, 25)));
@@ -114,18 +98,9 @@ public class Track implements TrackSpecification {
         System.out.println();
     }
 
-    private boolean existsFile(File trackFile) throws FileNotFoundException {
-        try {
-            Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
-            trackFile.exists();
-            return true;
-        } catch (FileNotFoundException | InvalidTrackFormatException f) {
-            throw new FileNotFoundException("File not exists!");
-        }
-    }
-
     private boolean checkValidTrack(File trackFile) throws InvalidTrackFormatException {
         //Case: 1. Zeile keine #?
+        //TODO: Key for InvalidTrackFormatException
         for (int index = 0; index < trackList.get(0).length(); index++) {
             if (!(trackList.get(0).charAt(index) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Falsch");
@@ -161,8 +136,8 @@ public class Track implements TrackSpecification {
         return true;
     }
 
-    public void getCarsOfTrack(File trackFile) {
-
+    public Map<Character, PositionVector> getCarsOfTrack() {
+        //TODO: Fertig machen.
         for (int zeile = 0; zeile < trackList.size(); zeile++) {
             for (int spalte = 0; spalte < trackList.get(zeile).length(); spalte++) {
                 String car = String.valueOf(trackList.get(zeile).charAt(spalte));
@@ -174,7 +149,7 @@ public class Track implements TrackSpecification {
                 }
             }
         }
-
+        return null;
     }
 
     /**
@@ -186,6 +161,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
+        //TODO: case switch.
         if (ConfigSpecification.SpaceType.TRACK.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.TRACK;
         } else if (ConfigSpecification.SpaceType.FINISH_DOWN.toString().charAt(0) == trackMap.get(position)) {
@@ -202,6 +178,7 @@ public class Track implements TrackSpecification {
         return ConfigSpecification.SpaceType.WALL;
     }
 
+    //TODO: in Konstruktor
     private void putSpaceTypeInList() {
         spaceTypeList.add(ConfigSpecification.SpaceType.TRACK);
         spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_DOWN);
@@ -283,6 +260,7 @@ public class Track implements TrackSpecification {
                 return spaceTypeChar;
             }
         }*/
+        //TODO: ändern wegen getCarsOfTrack zu map.
         for (int carIndex = 0; carIndex < carCharList.size(); carIndex++) {
             if (trackMap.get(new PositionVector(x, y)).equals(carCharList.get(carIndex))) {
                 if (game.getCarList().get(carIndex).isCrashed()) {
