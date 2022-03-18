@@ -79,6 +79,8 @@ public class Game implements GameSpecification {
     public int getWinner() {
         // TODO: implementation
         throw new UnsupportedOperationException();
+
+        // Entweder das einzig "lebende Auto" oder der Winner Counter des Autos ist korrekt.
     }
 
     /**
@@ -119,9 +121,16 @@ public class Game implements GameSpecification {
 
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {
-
+                if (willCarCrash(), position) {
+                    currentCar.crash();
+                    currentCar.setPosition(position);
+                    break; // TODO: wird das Break do benöigt?
+                }
             }
         }
+
+        // TODO: Hier oder oben?
+        // if (track.getSpaceType(position) == Ziellinie) {
 
         if (!currentCar.isCrashed()) {
             currentCar.move();
@@ -198,7 +207,7 @@ public class Game implements GameSpecification {
         int y = startPosition.getY();
         int error = distanceFastAxis/2; // set to half distance to get a good starting value
 
-        // Print starting position (add to the list)
+        // Print starting position (add to the list) // TODO: Chönt das do zu Problem führe?
         vectorList.add(startPosition);
 
         // path loop:
