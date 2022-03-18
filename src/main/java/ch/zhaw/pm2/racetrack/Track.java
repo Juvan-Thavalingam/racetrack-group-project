@@ -1,6 +1,5 @@
 package ch.zhaw.pm2.racetrack;
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
@@ -96,7 +95,7 @@ public class Track implements TrackSpecification {
         scan.close();
     }
 
-    private void initMap(){
+    private void initMap() {
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
@@ -149,9 +148,9 @@ public class Track implements TrackSpecification {
         for (int zeile = 0; zeile < trackList.size(); zeile++) {
             for (int spalte = 0; spalte < trackList.get(zeile).length(); spalte++) {
                 String car = String.valueOf(trackList.get(zeile).charAt(spalte));
-                if (car.matches("^[\s,#,>]")) {
+                if (car.matches("^[\s#>]")) {
 
-                } else if(carCharList.contains(car)){
+                } else if (carCharList.contains(car)) {
 
                     carCharList.add(trackList.get(zeile).charAt(spalte));
                 }
@@ -169,22 +168,17 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
-        //TODO: case switch.
-        if (TRACK.toString().charAt(0) == trackMap.get(position)) {
-            return TRACK;
-        } else if (FINISH_DOWN.toString().charAt(0) == trackMap.get(position)) {
-            return FINISH_DOWN;
-        } else if (ConfigSpecification.SpaceType.FINISH_LEFT.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_LEFT;
-        } else if (ConfigSpecification.SpaceType.FINISH_RIGHT.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_RIGHT;
-        } else if (ConfigSpecification.SpaceType.FINISH_UP.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_UP;
-        } else if (ConfigSpecification.SpaceType.WALL.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.WALL;
-        }
-        return ConfigSpecification.SpaceType.WALL;
+
+        return switch (trackMap.get(position)) {
+            case ' ' -> TRACK;
+            case 'v' -> FINISH_DOWN;
+            case '<' -> FINISH_LEFT;
+            case '>' -> FINISH_RIGHT;
+            case '^' -> FINISH_UP;
+            case '#' -> WALL;
+        };
     }
+
 
     /**
      * Return the number of cars.
