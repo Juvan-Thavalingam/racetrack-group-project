@@ -66,7 +66,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void setPosition(final PositionVector position) {
-        // TODO: implementation
+        // TODO: implementation (Labinot)
         throw new UnsupportedOperationException();
     }
 
@@ -78,7 +78,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public PositionVector nextPosition() {
-        // TODO: implementation
+        // TODO: implementation (Labinot)
         throw new UnsupportedOperationException();
     }
 
@@ -92,7 +92,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void accelerate(PositionVector.Direction acceleration) {
-        // TODO: implementation
+        // TODO: implementation (Labinot)
         throw new UnsupportedOperationException();
     }
 
