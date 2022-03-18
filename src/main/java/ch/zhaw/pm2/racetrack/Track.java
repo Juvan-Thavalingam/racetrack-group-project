@@ -84,7 +84,7 @@ public class Track implements TrackSpecification {
         System.out.println(trackMap.get(new PositionVector(24,22)));
         System.out.println(trackList.get(0).length());
         System.out.println(trackMap.get(new PositionVector(62,0)));*/
-        getCarsOfTrack();
+        //getCarsOfTrack();
     }
 
    /* public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
@@ -176,7 +176,7 @@ public class Track implements TrackSpecification {
             case '<' -> FINISH_LEFT;
             case '>' -> FINISH_RIGHT;
             case '^' -> FINISH_UP;
-            case '#' -> WALL;
+            default ->  WALL;
         };
     }
 
@@ -272,8 +272,21 @@ public class Track implements TrackSpecification {
      */
     @Override
     public String toString() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        StringBuilder track = new StringBuilder();
+
+        int width = trackList.size();
+        int high = trackList.get(0).length();
+
+        for (int y = 0; y < width; y++) {
+            for (int x = 0; x < high; x++) {
+                track.append(trackMap.get(new PositionVector(x, y)));
+            }
+            if (y != width - 1) {
+                track.append('\n');
+            }
+
+        }
+        return track.toString();
     }
 }
 

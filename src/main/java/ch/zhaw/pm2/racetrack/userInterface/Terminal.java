@@ -31,6 +31,10 @@ public class Terminal {
         initializeTerminal();
     }
 
+    public void printTrack(String track) {
+        textTerminal.print(track);
+    }
+
     private void initializeTerminal() {
         terminalProperties = textTerminal.getProperties();
         terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);

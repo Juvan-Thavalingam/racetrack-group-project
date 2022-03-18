@@ -29,6 +29,10 @@ public class UserInterface {
         }
     }
 
+    public void printTrack(String track) {
+        terminal.printTrack(track);
+    }
+
     public StrategyType selectStrategyType(char carId) {
         return terminal.getStrategy(carId);
     }
