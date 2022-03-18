@@ -6,6 +6,7 @@ import ch.zhaw.pm2.racetrack.given.GameSpecification;
 import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
@@ -35,8 +36,18 @@ public class Game implements GameSpecification {
      */
     public Game (Track track) {
         this.track = track;
-        //carList = track.getCars(); Autos müssen vom Track geholt werden.
+        //createCarForGame(track.x()); die Methode für die Informationen muss noch in Track erstellt werden.
         currentCar = carList.get(0);
+    }
+
+    /**
+     * This method creates the cars and put them in the carList.
+     * @param carInfos is a map with the informations for the creation of the cars.
+     */
+    private void createCarsForGame(Map<Character, PositionVector> carInfos) {
+        for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
+            carList.add(new Car (entry.getKey(), entry.getValue()));
+        }
     }
 
     /**
