@@ -38,6 +38,7 @@ public class Car implements CarSpecification {
      */
     private MoveStrategy moveStrategy;
 
+
     /**
      * Constructor for class Car
      * @param id unique Car identification
