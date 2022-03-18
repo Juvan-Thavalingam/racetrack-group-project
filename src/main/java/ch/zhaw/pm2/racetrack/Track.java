@@ -7,6 +7,7 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.sql.SQLOutput;
 import java.util.*;
 
 /**
@@ -59,7 +60,6 @@ public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
-
     private HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private final List<String> trackList = new ArrayList<>();
     private final List<Character> carCharList = new ArrayList<>();
@@ -77,16 +77,21 @@ public class Track implements TrackSpecification {
         initMap();
 
         //Test Main
-        System.out.println(trackMap.get(new PositionVector(25, 25)));
-        System.out.println(trackMap.get(new PositionVector(25, 23)));
-        System.out.println(trackList.get(0));
-        System.out.println(checkValidTrack(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
-        System.out.println();
+       // System.out.println(trackMap.get(new PositionVector(25, 25)));
+       // System.out.println(trackMap.get(new PositionVector(25, 23)));
+       // System.out.println(trackList.get(0));
+       // System.out.println(checkValidTrack(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
+
+       /* System.out.println(trackMap.containsKey(new PositionVector(24,22)));
+        System.out.println(trackMap.get(new PositionVector(24,22)));
+        System.out.println(trackList.get(0).length());
+        System.out.println(trackMap.get(new PositionVector(62,0)));*/
+        getCarsOfTrack();
     }
 
-   /* public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
         Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
-    }*/
+    }
 
     private void initList(File trackFile) throws FileNotFoundException {
         Scanner scan = new Scanner(trackFile);
@@ -101,7 +106,7 @@ public class Track implements TrackSpecification {
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
             for (int split = 0; split < lineText.length(); split++) {
-                trackMap.put(new PositionVector(split + 1, line + 1), lineText.charAt(split));
+                trackMap.put(new PositionVector(split, line ), lineText.charAt(split));
             }
         }
     }
@@ -146,18 +151,15 @@ public class Track implements TrackSpecification {
 
     public Map<Character, PositionVector> getCarsOfTrack() {
         //TODO: Fertig machen.
-        for (int zeile = 0; zeile < trackList.size(); zeile++) {
-            for (int spalte = 0; spalte < trackList.get(zeile).length(); spalte++) {
-                String car = String.valueOf(trackList.get(zeile).charAt(spalte));
-                if (car.matches("^[\s,#,>]")) {
-
-                } else if(carCharList.contains(car)){
-
-                    carCharList.add(trackList.get(zeile).charAt(spalte));
+        Map<Character,PositionVector> carMap = new HashMap<>();
+        for(int indexLine = 0; indexLine < 25; indexLine++){
+            for(int indexColumn = 0; indexColumn < 62; indexColumn++){
+                if(!(trackMap.get(new PositionVector(indexColumn,indexLine)).toString().matches("[s#^>v<\s]"))){
+                    carMap.put(trackMap.get(new PositionVector(indexColumn,indexLine )), new PositionVector(indexColumn, indexLine));
                 }
             }
         }
-        return null;
+        return carMap;
     }
 
     /**
@@ -183,6 +185,7 @@ public class Track implements TrackSpecification {
         } else if (ConfigSpecification.SpaceType.WALL.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.WALL;
         }
+
         return ConfigSpecification.SpaceType.WALL;
     }
 
