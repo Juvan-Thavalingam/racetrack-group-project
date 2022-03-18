@@ -3,6 +3,8 @@ package ch.zhaw.pm2.racetrack;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
@@ -61,7 +63,6 @@ public class Track implements TrackSpecification {
     private HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private final List<String> trackList = new ArrayList<>();
     private final List<Character> carCharList = new ArrayList<>();
-    private final List<ConfigSpecification.SpaceType> spaceTypeList = new ArrayList<>();
 
     /**
      * Initialize a Track from the given track file.
@@ -72,30 +73,37 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
         //TODO: invalidTrackFormatException
-        Scanner scan = new Scanner(trackFile);
-        while (scan.hasNextLine()) {
-            trackList.add(scan.nextLine());
-        }
-
-        scan.close();
-        //TODO: 2 Methode für List init und Map init
-        String zeilenText;
-        for (int zeile = 0; zeile < trackList.size(); zeile++) {
-            zeilenText = trackList.get(zeile);
-            for (int spalte = 0; spalte < zeilenText.length(); spalte++) {
-                trackMap.put(new PositionVector(spalte + 1, zeile + 1), zeilenText.charAt(spalte));
-            }
-        }
+        initList(trackFile);
+        initMap();
 
         //Test Main
         System.out.println(trackMap.get(new PositionVector(25, 25)));
         System.out.println(trackMap.get(new PositionVector(25, 23)));
-        putSpaceTypeInList();
-        System.out.println(spaceTypeList.size());
-        System.out.println(spaceTypeList.get(0));
         System.out.println(trackList.get(0));
         System.out.println(checkValidTrack(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
         System.out.println();
+    }
+
+   /* public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+        Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
+    }*/
+
+    private void initList(File trackFile) throws FileNotFoundException {
+        Scanner scan = new Scanner(trackFile);
+        while (scan.hasNextLine()) {
+            trackList.add(scan.nextLine());
+        }
+        scan.close();
+    }
+
+    private void initMap(){
+        String lineText;
+        for (int line = 0; line < trackList.size(); line++) {
+            lineText = trackList.get(line);
+            for (int split = 0; split < lineText.length(); split++) {
+                trackMap.put(new PositionVector(split + 1, line + 1), lineText.charAt(split));
+            }
+        }
     }
 
     private boolean checkValidTrack(File trackFile) throws InvalidTrackFormatException {
@@ -162,10 +170,10 @@ public class Track implements TrackSpecification {
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
         //TODO: case switch.
-        if (ConfigSpecification.SpaceType.TRACK.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.TRACK;
-        } else if (ConfigSpecification.SpaceType.FINISH_DOWN.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_DOWN;
+        if (TRACK.toString().charAt(0) == trackMap.get(position)) {
+            return TRACK;
+        } else if (FINISH_DOWN.toString().charAt(0) == trackMap.get(position)) {
+            return FINISH_DOWN;
         } else if (ConfigSpecification.SpaceType.FINISH_LEFT.toString().charAt(0) == trackMap.get(position)) {
             return ConfigSpecification.SpaceType.FINISH_LEFT;
         } else if (ConfigSpecification.SpaceType.FINISH_RIGHT.toString().charAt(0) == trackMap.get(position)) {
@@ -176,16 +184,6 @@ public class Track implements TrackSpecification {
             return ConfigSpecification.SpaceType.WALL;
         }
         return ConfigSpecification.SpaceType.WALL;
-    }
-
-    //TODO: in Konstruktor
-    private void putSpaceTypeInList() {
-        spaceTypeList.add(ConfigSpecification.SpaceType.TRACK);
-        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_DOWN);
-        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_LEFT);
-        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_RIGHT);
-        spaceTypeList.add(ConfigSpecification.SpaceType.FINISH_UP);
-        spaceTypeList.add(ConfigSpecification.SpaceType.WALL);
     }
 
     /**
