@@ -1,9 +1,12 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
+import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
@@ -13,30 +16,38 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  * and if we have a winner.
  */
 public class Game implements GameSpecification {
+
     public static final int NO_WINNER = -1;
     private List<Car> carList;
     private Car currentCar;
+    private Track track;
 
     /**
-     * Constructs the Game Object and creates the cars
-     * TODO:
-     *
-     * @param track the track on which the game is played
+     * Return a list with cars.
+     * @return all cars.
      */
-    public Game(Track track) {
-
-    }
-
-
     public List<Car> getCarList(){
         return  carList;
     }
     /**
-     * This method adds a car to the carList.
-     * @param car specifies the car
+     * This constructor creates a Game object and creates the cars.
+     * The track is also initialised.
+     * @param track the track on which the game is played
      */
-    public void addCar(Car car){
-        carList.add(car);
+    public Game (Track track) {
+        this.track = track;
+        //createCarForGame(track.x()); die Methode für die Informationen muss noch in Track erstellt werden.
+        currentCar = carList.get(0);
+    }
+
+    /**
+     * This method creates the cars and put them in the carList.
+     * @param carInfos is a map with the informations for the creation of the cars.
+     */
+    private void createCarsForGame(Map<Character, PositionVector> carInfos) {
+        for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
+            carList.add(new Car (entry.getKey(), entry.getValue()));
+        }
     }
 
     /**
@@ -87,6 +98,8 @@ public class Game implements GameSpecification {
     public int getWinner() {
         // TODO: implementation
         throw new UnsupportedOperationException();
+
+        // Entweder das einzig "lebende Auto" oder der Winner Counter des Autos ist korrekt.
     }
 
     /**
@@ -117,8 +130,31 @@ public class Game implements GameSpecification {
      */
     @Override
     public void doCarTurn(Direction acceleration) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        PositionVector currentPosition;
+        PositionVector newPosition;
+
+        currentPosition = currentCar.getPosition();
+        currentCar.accelerate(acceleration);
+        newPosition = currentCar.getPosition();
+
+        if (!currentCar.isCrashed()) {
+            for (PositionVector position : calculatePath(currentPosition, newPosition)) {
+                if (willCarCrash(0, position)) {
+                    currentCar.crash();
+                    currentCar.setPosition(position);
+                    break; // TODO: wird das Break do benöigt?
+                }
+            }
+        }
+
+        // TODO: Hier oder oben?
+        // if (track.getSpaceType(position) == Ziellinie) {
+
+        if (!currentCar.isCrashed()) {
+            currentCar.move();
+        }
+
     }
 
     /**
@@ -190,7 +226,7 @@ public class Game implements GameSpecification {
         int y = startPosition.getY();
         int error = distanceFastAxis/2; // set to half distance to get a good starting value
 
-        // Print starting position (add to the list)
+        // Print starting position (add to the list) // TODO: Chönt das do zu Problem führe?
         vectorList.add(startPosition);
 
         // path loop:
@@ -228,8 +264,17 @@ public class Game implements GameSpecification {
      */
     @Override
     public boolean willCarCrash(int carIndex, PositionVector position) {
+
+        boolean willCrash = false;
+
         // TODO: implementation
-        throw new UnsupportedOperationException();
+        if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
+            // Was soll mit dem betroffenem Auto passieren?
+            //carList.get(carIndex);
+            willCrash = true;
+        }
+
+        return willCrash;
     }
 
 }

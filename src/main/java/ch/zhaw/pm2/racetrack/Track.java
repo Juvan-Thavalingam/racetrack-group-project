@@ -6,7 +6,9 @@ import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+
 import java.util.HashMap;
+
 import java.util.List;
 import java.util.Scanner;
 
@@ -60,6 +62,7 @@ public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
+
     private HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private List<String> trackList = new ArrayList<>();
     private List<Character> carCharList = new ArrayList<>();
@@ -73,6 +76,7 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+
         /** try {
          Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
          trackFile.exists();
@@ -82,10 +86,12 @@ public class Track implements TrackSpecification {
 
         // TODO: InvalidTrackFormatException
 
+
         Scanner scan = new Scanner(trackFile);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
+
         scan.close();
 
         String zeilenText;
@@ -156,20 +162,19 @@ public class Track implements TrackSpecification {
     }
 
     public void getCarsOfTrack(File trackFile) {
+
         for (int zeile = 0; zeile < trackList.size(); zeile++) {
             for (int spalte = 0; spalte < trackList.get(zeile).length(); spalte++) {
                 String car = String.valueOf(trackList.get(zeile).charAt(spalte));
                 if (car.matches("^[\s,#,>]")) {
+
                 } else if(carCharList.contains(car)){
 
                     carCharList.add(trackList.get(zeile).charAt(spalte));
                 }
             }
         }
-    }
 
-    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
-        Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
     }
 
     /**

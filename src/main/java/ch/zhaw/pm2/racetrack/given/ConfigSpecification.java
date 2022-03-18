@@ -51,4 +51,9 @@ public interface ConfigSpecification {
             return value;
         }
     }
+
+    //TODO: Ask
+    public enum PrintType {
+        INSTRUCTION, INFORMATION, ERROR
+    }
 }
