@@ -1,5 +1,16 @@
 package ch.zhaw.pm2.racetrack;
 
 public class InvalidFileFormatException extends Exception {
-    // TODO: implementation
+
+    private String key; // property for diagnostic/recovery
+
+    public InvalidFileFormatException(String key) {
+        this.key = key;
+    }
+    public String getKey() {
+        return key;
+    }
+    public String toString() {
+        return "Invalid file format: '" + key +"'.";
+    }
 }
