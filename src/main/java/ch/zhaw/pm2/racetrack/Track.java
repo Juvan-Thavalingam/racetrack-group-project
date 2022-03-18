@@ -7,7 +7,6 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.sql.SQLOutput;
 import java.util.*;
 
 /**
@@ -60,6 +59,7 @@ public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
+
     private HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private final List<String> trackList = new ArrayList<>();
     private final List<Character> carCharList = new ArrayList<>();
@@ -89,9 +89,9 @@ public class Track implements TrackSpecification {
         getCarsOfTrack();
     }
 
-    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+   /* public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
         Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
-    }
+    }*/
 
     private void initList(File trackFile) throws FileNotFoundException {
         Scanner scan = new Scanner(trackFile);
@@ -101,7 +101,7 @@ public class Track implements TrackSpecification {
         scan.close();
     }
 
-    private void initMap(){
+    private void initMap() {
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
@@ -171,22 +171,15 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
-        //TODO: case switch.
-        if (TRACK.toString().charAt(0) == trackMap.get(position)) {
-            return TRACK;
-        } else if (FINISH_DOWN.toString().charAt(0) == trackMap.get(position)) {
-            return FINISH_DOWN;
-        } else if (ConfigSpecification.SpaceType.FINISH_LEFT.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_LEFT;
-        } else if (ConfigSpecification.SpaceType.FINISH_RIGHT.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_RIGHT;
-        } else if (ConfigSpecification.SpaceType.FINISH_UP.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.FINISH_UP;
-        } else if (ConfigSpecification.SpaceType.WALL.toString().charAt(0) == trackMap.get(position)) {
-            return ConfigSpecification.SpaceType.WALL;
-        }
 
-        return ConfigSpecification.SpaceType.WALL;
+        return switch (trackMap.get(position)) {
+            case ' ' -> TRACK;
+            case 'v' -> FINISH_DOWN;
+            case '<' -> FINISH_LEFT;
+            case '>' -> FINISH_RIGHT;
+            case '^' -> FINISH_UP;
+            case '#' -> WALL;
+        };
     }
 
     /**
