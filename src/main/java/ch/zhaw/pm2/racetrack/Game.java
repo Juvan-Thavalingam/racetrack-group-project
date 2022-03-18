@@ -1,5 +1,6 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
 import javax.swing.text.Position;
@@ -121,7 +122,7 @@ public class Game implements GameSpecification {
 
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {
-                if (willCarCrash(), position) {
+                if (willCarCrash(0, position)) {
                     currentCar.crash();
                     currentCar.setPosition(position);
                     break; // TODO: wird das Break do benöigt?
@@ -245,12 +246,17 @@ public class Game implements GameSpecification {
      */
     @Override
     public boolean willCarCrash(int carIndex, PositionVector position) {
+
+        boolean willCrash = false;
+
         // TODO: implementation
-        if (track.getSpaceType(position) == SpaceType.WALL) {
+        if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
             // Was soll mit dem betroffenem Auto passieren?
             //carList.get(carIndex);
-            return true;
+            willCrash = true;
         }
+
+        return willCrash;
     }
 
 }
