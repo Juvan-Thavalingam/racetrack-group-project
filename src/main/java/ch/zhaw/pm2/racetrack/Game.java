@@ -22,22 +22,16 @@ public class Game implements GameSpecification {
     private Track track;
 
     /**
-     * Constructs the Game Object and creates the cars
-     * TODO:
-     *
-     * @param track the track on which the game is played
+     * Return a list with cars.
+     * @return all cars.
      */
-    public Game(Track track) {
-
-    }
-
-
     public List<Car> getCarList(){
         return  carList;
     }
     /**
-     * This constructor creates a Game object that includes a Track object.
-     * @param track defines the desired track for the game.
+     * This constructor creates a Game object and creates the cars.
+     * The track is also initialised.
+     * @param track the track on which the game is played
      */
     public Game (Track track) {
         this.track = track;
