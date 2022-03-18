@@ -1,8 +1,6 @@
 package ch.zhaw.pm2.racetrack;
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
-
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
@@ -60,7 +58,7 @@ public class Track implements TrackSpecification {
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
 
-    private HashMap<PositionVector, Character> trackMap = new HashMap<>();
+    private final HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private final List<String> trackList = new ArrayList<>();
     private final List<Character> carCharList = new ArrayList<>();
 
