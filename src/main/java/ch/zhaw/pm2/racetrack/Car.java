@@ -91,7 +91,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void accelerate(PositionVector.Direction acceleration) {
-        // TODO: implementation (Labinot)
+        setVelocity(PositionVector.add(getVelocity(), acceleration.vector));
         throw new UnsupportedOperationException();
     }
 
@@ -158,5 +158,9 @@ public class Car implements CarSpecification {
 
     public PositionVector getVelocity() {
         return velocity;
+    }
+
+    public void setVelocity(PositionVector velocity) {
+        this.velocity = velocity;
     }
 }
