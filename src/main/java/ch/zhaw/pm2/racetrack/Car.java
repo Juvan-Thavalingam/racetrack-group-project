@@ -155,4 +155,8 @@ public class Car implements CarSpecification {
     public PositionVector getCurrentVelocity() {
         return velocity;
     }
+
+    public PositionVector getVelocity() {
+        return velocity;
+    }
 }
