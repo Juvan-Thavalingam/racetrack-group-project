@@ -33,6 +33,7 @@ public class TextInterface implements UserInterface {
 
     @Override
     public void printTrack(String track) {
+        terminal.clearTerminal();
         terminal.printTrack(track);
     }
 
