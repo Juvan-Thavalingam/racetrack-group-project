@@ -78,8 +78,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public PositionVector nextPosition() {
-        // TODO: implementation (Labinot)
-        throw new UnsupportedOperationException();
+        return PositionVector.add(position, velocity);
     }
 
     /**
