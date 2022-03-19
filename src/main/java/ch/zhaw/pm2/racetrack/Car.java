@@ -38,6 +38,7 @@ public class Car implements CarSpecification {
      */
     private MoveStrategy moveStrategy;
 
+
     /**
      * Constructor for class Car
      * @param id unique Car identification
@@ -46,6 +47,14 @@ public class Car implements CarSpecification {
     public Car(char id, PositionVector position) {
         this.id = id;
         setPosition(position);
+    }
+
+    /**
+     * Get the id of the car.
+     * @return a char containing the id of the car
+     */
+    public char getCarID() {
+        return id;
     }
 
     /**
@@ -130,5 +139,21 @@ public class Car implements CarSpecification {
      */
     public MoveStrategy getMoveStrategy() {
         return this.moveStrategy;
+    }
+
+    /**
+     * Get current position of the car.
+     * @return PositionVector
+     */
+    public PositionVector getPosition() {
+        return position;
+    }
+
+    /**
+     * Get current velocity of the car.
+     * @return PositionVector
+     */
+    public PositionVector getCurrentVelocity() {
+        return velocity;
     }
 }

@@ -1,8 +1,12 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
+import javax.swing.text.Position;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
@@ -12,7 +16,39 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  * and if we have a winner.
  */
 public class Game implements GameSpecification {
+
     public static final int NO_WINNER = -1;
+    private List<Car> carList;
+    private Car currentCar;
+    private Track track;
+
+    /**
+     * Return a list with cars.
+     * @return all cars.
+     */
+    public List<Car> getCarList(){
+        return  carList;
+    }
+    /**
+     * This constructor creates a Game object and creates the cars.
+     * The track is also initialised.
+     * @param track the track on which the game is played
+     */
+    public Game (Track track) {
+        this.track = track;
+        //createCarForGame(track.x()); die Methode für die Informationen muss noch in Track erstellt werden.
+        currentCar = carList.get(0);
+    }
+
+    /**
+     * This method creates the cars and put them in the carList.
+     * @param carInfos is a map with the informations for the creation of the cars.
+     */
+    private void createCarsForGame(Map<Character, PositionVector> carInfos) {
+        for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
+            carList.add(new Car (entry.getKey(), entry.getValue()));
+        }
+    }
 
     /**
      * Return the index of the current active car.
@@ -21,8 +57,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getCurrentCarIndex() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.indexOf(currentCar);
     }
 
     /**
@@ -32,8 +67,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getCarID();
     }
 
     /**
@@ -43,8 +77,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarPosition(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getPosition();
     }
 
     /**
@@ -54,8 +87,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return carList.get(carIndex).getCurrentVelocity();
     }
 
     /**
@@ -66,6 +98,8 @@ public class Game implements GameSpecification {
     public int getWinner() {
         // TODO: implementation
         throw new UnsupportedOperationException();
+
+        // Entweder das einzig "lebende Auto" oder der Winner Counter des Autos ist korrekt.
     }
 
     /**
@@ -96,8 +130,31 @@ public class Game implements GameSpecification {
      */
     @Override
     public void doCarTurn(Direction acceleration) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        PositionVector currentPosition;
+        PositionVector newPosition;
+
+        currentPosition = currentCar.getPosition();
+        currentCar.accelerate(acceleration);
+        newPosition = currentCar.getPosition();
+
+        if (!currentCar.isCrashed()) {
+            for (PositionVector position : calculatePath(currentPosition, newPosition)) {
+                if (willCarCrash(0, position)) {
+                    currentCar.crash();
+                    currentCar.setPosition(position);
+                    break; // TODO: wird das Break do benöigt?
+                }
+            }
+        }
+
+        // TODO: Hier oder oben?
+        // if (track.getSpaceType(position) == Ziellinie) {
+
+        if (!currentCar.isCrashed()) {
+            currentCar.move();
+        }
+
     }
 
     /**
@@ -105,8 +162,12 @@ public class Game implements GameSpecification {
      */
     @Override
     public void switchToNextActiveCar() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        if (getCurrentCarIndex() + 1 == carList.size()) {
+            currentCar = carList.get(0);
+        } else {
+            currentCar = carList.get(getCurrentCarIndex() + 1);
+        }
     }
 
     /**
@@ -123,8 +184,76 @@ public class Game implements GameSpecification {
      */
     @Override
     public List<PositionVector> calculatePath(PositionVector startPosition, PositionVector endPosition) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        List<PositionVector> vectorList = new ArrayList<>();
+
+        // Use Bresenham's algorithm to determine positions.
+        // Relative Distance (x & y axis) between end- and starting position
+        int diffX = endPosition.getX() - startPosition.getX();
+        int diffY = endPosition.getY() - startPosition.getY();
+
+        // Absolute distance (x & y axis) between end- and starting position
+        int distX = Math.abs(diffX);
+        int distY = Math.abs(diffY);
+
+        // Direction of vector on x & y axis (-1: to left/down, 0: none, +1 : to right/up)
+        int dirX = Integer.signum(diffX);
+        int dirY = Integer.signum(diffY);
+
+        // Determine which axis is the fast direction and set parallel/diagonal step values
+        int parallelStepX, parallelStepY;
+        int diagonalStepX, diagonalStepY;
+        int distanceSlowAxis, distanceFastAxis;
+
+        if (distX > distY) {
+            // x axis is the 'fast' direction
+            parallelStepX = dirX; parallelStepY = 0; // parallel step only moves in x direction
+            diagonalStepX = dirX; diagonalStepY = dirY; // diagonal step moves in both directions
+            distanceSlowAxis = distY;
+            distanceFastAxis = distX;
+
+        } else {
+            // y axis is the 'fast' direction
+            parallelStepX = 0; parallelStepY = dirY; // parallel step only moves in y direction
+            diagonalStepX = dirX; diagonalStepY = dirY; // diagonal step moves in both directions
+            distanceSlowAxis = distX;
+            distanceFastAxis = distY;
+
+        }
+
+        // initialize path loop
+        int x = startPosition.getX();
+        int y = startPosition.getY();
+        int error = distanceFastAxis/2; // set to half distance to get a good starting value
+
+        // Print starting position (add to the list) // TODO: Chönt das do zu Problem führe?
+        vectorList.add(startPosition);
+
+        // path loop:
+        // by default step parallel to the fast axis.
+        // if error value gets negative take a diagonal step
+        // this happens approximately every (distanceFastAxis / distanceSlowAxis) steps
+        for (int step = 0; step < distanceFastAxis; step++) {
+            error -= distanceSlowAxis; // update error value
+
+            if (error < 0) {
+                error += distanceFastAxis; // correct error value to be positive again
+
+                // step into slow direction; diagonal step
+                x += diagonalStepX;
+                y += diagonalStepY;
+
+            } else {
+                // step into fast direction; parallel step
+                x += parallelStepX;
+                y += parallelStepY;
+            }
+
+            // Print position (add to the list)
+            vectorList.add(new PositionVector(x, y));
+        }
+
+        return vectorList;
     }
 
     /**
@@ -135,7 +264,17 @@ public class Game implements GameSpecification {
      */
     @Override
     public boolean willCarCrash(int carIndex, PositionVector position) {
+
+        boolean willCrash = false;
+
         // TODO: implementation
-        throw new UnsupportedOperationException();
+        if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
+            // Was soll mit dem betroffenem Auto passieren?
+            //carList.get(carIndex);
+            willCrash = true;
+        }
+
+        return willCrash;
     }
+
 }

@@ -3,8 +3,8 @@ package ch.zhaw.pm2.racetrack.userInterface;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType;
-import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*; //TODO: ask
 
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -17,7 +17,6 @@ public class UserInterface {
         terminal = new Terminal();
     }
 
-    //TODO: ask
     public void closeTerminal() {
         terminal.closeTerminal();
     }
@@ -30,8 +29,12 @@ public class UserInterface {
         }
     }
 
+    public void printTrack(String track) {
+        terminal.printTrack(track);
+    }
+
     public StrategyType selectStrategyType(char carId) {
-       return terminal.getStrategy(carId);
+        return terminal.getStrategy(carId);
     }
 
     public File selectTrackFile() {
@@ -70,32 +73,14 @@ public class UserInterface {
     }
 
     private File[] getTrackFileList() {
-        File[] trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
+        File[] trackFileList;
+        trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
 
         try {
-            if (trackFileList.length == EMPTY) {
-                printMessage(ERROR, "noTrack");
-                System.out.println("no File found"); //TODO: delete later
-            } else {
-                return trackFileList;
-            }
+            return trackFileList;
         } catch (NullPointerException exception) {
             printMessage(ERROR, "noTrackFolder");
         }
-
-        return null;
-
-        //TODO: ask
-        /*if (trackFileList == null){
-            textUI.printNoFolderFound();
-            textUI.askToEndTextTerminal();
-        }
-        if (trackFileList.length == EMPTY) {
-            textUI.printNoFileFound();
-            textUI.askToEndTextTerminal();
-        } else {
-            File track = textUI.getTrackFile(trackFileList);
-            System.out.println(track);
-        }*/
+        return trackFileList;
     }
 }
