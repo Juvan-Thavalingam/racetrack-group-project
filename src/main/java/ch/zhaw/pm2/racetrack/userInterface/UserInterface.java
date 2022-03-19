@@ -11,6 +11,8 @@ public interface UserInterface {
 
     void printTrack(String track);
 
+    void clearTerminal();
+
     StrategyType selectStrategyType(char carId);
 
     File selectTrackFile();

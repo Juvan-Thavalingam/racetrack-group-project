@@ -5,6 +5,7 @@ import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 /**
@@ -21,7 +22,10 @@ public class Terminal {
     private final Message message;
 
     private final static int PANEL_WIDTH = 900;
-    private final static int PANEL_HEIGHT = 900;
+    private final static int PANEL_HEIGHT = 700;
+    private static final Color BACKGROUND_COLOR = Color.BLACK;
+    private static final Color OUTPUT_COLOR = Color.ORANGE;
+    private static final Color INPUT_COLOR = Color.RED;
 
 
     public Terminal() {
@@ -31,14 +35,21 @@ public class Terminal {
         initializeTerminal();
     }
 
-    public void printTrack(String track) {
-        textTerminal.print(track);
-    }
-
     private void initializeTerminal() {
         terminalProperties = textTerminal.getProperties();
+        textTerminal.setBookmark("Clear");
+
+        terminalProperties.setPromptBold(true);
+        terminalProperties.setInputBold(true);
+
         terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
-        textTerminal.setBookmark("EmptyScreen");
+        terminalProperties.setPaneBackgroundColor(BACKGROUND_COLOR);
+        terminalProperties.setInputColor(INPUT_COLOR);
+        terminalProperties.setPromptColor(OUTPUT_COLOR);
+    }
+
+    public void printTrack(String track) {
+        textTerminal.print(track);
     }
 
     public void printInstructionMessage(String key) {
@@ -51,6 +62,13 @@ public class Terminal {
 
     public void printErrorMessage(String key) {
         textTerminal.println(message.getError(key));
+    }
+
+    /**
+     * Clears the Terminal from content.
+     */
+    public void clearTerminal() {
+        textTerminal.resetToBookmark("Clear");
     }
 
     /**
@@ -70,6 +88,7 @@ public class Terminal {
      * @return the Strategy Enum
      */
     public StrategyType getStrategy(char carId) {
+        textTerminal.printf(message.getInstruction("chooseStrategy") + " '%c'", carId);
         return textIO.newEnumInputReader(StrategyType.class).read();
     }
 

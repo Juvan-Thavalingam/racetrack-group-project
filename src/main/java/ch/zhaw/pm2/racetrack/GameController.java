@@ -1,5 +1,6 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
@@ -23,11 +24,14 @@ public class GameController {
     private void setup() {
         textInterface = new TextInterface();
         textInterface.printMessage(INFORMATION, "welcome");
+
+        ConfigSpecification.StrategyType test = textInterface.selectStrategyType('A');
+
+
         initTrack();
 
-        //TEST
+        //Testing
         textInterface.printTrack(track.toString());
-
     }
 
     private void initTrack() {
@@ -38,7 +42,7 @@ public class GameController {
         } catch (FileNotFoundException exception) {
             textInterface.printMessage(ERROR, "noTrack");
             textInterface.closeTerminal();
-        } catch (InvalidTrackFormatException exception){
+        } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(ERROR, "invalidTrack");
             textInterface.closeTerminal();
         }

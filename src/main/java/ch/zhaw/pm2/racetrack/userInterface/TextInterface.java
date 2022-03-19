@@ -37,6 +37,11 @@ public class TextInterface implements UserInterface {
     }
 
     @Override
+    public void clearTerminal() {
+        terminal.clearTerminal();
+    }
+
+    @Override
     public StrategyType selectStrategyType(char carId) {
         return terminal.getStrategy(carId);
     }
