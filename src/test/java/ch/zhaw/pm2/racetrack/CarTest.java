@@ -36,4 +36,24 @@ public class CarTest {
         // Checks if the current Position ist still the same as at the beginning.
         assertEquals(startingPosition, endingPosition);
     }
+
+    @Test
+    void accelerate() {
+        PositionVector startingVelocity = new PositionVector(newCar.getVelocity());
+        PositionVector currentVelocity = new PositionVector(0, 0);
+        PositionVector currentAcceleration = new PositionVector(PositionVector.Direction.UP_LEFT.vector);
+
+        PositionVector expectedResult =
+            new PositionVector(PositionVector.add(currentVelocity, currentAcceleration));
+
+        newCar.accelerate(PositionVector.Direction.UP_LEFT);
+
+        PositionVector calculatedResult = newCar.getVelocity();
+        PositionVector endingVelocity = new PositionVector(newCar.getVelocity());
+        PositionVector expectedVelocity =
+            new PositionVector(PositionVector.add(startingVelocity, currentAcceleration));
+
+        assertEquals(expectedResult, calculatedResult);
+        assertEquals(expectedVelocity, endingVelocity);
+    }
 }
