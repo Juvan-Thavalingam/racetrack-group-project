@@ -77,11 +77,7 @@ public class UserInterface {
         trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
 
         try {
-            if (trackFileList.length == EMPTY) {
-                printMessage(ERROR, "noTrack");
-            } else {
-                return trackFileList;
-            }
+            return trackFileList;
         } catch (NullPointerException exception) {
             printMessage(ERROR, "noTrackFolder");
         }

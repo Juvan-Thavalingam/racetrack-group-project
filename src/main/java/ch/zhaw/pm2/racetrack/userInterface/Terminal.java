@@ -74,6 +74,12 @@ public class Terminal {
     }
 
     public void closeTerminal() {
-        textTerminal.abort();
+        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
+        if (endIt) {
+            textIO.dispose();
+        } else {
+            //TODO: Was besseres?
+            closeTerminal();
+        }
     }
 }

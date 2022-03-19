@@ -70,15 +70,14 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
-        //TODO: invalidTrackFormatException
         initList(trackFile);
         initMap();
 
         //Test Main
-       // System.out.println(trackMap.get(new PositionVector(25, 25)));
-       // System.out.println(trackMap.get(new PositionVector(25, 23)));
-       // System.out.println(trackList.get(0));
-       // System.out.println(checkValidTrack(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
+        // System.out.println(trackMap.get(new PositionVector(25, 25)));
+        // System.out.println(trackMap.get(new PositionVector(25, 23)));
+        // System.out.println(trackList.get(0));
+        // System.out.println(checkValidTrack(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
 
        /* System.out.println(trackMap.containsKey(new PositionVector(24,22)));
         System.out.println(trackMap.get(new PositionVector(24,22)));
@@ -91,7 +90,15 @@ public class Track implements TrackSpecification {
         Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
     }*/
 
-    private void initList(File trackFile) throws FileNotFoundException {
+    private void initList(File trackFile) throws FileNotFoundException, InvalidTrackFormatException{
+        if (!trackFile.exists()){
+            throw new FileNotFoundException();
+        }
+        if (false) {
+            //TODO: invalidTrackFormatException
+            String key = "error";
+            throw new InvalidTrackFormatException(key);
+        }
         Scanner scan = new Scanner(trackFile);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
@@ -104,7 +111,7 @@ public class Track implements TrackSpecification {
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
             for (int split = 0; split < lineText.length(); split++) {
-                trackMap.put(new PositionVector(split, line ), lineText.charAt(split));
+                trackMap.put(new PositionVector(split, line), lineText.charAt(split));
             }
         }
     }
@@ -149,11 +156,11 @@ public class Track implements TrackSpecification {
 
     public Map<Character, PositionVector> getCarsOfTrack() {
         //TODO: Fertig machen.
-        Map<Character,PositionVector> carMap = new HashMap<>();
-        for(int indexLine = 0; indexLine < 25; indexLine++){
-            for(int indexColumn = 0; indexColumn < 62; indexColumn++){
-                if(!(trackMap.get(new PositionVector(indexColumn,indexLine)).toString().matches("[s#^>v<\s]"))){
-                    carMap.put(trackMap.get(new PositionVector(indexColumn,indexLine )), new PositionVector(indexColumn, indexLine));
+        Map<Character, PositionVector> carMap = new HashMap<>();
+        for (int indexLine = 0; indexLine < 25; indexLine++) {
+            for (int indexColumn = 0; indexColumn < 62; indexColumn++) {
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[s#^>v<\s]"))) {
+                    carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
                 }
             }
         }
@@ -176,7 +183,7 @@ public class Track implements TrackSpecification {
             case '<' -> FINISH_LEFT;
             case '>' -> FINISH_RIGHT;
             case '^' -> FINISH_UP;
-            default ->  WALL;
+            default -> WALL;
         };
     }
 
@@ -272,62 +279,52 @@ public class Track implements TrackSpecification {
      */
     @Override
     public String toString() {
-        String track = "";
+        StringBuilder track = new StringBuilder();
 
         int width = getMaxMapX();
         int high = getMaxMapY();
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
-                track = track + trackMap.get(new PositionVector(x, y));
-
+                track.append(trackMap.get(new PositionVector(x, y)));
                 if (x == width) {
-                    track = track + "\n";
+                    track.append("\n");
                 }
             }
-
         }
         return track.toString();
     }
 
     /**
      * Get the max X of the trackMap.
+     *
      * @return the max X as int.
      */
     private int getMaxMapX() {
-
         int maxX = 0;
 
         for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
-
             if (entry.getKey().getX() > maxX) {
                 maxX = entry.getKey().getX();
             }
-
         }
-
         return maxX;
-
     }
 
     /**
      * Get the max Y of the trackMap.
+     *
      * @return the max Y as int.
      */
     private int getMaxMapY() {
-
         int maxY = 0;
 
         for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
-
             if (entry.getKey().getY() > maxY) {
                 maxY = entry.getKey().getY();
             }
-
         }
-
         return maxY;
-
     }
 }
 

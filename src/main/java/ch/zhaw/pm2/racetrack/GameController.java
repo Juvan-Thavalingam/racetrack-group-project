@@ -1,6 +1,8 @@
 package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.userInterface.UserInterface;
+
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.INFORMATION;
 
 import java.io.File;
@@ -14,17 +16,32 @@ public class GameController {
         userInterface = new UserInterface();
     }
 
-    public void run() throws InvalidTrackFormatException, FileNotFoundException {
+    public void run() {
         setup();
     }
 
-    private void setup() throws InvalidTrackFormatException, FileNotFoundException {
+    private void setup() {
         userInterface = new UserInterface();
         userInterface.printMessage(INFORMATION, "welcome");
-        File trackFile = userInterface.selectTrackFile();
-        System.out.println(trackFile);
-        track = new Track(trackFile);
+        initTrack();
+
+        //TEST
         userInterface.printTrack(track.toString());
+
+    }
+
+    private void initTrack() {
+        File trackFile = userInterface.selectTrackFile();
+
+        try {
+            track = new Track(trackFile);
+        } catch (FileNotFoundException exception) {
+            userInterface.printMessage(ERROR, "noTrack");
+            userInterface.closeTerminal();
+        } catch (InvalidTrackFormatException exception){
+            userInterface.printMessage(ERROR, "invalidTrack");
+            userInterface.closeTerminal();
+        }
 
     }
 }
