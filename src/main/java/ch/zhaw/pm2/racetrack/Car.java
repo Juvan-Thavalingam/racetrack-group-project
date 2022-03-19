@@ -92,7 +92,6 @@ public class Car implements CarSpecification {
     @Override
     public void accelerate(PositionVector.Direction acceleration) {
         setVelocity(PositionVector.add(getVelocity(), acceleration.vector));
-        throw new UnsupportedOperationException();
     }
 
     /**
