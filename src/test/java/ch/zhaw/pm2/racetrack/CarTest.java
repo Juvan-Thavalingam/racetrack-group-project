@@ -26,8 +26,7 @@ public class CarTest {
         PositionVector currentAcceleration = new PositionVector(PositionVector.Direction.DOWN_LEFT.vector);
 
         newCar.accelerate(PositionVector.Direction.DOWN_LEFT);
-        PositionVector expectedResult =
-            new PositionVector(
+        PositionVector expectedResult = new PositionVector(
                 currentPosition.getX() + currentAcceleration.getX(),
                 currentPosition.getY() + currentAcceleration.getY());
         PositionVector calculatedResult = newCar.nextPosition();
@@ -44,15 +43,13 @@ public class CarTest {
         PositionVector currentVelocity = new PositionVector(0, 0);
         PositionVector currentAcceleration = new PositionVector(PositionVector.Direction.UP_LEFT.vector);
 
-        PositionVector expectedResult =
-            new PositionVector(PositionVector.add(currentVelocity, currentAcceleration));
+        PositionVector expectedResult = new PositionVector(PositionVector.add(currentVelocity, currentAcceleration));
 
         newCar.accelerate(PositionVector.Direction.UP_LEFT);
 
         PositionVector calculatedResult = newCar.getVelocity();
         PositionVector endingVelocity = new PositionVector(newCar.getVelocity());
-        PositionVector expectedVelocity =
-            new PositionVector(PositionVector.add(startingVelocity, currentAcceleration));
+        PositionVector expectedVelocity = new PositionVector(PositionVector.add(startingVelocity, currentAcceleration));
 
         assertEquals(expectedResult, calculatedResult);
         assertEquals(expectedVelocity, endingVelocity);
@@ -73,5 +70,12 @@ public class CarTest {
         PositionVector newPosition = new PositionVector(3, 4);
         newCar.setPosition(newPosition);
         Assertions.assertEquals(newPosition, newCar.getPosition());
+    }
+
+    @Test
+    public void testCrash() {
+        Assertions.assertFalse(newCar.isCrashed());
+        newCar.crash();
+        Assertions.assertTrue(newCar.isCrashed());
     }
 }
