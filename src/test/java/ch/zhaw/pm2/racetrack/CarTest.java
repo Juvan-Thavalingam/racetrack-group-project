@@ -56,4 +56,14 @@ public class CarTest {
         assertEquals(expectedResult, calculatedResult);
         assertEquals(expectedVelocity, endingVelocity);
     }
+
+    @Test
+    void testIfCarMove() {
+        PositionVector endPosition = new PositionVector(4, 4);
+        newCar.accelerate(PositionVector.Direction.DOWN_LEFT);
+        newCar.move();
+
+        PositionVector actualEndposition = newCar.getPosition();
+        assertEquals(endPosition, actualEndposition);
+    }
 }
