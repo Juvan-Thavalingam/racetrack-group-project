@@ -1,6 +1,7 @@
 package ch.zhaw.pm2.racetrack;
 
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -65,5 +66,12 @@ public class CarTest {
 
         PositionVector actualEndposition = newCar.getPosition();
         assertEquals(endPosition, actualEndposition);
+    }
+
+    @Test
+    public void testSetPosition() {
+        PositionVector newPosition = new PositionVector(3, 4);
+        newCar.setPosition(newPosition);
+        Assertions.assertEquals(newPosition, newCar.getPosition());
     }
 }
