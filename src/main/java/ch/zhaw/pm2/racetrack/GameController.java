@@ -1,6 +1,6 @@
 package ch.zhaw.pm2.racetrack;
 
-import ch.zhaw.pm2.racetrack.userInterface.UserInterface;
+import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.INFORMATION;
@@ -9,11 +9,11 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 public class GameController {
-    private UserInterface userInterface;
+    private TextInterface textInterface;
     private Track track;
 
     public GameController() {
-        userInterface = new UserInterface();
+        textInterface = new TextInterface();
     }
 
     public void run() {
@@ -21,26 +21,26 @@ public class GameController {
     }
 
     private void setup() {
-        userInterface = new UserInterface();
-        userInterface.printMessage(INFORMATION, "welcome");
+        textInterface = new TextInterface();
+        textInterface.printMessage(INFORMATION, "welcome");
         initTrack();
 
         //TEST
-        userInterface.printTrack(track.toString());
+        textInterface.printTrack(track.toString());
 
     }
 
     private void initTrack() {
-        File trackFile = userInterface.selectTrackFile();
+        File trackFile = textInterface.selectTrackFile();
 
         try {
             track = new Track(trackFile);
         } catch (FileNotFoundException exception) {
-            userInterface.printMessage(ERROR, "noTrack");
-            userInterface.closeTerminal();
+            textInterface.printMessage(ERROR, "noTrack");
+            textInterface.closeTerminal();
         } catch (InvalidTrackFormatException exception){
-            userInterface.printMessage(ERROR, "invalidTrack");
-            userInterface.closeTerminal();
+            textInterface.printMessage(ERROR, "invalidTrack");
+            textInterface.closeTerminal();
         }
 
     }
