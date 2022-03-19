@@ -98,8 +98,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void move() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        setPosition(PositionVector.add(getPosition(), getVelocity()));
     }
 
     /**
