@@ -168,4 +168,12 @@ public class Car implements CarSpecification {
     public int getCompletedRound() {
         return completedRound;
     }
+
+    /**
+     * Adds the parameter value to the current round counter.
+     * @param round will added to the completed round counter.
+     */
+    public void addCompletedRound(int round) {
+        completedRound += round;
+    }
 }
