@@ -37,7 +37,7 @@ public class Game implements GameSpecification {
      */
     public Game (Track track) {
         this.track = track;
-        //createCarForGame(track.x()); die Methode für die Informationen muss noch in Track erstellt werden.
+        createCarsForGame(track.getCarsOfTrack());
         entryFinishLine = track.getEntryFinishLine();
         currentCar = carList.get(0);
     }
