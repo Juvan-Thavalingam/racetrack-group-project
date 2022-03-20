@@ -38,6 +38,7 @@ public class Car implements CarSpecification {
      */
     private MoveStrategy moveStrategy;
 
+
     /**
      * Current number of completed rounds
      */
@@ -70,8 +71,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void setPosition(final PositionVector position) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        this.position = position;
     }
 
     /**
@@ -82,8 +82,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public PositionVector nextPosition() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return PositionVector.add(position, velocity);
     }
 
     /**
@@ -96,8 +95,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void accelerate(PositionVector.Direction acceleration) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        setVelocity(PositionVector.add(getVelocity(), acceleration.vector));
     }
 
     /**
@@ -105,8 +103,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void move() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        setPosition(PositionVector.add(getPosition(), getVelocity()));
     }
 
     /**
@@ -114,8 +111,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void crash() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        crashed = true;
     }
 
     /**
@@ -125,8 +121,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public boolean isCrashed() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return crashed;
     }
 
     /**
@@ -159,6 +154,14 @@ public class Car implements CarSpecification {
      */
     public PositionVector getCurrentVelocity() {
         return velocity;
+    }
+  
+    public PositionVector getVelocity() {
+        return velocity;
+    }
+
+    public void setVelocity(PositionVector velocity) {
+        this.velocity = velocity;
     }
 
     /**

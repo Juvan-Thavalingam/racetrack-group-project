@@ -16,11 +16,9 @@ public class GameController {
         setup();
     }
 
-
     private void setup() {
         userInterface = new UserInterface();
         userInterface.printMessage(INFORMATION, "welcome");
         File track = userInterface.selectTrackFile();
     }
-
 }
