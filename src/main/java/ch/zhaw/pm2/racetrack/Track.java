@@ -321,7 +321,24 @@ public class Track implements TrackSpecification {
      * @return SpaceType of the finish line.
      */
     public SpaceType getEntryFinishLine() {
-        return SpaceType.FINISH_DOWN; // TODO: Implement
+        String trackAsString = trackMap.toString();
+        //TODO: that it can return null bad?
+        SpaceType spaceType = null;
+
+        for (int i = 0; i < trackAsString.length(); i++) {
+            char character = trackAsString.charAt(i);
+
+            if (character == FINISH_UP.getValue()){
+                spaceType =  FINISH_UP;
+            } else if (character == FINISH_DOWN.getValue()){
+                spaceType = FINISH_DOWN;
+            } else if (character == FINISH_LEFT.getValue()){
+                spaceType = FINISH_LEFT;
+            }else if (character == FINISH_RIGHT.getValue()){
+                spaceType = FINISH_RIGHT;
+            }
+        }
+        return spaceType;
     }
 }
 
