@@ -151,6 +151,10 @@ public class Car implements CarSpecification {
         return velocity;
     }
 
+    /**
+    * Set Velocity
+    * @parm velocity
+    */
     public void setVelocity(PositionVector velocity) {
         this.velocity = velocity;
     }
