@@ -319,11 +319,11 @@ public class Track implements TrackSpecification {
      */
     public SpaceType getEntryFinishLine() {
         String trackAsString = trackMap.toString();
-        //TODO: that it can return null bad?
         SpaceType spaceType = null;
+        char character;
 
         for (int i = 0; i < trackAsString.length(); i++) {
-            char character = trackAsString.charAt(i);
+            character = trackAsString.charAt(i);
 
             if (character == FINISH_UP.getValue()){
                 spaceType =  FINISH_UP;
@@ -331,8 +331,12 @@ public class Track implements TrackSpecification {
                 spaceType = FINISH_DOWN;
             } else if (character == FINISH_LEFT.getValue()){
                 spaceType = FINISH_LEFT;
-            }else if (character == FINISH_RIGHT.getValue()){
+            } else if (character == FINISH_RIGHT.getValue()){
                 spaceType = FINISH_RIGHT;
+            }
+
+            if (spaceType != null) {
+                break;
             }
         }
         return spaceType;
