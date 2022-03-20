@@ -308,11 +308,16 @@ public class Game implements GameSpecification {
 
         boolean willCrash = false;
 
-        // TODO: implementation
+        // Checks on a wall
         if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
-            // Was soll mit dem betroffenem Auto passieren?
-            //carList.get(carIndex);
             willCrash = true;
+        }
+
+        // Checks for the position of another car
+        for (Car car : carList) {
+            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+                willCrash = true;
+            }
         }
 
         return willCrash;
