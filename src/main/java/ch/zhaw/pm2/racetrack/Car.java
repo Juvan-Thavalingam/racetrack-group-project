@@ -40,6 +40,11 @@ public class Car implements CarSpecification {
 
 
     /**
+     * Current number of completed rounds
+     */
+    private int completedRound = 0;
+
+    /**
      * Constructor for class Car
      * @param id unique Car identification
      * @param position initial position of the Car
@@ -66,8 +71,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void setPosition(final PositionVector position) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        this.position = position;
     }
 
     /**
@@ -78,8 +82,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public PositionVector nextPosition() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return PositionVector.add(position, velocity);
     }
 
     /**
@@ -92,8 +95,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void accelerate(PositionVector.Direction acceleration) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        setVelocity(PositionVector.add(getCurrentVelocity(), acceleration.vector));
     }
 
     /**
@@ -101,8 +103,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void move() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        setPosition(PositionVector.add(getPosition(), getCurrentVelocity()));
     }
 
     /**
@@ -110,8 +111,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void crash() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        crashed = true;
     }
 
     /**
@@ -121,8 +121,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public boolean isCrashed() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return crashed;
     }
 
     /**
@@ -151,9 +150,33 @@ public class Car implements CarSpecification {
 
     /**
      * Get current velocity of the car.
-     * @return PositionVector
+     * @return PositionVector current velocity
      */
     public PositionVector getCurrentVelocity() {
         return velocity;
+    }
+
+    /**
+    * Set Velocity
+    * @parm velocity
+    */
+    public void setVelocity(PositionVector velocity) {
+        this.velocity = velocity;
+    }
+
+    /**
+     * Get current completed rounds of the car.
+     * @return int indicates the number of rounds completed.
+     */
+    public int getCompletedRound() {
+        return completedRound;
+    }
+
+    /**
+     * Adds the parameter value to the current round counter.
+     * @param round will added to the completed round counter.
+     */
+    public void addCompletedRound(int round) {
+        completedRound += round;
     }
 }

@@ -1,6 +1,8 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
+
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
@@ -72,38 +74,24 @@ public class Track implements TrackSpecification {
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
         initList(trackFile);
         initMap();
-
-        //Test Main
-        // System.out.println(trackMap.get(new PositionVector(25, 25)));
-        // System.out.println(trackMap.get(new PositionVector(25, 23)));
-        // System.out.println(trackList.get(0));
-        // System.out.println(checkValidTrack(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
-
-       /* System.out.println(trackMap.containsKey(new PositionVector(24,22)));
-        System.out.println(trackMap.get(new PositionVector(24,22)));
-        System.out.println(trackList.get(0).length());
-        System.out.println(trackMap.get(new PositionVector(62,0)));*/
-        //getCarsOfTrack();
     }
 
-   /* public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
-        Track track = new Track(new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt"));
-    }*/
-
-    private void initList(File trackFile) throws FileNotFoundException, InvalidTrackFormatException{
-        if (!trackFile.exists()){
+    private void initList(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+        if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
-        if (false) {
-            //TODO: invalidTrackFormatException
-            String key = "error";
-            throw new InvalidTrackFormatException(key);
-        }
+
         Scanner scan = new Scanner(trackFile);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
         scan.close();
+
+        if (!checkValidTrack()) {
+            String key = "error";
+            throw new InvalidTrackFormatException(key);
+        }
+
     }
 
     private void initMap() {
@@ -116,7 +104,7 @@ public class Track implements TrackSpecification {
         }
     }
 
-    private boolean checkValidTrack(File trackFile) throws InvalidTrackFormatException {
+    private boolean checkValidTrack() throws InvalidTrackFormatException {
         //Case: 1. Zeile keine #?
         //TODO: Key for InvalidTrackFormatException
         for (int index = 0; index < trackList.get(0).length(); index++) {
@@ -325,6 +313,15 @@ public class Track implements TrackSpecification {
             }
         }
         return maxY;
+    }
+
+    /**
+     * Get the direction of the finish line.
+     *
+     * @return SpaceType of the finish line.
+     */
+    public SpaceType getEntryFinishLine() {
+        return SpaceType.FINISH_DOWN; // TODO: Implement
     }
 }
 

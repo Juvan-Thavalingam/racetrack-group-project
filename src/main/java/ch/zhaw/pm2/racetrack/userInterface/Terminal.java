@@ -1,11 +1,17 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
+import ch.zhaw.pm2.racetrack.Track;
+
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
+
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
+import java.awt.*;
 import java.util.ArrayList;
+
 
 /**
  * This class is for all the input of the race game. It uses TextIO to read the input
@@ -21,7 +27,11 @@ public class Terminal {
     private final Message message;
 
     private final static int PANEL_WIDTH = 900;
-    private final static int PANEL_HEIGHT = 900;
+    private final static int PANEL_HEIGHT = 700;
+    private static final Color BACKGROUND_COLOR = Color.BLACK;
+    private static final Color OUTPUT_COLOR = Color.ORANGE;
+    private static final Color OUTPUT_BACKGROUND_COLOR = Color.BLACK;
+    private static final Color INPUT_COLOR = Color.RED;
 
 
     public Terminal() {
@@ -31,14 +41,41 @@ public class Terminal {
         initializeTerminal();
     }
 
-    public void printTrack(String track) {
-        textTerminal.print(track);
-    }
-
     private void initializeTerminal() {
         terminalProperties = textTerminal.getProperties();
+        textTerminal.setBookmark("Clear");
+
+        terminalProperties.setPromptBold(true);
+        terminalProperties.setInputBold(true);
+
         terminalProperties.setPaneDimension(PANEL_WIDTH, PANEL_HEIGHT);
-        textTerminal.setBookmark("EmptyScreen");
+        terminalProperties.setPaneBackgroundColor(BACKGROUND_COLOR);
+        terminalProperties.setInputColor(INPUT_COLOR);
+        terminalProperties.setPromptColor(OUTPUT_COLOR);
+    }
+
+    //TODO: ASK für Reassigned variable.
+    public void printTrack(String track) {
+        int alternate = 0;
+        for (int i = 0; i < track.length(); i++) {
+            char character = track.charAt(i);
+
+            if (character == WALL.getValue()) {
+                printColorChar(character, Color.GREEN);
+            } else if (character == Track.CRASH_INDICATOR) {
+                printColorChar(character, Color.RED);
+            } else if (character == FINISH_UP.getValue() || character == FINISH_DOWN.getValue()
+                || character == FINISH_LEFT.getValue() || character == FINISH_RIGHT.getValue()) {
+                alternateColorFinish(character, alternate);
+                alternate++;
+            } else if (character == TRACK.getValue()) {
+                printColorChar(character, Color.LIGHT_GRAY, Color.LIGHT_GRAY);
+            } else if (character == '\n') {
+                textTerminal.println("");
+            } else {
+                printColorChar(character, Color.RED, Color.LIGHT_GRAY);
+            }
+        }
     }
 
     public void printInstructionMessage(String key) {
@@ -51,6 +88,38 @@ public class Terminal {
 
     public void printErrorMessage(String key) {
         textTerminal.println(message.getError(key));
+    }
+
+    /**
+     * Clears the Terminal from content.
+     */
+    public void clearTerminal() {
+        textTerminal.resetToBookmark("Clear");
+    }
+
+    private void printColorChar(char character, Color charColor, Color backgroundColor) {
+        terminalProperties.setPromptColor(charColor);
+        terminalProperties.setPromptBackgroundColor(backgroundColor);
+        textTerminal.printf("%c", character);
+        terminalProperties.setPromptColor(OUTPUT_COLOR);
+        terminalProperties.setPromptBackgroundColor(OUTPUT_BACKGROUND_COLOR);
+    }
+
+    private void printColorChar(char character, Color charColor) {
+        printColorChar(character, charColor, OUTPUT_BACKGROUND_COLOR);
+    }
+
+    //TODO: NEED?
+    private void printColorChar(char character) {
+        printColorChar(character, OUTPUT_COLOR, OUTPUT_BACKGROUND_COLOR);
+    }
+
+    private void alternateColorFinish(char character, int alternate) {
+        if (alternate % 2 == 0) {
+            printColorChar(character, Color.BLACK, Color.LIGHT_GRAY);
+        } else {
+            printColorChar(character, Color.WHITE, Color.LIGHT_GRAY);
+        }
     }
 
     /**
@@ -70,6 +139,7 @@ public class Terminal {
      * @return the Strategy Enum
      */
     public StrategyType getStrategy(char carId) {
+        textTerminal.printf(message.getInstruction("chooseStrategy") + " '%c'", carId);
         return textIO.newEnumInputReader(StrategyType.class).read();
     }
 

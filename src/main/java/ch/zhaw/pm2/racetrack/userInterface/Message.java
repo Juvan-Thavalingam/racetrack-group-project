@@ -28,8 +28,8 @@ public class Message {
      * This method initialise the instruction message list.
      */
     private void initInstruction() {
-        instructionList.put("chooseTrack", "Please choose a track");
-        instructionList.put("chooseStrategy", "Please choose a strategy");
+        instructionList.put("chooseTrack", "\nPlease choose a track");
+        instructionList.put("chooseStrategy", "\nPlease choose a strategy for the car");
     }
 
     /**
@@ -43,9 +43,9 @@ public class Message {
      * This method initialise the error message list.
      */
     private void initErrors() {
-        errorList.put("noTrack", "No track file found in the folder track");
-        errorList.put("noTrackFolder","No track Folder found");
-        errorList.put("invalidTrack", "Invalid Track, please choose a different one.");
+        errorList.put("noTrack", "\nNo track file found in the folder track");
+        errorList.put("noTrackFolder","\nNo track Folder found");
+        errorList.put("invalidTrack", "\nInvalid Track, please choose a different one.");
     }
 
     /**
