@@ -21,6 +21,7 @@ public class Game implements GameSpecification {
     private List<Car> carList;
     private Car currentCar;
     private Track track;
+    private ConfigSpecification.SpaceType entryFinishLine;
 
     /**
      * Return a list with cars.
@@ -37,6 +38,7 @@ public class Game implements GameSpecification {
     public Game (Track track) {
         this.track = track;
         //createCarForGame(track.x()); die Methode für die Informationen muss noch in Track erstellt werden.
+        entryFinishLine = track.getEntryFinishLine();
         currentCar = carList.get(0);
     }
 
@@ -96,10 +98,31 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getWinner() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
 
-        // Entweder das einzig "lebende Auto" oder der Winner Counter des Autos ist korrekt.
+        List<Car> livingCarList = new ArrayList<>();
+        int winnerNr = NO_WINNER;
+
+        for (Car car : carList) {
+
+            // Checking whether the round was valid.
+            if (car.getCompletedRound() == 1) {
+                winnerNr = carList.indexOf(car);
+            }
+
+            // The car is still alive?
+            if (!car.isCrashed()) {
+                livingCarList.add(car);
+            }
+
+        }
+
+        // When only one car is still "alive".
+        if (livingCarList.size() == 1) {
+            winnerNr = carList.indexOf(livingCarList.get(0));
+        }
+
+        return winnerNr;
+
     }
 
     /**
@@ -138,18 +161,36 @@ public class Game implements GameSpecification {
         currentCar.accelerate(acceleration);
         newPosition = currentCar.getPosition();
 
+        boolean crossedFinishLine = false;
+
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {
                 if (willCarCrash(0, position)) {
                     currentCar.crash();
                     currentCar.setPosition(position);
-                    break; // TODO: wird das Break do benöigt?
+                    break;
+                }
+
+                if (track.getSpaceType(position) == entryFinishLine) {
+
+                    switch (entryFinishLine) {
+                        case FINISH_DOWN ->{ if (currentPosition.getY() < newPosition.getY()) { crossedFinishLine = true; } }
+                        case FINISH_LEFT -> { if (currentPosition.getX() > newPosition.getX()) { crossedFinishLine = true; } }
+                        case FINISH_RIGHT -> { if (currentPosition.getX() < newPosition.getX()) { crossedFinishLine = true; } }
+                        case FINISH_UP -> { if (currentPosition.getY() > newPosition.getY()) { crossedFinishLine = true; } }
+                        default -> crossedFinishLine = false;
+                    }
+
+                    // Checks that the finish line has been crossed correctly.
+                    if (crossedFinishLine) {
+                        currentCar.addCompletedRound(1);
+                    } else {
+                        currentCar.addCompletedRound(-1);
+                    }
+
                 }
             }
         }
-
-        // TODO: Hier oder oben?
-        // if (track.getSpaceType(position) == Ziellinie) {
 
         if (!currentCar.isCrashed()) {
             currentCar.move();
@@ -267,11 +308,16 @@ public class Game implements GameSpecification {
 
         boolean willCrash = false;
 
-        // TODO: implementation
+        // Checks on a wall
         if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
-            // Was soll mit dem betroffenem Auto passieren?
-            //carList.get(carIndex);
             willCrash = true;
+        }
+
+        // Checks for the position of another car
+        for (Car car : carList) {
+            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+                willCrash = true;
+            }
         }
 
         return willCrash;

@@ -283,5 +283,13 @@ public class Track implements TrackSpecification {
         // TODO: implementation
         throw new UnsupportedOperationException();
     }
+
+    /**
+     * Get the direction of the finish line.
+     * @return SpaceType of the finish line.
+     */
+    public ConfigSpecification.SpaceType getEntryFinishLine() {
+        return ConfigSpecification.SpaceType.FINISH_DOWN; // TODO: Implement
+    }
 }
 
