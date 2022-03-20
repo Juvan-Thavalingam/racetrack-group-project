@@ -2,6 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
+import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
@@ -59,6 +60,7 @@ public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
+    private TextInterface textInterface;
 
     private final HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private final List<String> trackList = new ArrayList<>();
@@ -86,11 +88,11 @@ public class Track implements TrackSpecification {
         }
         scan.close();
 
-        if (!checkValidTrack()) {
-            String key = "The track is not valid!";
-            throw new InvalidTrackFormatException(key); // TODO bessere Lösung, aktuell werden zwei Exceptions geworfen
+        try {
+            checkValidTrack();
+        } catch (InvalidTrackFormatException exception) {
+            System.out.println(exception); //TODO: textInterface add method for print exception.
         }
-
     }
 
     private void initMap() {
@@ -134,9 +136,9 @@ public class Track implements TrackSpecification {
         }
 
         // Case 5: Too many cars
-        if (getCarsOfTrack().size() > Config.MAX_CARS) {
-            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
-        }
+//        if (getCarsOfTrack().size() > Config.MAX_CARS) {
+//            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
+//        }
 
         // TODO Zielgerade verkehrtcheck
 
