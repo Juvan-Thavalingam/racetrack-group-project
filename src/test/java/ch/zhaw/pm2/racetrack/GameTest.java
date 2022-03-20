@@ -24,18 +24,22 @@ class GameTest {
 
     }
 
+    /**
+     * Testcases for possible car crash.
+     *  - no crash
+     *  - crash
+     */
     @Test
-    void getCurrentCarIndex() {
+    void willCarCrash() {
+        assertFalse(game.willCarCrash(0, new PositionVector(30, 22)));
+        assertTrue(game.willCarCrash(0, new PositionVector(1, 1)));
     }
 
-    @Test
-    void getCarPosition() {
-    }
-
-    @Test
-    void doCarTurn() {
-    }
-
+    /**
+     * Testcases for the Bresenham-Algorithmus
+     *  - Test in X direction
+     *  - Test in Y direction
+     */
     @Test
     void calculatePath() {
 
