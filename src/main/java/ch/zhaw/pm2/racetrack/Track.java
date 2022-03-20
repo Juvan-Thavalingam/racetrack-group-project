@@ -105,7 +105,7 @@ public class Track implements TrackSpecification {
     }
 
     private boolean checkValidTrack() throws InvalidTrackFormatException {
-        //Case 1: 1. Zeile keine #
+        // Case 1: 1. Zeile keine #
         //TODO: Key for InvalidTrackFormatException
         for (int index = 0; index < trackList.get(0).length(); index++) {
             if (!(trackList.get(0).charAt(index) == "#".charAt(0))) {
@@ -113,7 +113,7 @@ public class Track implements TrackSpecification {
             }
         }
 
-        //Case 2: Letzte Zeile keine #
+        // Case 2: Letzte Zeile keine #
         int letzteZeile = trackList.size() - 1;
         for (int index = 0; index < trackList.get(letzteZeile).length(); index++) {
             if (!(trackList.get(letzteZeile).charAt(index) == "#".charAt(0))) {
@@ -121,20 +121,24 @@ public class Track implements TrackSpecification {
             }
         }
 
-        //Case 3: 1. Spalte keine #
+        // Case 3: 1. Spalte keine #
         for (int index = 0; index < trackList.size(); index++) {
             if (!(trackList.get(index).charAt(0) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("First character per line of the track is not only #.");
             }
         }
 
-        //Case 4: Letzte Spalte keine #
+        // Case 4: Letzte Spalte keine #
         for (int index = 0; index < trackList.size(); index++) {
             if (!(trackList.get(index).charAt(trackList.get(index).length() - 1) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last character per line of the track does not only consist of #.");
             }
         }
 
+        // Case 5: Too many cars
+        if (getCarsOfTrack().size() > Config.MAX_CARS) {
+            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
+        }
 
         // TODO Zielgerade verkehrtcheck
 
