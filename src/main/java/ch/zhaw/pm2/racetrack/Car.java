@@ -39,6 +39,11 @@ public class Car implements CarSpecification {
     private MoveStrategy moveStrategy;
 
     /**
+     * Current number of completed rounds
+     */
+    private int completedRound = 0;
+
+    /**
      * Constructor for class Car
      * @param id unique Car identification
      * @param position initial position of the Car
@@ -150,9 +155,17 @@ public class Car implements CarSpecification {
 
     /**
      * Get current velocity of the car.
-     * @return PositionVector
+     * @return PositionVector current velocity
      */
     public PositionVector getCurrentVelocity() {
         return velocity;
+    }
+
+    /**
+     * Get current completed rounds of the car.
+     * @return int indicates the number of rounds completed.
+     */
+    public int getCompletedRound() {
+        return completedRound;
     }
 }
