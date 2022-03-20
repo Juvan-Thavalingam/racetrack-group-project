@@ -96,10 +96,31 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getWinner() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
 
-        // Entweder das einzig "lebende Auto" oder der Winner Counter des Autos ist korrekt.
+        List<Car> livingCarList = new ArrayList<>();
+        int winnerNr = NO_WINNER;
+
+        for (Car car : carList) {
+
+            // Checking whether the round was valid.
+            if (car.getCompletedRound() == 1) {
+                winnerNr = carList.indexOf(car);
+            }
+
+            // The car is still alive?
+            if (!car.isCrashed()) {
+                livingCarList.add(car);
+            }
+
+        }
+
+        // When only one car is still "alive".
+        if (livingCarList.size() == 1) {
+            winnerNr = carList.indexOf(livingCarList.get(0));
+        }
+
+        return winnerNr;
+
     }
 
     /**
