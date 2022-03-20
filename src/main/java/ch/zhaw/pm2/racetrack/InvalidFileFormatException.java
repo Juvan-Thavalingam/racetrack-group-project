@@ -2,7 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 public class InvalidFileFormatException extends Exception {
 
-    private String key; // property for diagnostic/recovery
+    private final String key; // property for diagnostic/recovery
 
     public InvalidFileFormatException(String key) {
         this.key = key;
