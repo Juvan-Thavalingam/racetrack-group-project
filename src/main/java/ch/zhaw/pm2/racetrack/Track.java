@@ -106,7 +106,6 @@ public class Track implements TrackSpecification {
 
     private boolean checkValidTrack() throws InvalidTrackFormatException {
         // Case 1: 1. Zeile keine #
-        //TODO: Key for InvalidTrackFormatException
         for (int index = 0; index < trackList.get(0).length(); index++) {
             if (!(trackList.get(0).charAt(index) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("The first line of the track does not only consist of #.");
