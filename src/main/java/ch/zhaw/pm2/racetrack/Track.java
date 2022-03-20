@@ -1,6 +1,8 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
+
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
@@ -331,8 +333,8 @@ public class Track implements TrackSpecification {
      * Get the direction of the finish line.
      * @return SpaceType of the finish line.
      */
-    public ConfigSpecification.SpaceType getEntryFinishLine() {
-        return ConfigSpecification.SpaceType.FINISH_DOWN; // TODO: Implement
+    public SpaceType getEntryFinishLine() {
+        return SpaceType.FINISH_DOWN; // TODO: Implement
     }
 }
 
