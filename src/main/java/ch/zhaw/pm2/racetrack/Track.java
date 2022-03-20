@@ -62,7 +62,6 @@ public class Track implements TrackSpecification {
 
     private final HashMap<PositionVector, Character> trackMap = new HashMap<>();
     private final List<String> trackList = new ArrayList<>();
-    private final List<Character> carCharList = new ArrayList<>();
 
     /**
      * Initialize a Track from the given track file.
@@ -243,24 +242,19 @@ public class Track implements TrackSpecification {
      */
     @Override
     public char getCharAtPosition(int y, int x, Config.SpaceType currentSpace) {
-       /* for (int index = 0; index < spaceTypeList.size(); index++) {
-            if (trackMap.get(new PositionVector(x, y)) == (spaceTypeList.get(index).toString().charAt(0))) {
-                String spaceType = spaceTypeList.get(index).toString();
-                char spaceTypeChar = spaceType.charAt(0);
-                return spaceTypeChar;
-            }
-        }*/
-        //TODO: ändern wegen getCarsOfTrack zu map.
-        for (int carIndex = 0; carIndex < carCharList.size(); carIndex++) {
-            if (trackMap.get(new PositionVector(x, y)).equals(carCharList.get(carIndex))) {
-                if (game.getCarList().get(carIndex).isCrashed()) {
-                    return CRASH_INDICATOR;
+        char returnChar = ' ';
+        for (int index = 0; index < game.getCarList().size(); index++) {
+            if (trackMap.get(new PositionVector(y, x)).equals(game.getCarList().get(index).getCarID())) {
+                if (game.getCarList().get(index).isCrashed()) {
+                    returnChar = CRASH_INDICATOR;
                 } else {
-                    return carCharList.get(carIndex);
+                    returnChar = game.getCarList().get(index).getCarID();
                 }
+            } else {
+                returnChar = currentSpace.getValue();
             }
         }
-        return currentSpace.getValue();
+        return returnChar;
     }
 
     /**
