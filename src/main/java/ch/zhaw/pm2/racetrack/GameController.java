@@ -25,8 +25,6 @@ public class GameController {
         textInterface = new TextInterface();
         textInterface.printMessage(INFORMATION, "welcome");
 
-        ConfigSpecification.StrategyType test = textInterface.selectStrategyType('A');
-
 
         initTrack();
 
