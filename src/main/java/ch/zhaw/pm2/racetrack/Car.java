@@ -90,7 +90,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void accelerate(PositionVector.Direction acceleration) {
-        setVelocity(PositionVector.add(getVelocity(), acceleration.vector));
+        setVelocity(PositionVector.add(getCurrentVelocity(), acceleration.vector));
     }
 
     /**
@@ -98,7 +98,7 @@ public class Car implements CarSpecification {
      */
     @Override
     public void move() {
-        setPosition(PositionVector.add(getPosition(), getVelocity()));
+        setPosition(PositionVector.add(getPosition(), getCurrentVelocity()));
     }
 
     /**
@@ -148,10 +148,6 @@ public class Car implements CarSpecification {
      * @return PositionVector
      */
     public PositionVector getCurrentVelocity() {
-        return velocity;
-    }
-
-    public PositionVector getVelocity() {
         return velocity;
     }
 
