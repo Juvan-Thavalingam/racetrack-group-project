@@ -1,5 +1,6 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
 
 import java.io.File;
@@ -197,5 +198,13 @@ public class Track implements TrackSpecification {
     public String toString() {
         // TODO: implementation
         throw new UnsupportedOperationException();
+    }
+
+    /**
+     * Get the direction of the finish line.
+     * @return SpaceType of the finish line.
+     */
+    public ConfigSpecification.SpaceType getEntryFinishLine() {
+        return ConfigSpecification.SpaceType.FINISH_DOWN; // TODO: Implement
     }
 }
