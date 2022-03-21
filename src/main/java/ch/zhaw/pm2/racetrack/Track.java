@@ -302,7 +302,7 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder track = new StringBuilder();
-        Map<PositionVector, Character> setCarsOnTrack(trackMap);
+        Map<PositionVector, Character> trackMapWithCars = setCarsOnTrack(trackMap);
 
 
         int width = getMaxMapX();

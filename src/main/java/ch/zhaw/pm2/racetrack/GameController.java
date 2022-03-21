@@ -22,7 +22,7 @@ public class GameController {
 
     public void run() {
         setup();
-        gamePlay();
+        //gamePlay();
     }
 
     private void setup() {
