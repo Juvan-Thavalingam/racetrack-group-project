@@ -39,16 +39,15 @@ public class CarTest {
 
     @Test
     void accelerate() {
-        PositionVector startingVelocity = new PositionVector(newCar.getVelocity());
+        PositionVector startingVelocity = new PositionVector(newCar.getCurrentVelocity());
         PositionVector currentVelocity = new PositionVector(0, 0);
         PositionVector currentAcceleration = new PositionVector(PositionVector.Direction.UP_LEFT.vector);
-
         PositionVector expectedResult = new PositionVector(PositionVector.add(currentVelocity, currentAcceleration));
 
         newCar.accelerate(PositionVector.Direction.UP_LEFT);
 
-        PositionVector calculatedResult = newCar.getVelocity();
-        PositionVector endingVelocity = new PositionVector(newCar.getVelocity());
+        PositionVector calculatedResult = newCar.getCurrentVelocity();
+        PositionVector endingVelocity = new PositionVector(newCar.getCurrentVelocity());
         PositionVector expectedVelocity = new PositionVector(PositionVector.add(startingVelocity, currentAcceleration));
 
         assertEquals(expectedResult, calculatedResult);
