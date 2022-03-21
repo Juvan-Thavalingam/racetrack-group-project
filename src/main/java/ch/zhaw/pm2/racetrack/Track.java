@@ -66,8 +66,7 @@ public class Track implements TrackSpecification {
     private TextInterface textInterface;
 
     private final HashMap<PositionVector, Character> trackMap = new HashMap<>();
-    private final List<String> trackList = new ArrayList<>();
-
+    private final List<Car> carList = new ArrayList<>();
     /**
      * Initialize a Track from the given track file.
      *
@@ -76,35 +75,26 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
-        initList(trackFile);
-        //removeCars();
-        initMap();
+        initMap(trackFile);
     }
 
-    private void initList(File trackFile) throws IOException, InvalidTrackFormatException {
+    private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
+        List<String> trackList = new ArrayList<>();
+        Scanner scan;
+
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
-        Scanner scan = new Scanner(trackFile, StandardCharsets.UTF_8);
+
+        scan = new Scanner(trackFile, StandardCharsets.UTF_8);
+
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
+
         scan.close();
 
-       /* HashMap<PositionVector, Character> testMap = new HashMap<>();
-        Scanner mapScan = new Scanner(trackFile);
-        while (mapScan.hasNextLine()){
-            for(int i = 0; mapScan.hasNext(); i++){
-                testMap.put(new PositionVector(i,0), mapScan.nextLine().charAt(i));
-            }
-        }
-
-        for(int index = 0; mapScan.hasNext(); index++){
-            System.out.println(testMap.get(new PositionVector(5,0)));
-        }
-        System.out.println(trackMap.get(new PositionVector(10,10)));
-        System.out.println(trackMap.keySet());
-        System.out.println(trackMap.values());*/
+        createMap(trackList);
 
         try {
             checkValidTrack();
@@ -113,7 +103,7 @@ public class Track implements TrackSpecification {
         }
     }
 
-    private void initMap() {
+    private void createMap(List<String> trackList) {
 //        List<String> trackWithoutCars = removeCars();
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
@@ -135,30 +125,29 @@ public class Track implements TrackSpecification {
 
     private boolean checkValidTrack() throws InvalidTrackFormatException {
         // Case 1: 1. Zeile keine #
-        for (int index = 0; index < trackList.get(0).length(); index++) {
-            if (!(trackList.get(0).charAt(index) == "#".charAt(0))) {
+        for (int index = 0; index < getMaxMapX(); index++) {
+            if (!(trackMap.get(new PositionVector(index, 0)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("The first line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
         // Case 2: Letzte Zeile keine #
-        int letzteZeile = trackList.size() - 1;
-        for (int index = 0; index < trackList.get(letzteZeile).length(); index++) {
-            if (!(trackList.get(letzteZeile).charAt(index) == "#".charAt(0))) {
+        for (int index = 0; index < getMaxMapX(); index++) {
+            if (!(trackMap.get(new PositionVector(index, getMaxMapY())) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
         // Case 3: 1. Spalte keine #
-        for (int index = 0; index < trackList.size(); index++) {
-            if (!(trackList.get(index).charAt(0) == "#".charAt(0))) {
+        for (int index = 0; index < getMaxMapY(); index++) {
+            if (!(trackMap.get(new PositionVector(1, index)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("First character per line of the track is not only # (Problem with line " + index + ").");
             }
         }
 
         // Case 4: Letzte Spalte keine #
-        for (int index = 0; index < trackList.size(); index++) {
-            if (!(trackList.get(index).charAt(trackList.get(index).length() - 1) == "#".charAt(0))) {
+        for (int index = 0; index < getMaxMapY(); index++) {
+            if (!(trackMap.get(new PositionVector(getMaxMapX(), index)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last character per line of the track does not only consist of #. (Problem with line " + index + ").");
             }
         }
@@ -221,7 +210,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public int getCarCount() {
-        return game.getCarList().size();
+        return carList.size();
     }
 
     /**
@@ -232,7 +221,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Car getCar(int carIndex) {
-        return game.getCarList().get(carIndex);
+        return carList.get(carIndex);
     }
 
     /**
@@ -320,8 +309,8 @@ public class Track implements TrackSpecification {
     }
 
     private Map<PositionVector, Character> setCarsOnTrack(Map<PositionVector, Character> trackMapWithCars) {
-        for(int index = 0; index < game.getCarList().size(); index++){
-            trackMapWithCars.put(new PositionVector(game.getCarPosition(index)), game.getCarId(index));
+        for(int i = 0; i < game.getCarList().size(); i++){
+            trackMapWithCars.put(new PositionVector(game.getCarPosition(i)), game.getCarId(i));
         }
         return trackMapWithCars;
     }
