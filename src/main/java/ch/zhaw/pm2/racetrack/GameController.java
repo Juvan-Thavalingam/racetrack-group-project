@@ -13,6 +13,8 @@ import java.io.IOException;
 public class GameController {
     private TextInterface textInterface;
     private Track track;
+    private Game game;
+    private Car car;
 
     public GameController() {
         textInterface = new TextInterface();
@@ -46,6 +48,23 @@ public class GameController {
             textInterface.closeTerminal();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+
+        private void gamePlay() {
+            while (game.getWinner() == Game.NO_WINNER) {
+                char currentCarId = game.getCarId();
+                textInterface.clearTerminal();
+                textInterface.printTrack(track.toString());
+                game.doCarTurn();
+                if (car.isCrashed()){
+                    textInterface.printMessage(null);
+                }
+                game.switchToNextActiveCar();
+            }
+            textInterface.clearTerminal();
+            textInterface.printTrack(track.toString());
+            textInterface.printMessage(("\nCongratulations, car '%c' has won!!!", game.getCarId(game.getWinner())));
+            textInterface.closeTerminal();
         }
 
     }
