@@ -9,6 +9,7 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PipedOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
@@ -301,13 +302,15 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder track = new StringBuilder();
-        Map<PositionVector,Character> trackMapWithCars = trackMap;
+        Map<PositionVector, Character> setCarsOnTrack(trackMap);
+
+
         int width = getMaxMapX();
         int high = getMaxMapY();
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
-                track.append(trackMap.get(new PositionVector(x, y)));
+                track.append(trackMapWithCars.get(new PositionVector(x, y)));
                 if (x == width) {
                     track.append("\n");
                 }
@@ -316,10 +319,11 @@ public class Track implements TrackSpecification {
         return track.toString();
     }
 
-    private void setCarsOnTrack() {
+    private Map<PositionVector, Character> setCarsOnTrack(Map<PositionVector, Character> trackMapWithCars) {
         for(int index = 0; index < game.getCarList().size(); index++){
-            trackMap.put(new PositionVector(game.getCarPosition(index)), game.getCarId(index));
+            trackMapWithCars.put(new PositionVector(game.getCarPosition(index)), game.getCarId(index));
         }
+        return trackMapWithCars;
     }
 
     /**
