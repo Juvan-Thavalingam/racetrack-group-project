@@ -74,19 +74,17 @@ public class Track implements TrackSpecification {
      * @throws FileNotFoundException       if the given track file could not be found
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
-    public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+    public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initList(trackFile);
         removeCars();
         initMap();
     }
 
-    private void initList(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+    private void initList(File trackFile) throws IOException, InvalidTrackFormatException {
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
-
-        //try {
-        Scanner scan = new Scanner(trackFile);
+        Scanner scan = new Scanner(trackFile, StandardCharsets.UTF_8);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
@@ -119,10 +117,10 @@ public class Track implements TrackSpecification {
     }
 
 
-    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
-        Track track = new Track((new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
-
-    }
+//    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+//        Track track = new Track((new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
+//
+//    }
 
     private void initMap() {
         List<String> trackWithoutCars = removeCars();
@@ -178,6 +176,12 @@ public class Track implements TrackSpecification {
 //        if (getCarsOfTrack().size() > Config.MAX_CARS) {
 //            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
 //        }
+
+        // TODO Case 6: Not unique car id
+
+        // TODO Case 7: Finishline is not the same
+
+        // TODO Case 8: Finishline not on the whole witdh
 
         // TODO Zielgerade verkehrtcheck
 
