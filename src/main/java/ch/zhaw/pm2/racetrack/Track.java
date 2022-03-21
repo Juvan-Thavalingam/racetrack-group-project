@@ -142,6 +142,12 @@ public class Track implements TrackSpecification {
 //            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
 //        }
 
+        // TODO Case 6: Not unique car id
+
+        // TODO Case 7: Finishline is not the same
+
+        // TODO Case 8: Finishline not on the whole witdh
+
         // TODO Zielgerade verkehrtcheck
 
 
