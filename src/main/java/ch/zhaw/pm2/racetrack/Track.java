@@ -89,10 +89,6 @@ public class Track implements TrackSpecification {
             trackList.add(scan.nextLine());
         }
         scan.close();
-        // StandardCharsets.UTF_8
-        //} catch (IOException i){
-        //  System.err.println("IO Exception");
-
 
        /* HashMap<PositionVector, Character> testMap = new HashMap<>();
         Scanner mapScan = new Scanner(trackFile);
@@ -109,18 +105,12 @@ public class Track implements TrackSpecification {
         System.out.println(trackMap.keySet());
         System.out.println(trackMap.values());*/
 
-      /*  try {
+        try {
             checkValidTrack();
         } catch (InvalidTrackFormatException exception) {
             System.out.println(exception); //TODO: textInterface add method for print exception.
-        }*/
+        }
     }
-
-
-//    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
-//        Track track = new Track((new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
-//
-//    }
 
     private void initMap() {
         List<String> trackWithoutCars = removeCars();
