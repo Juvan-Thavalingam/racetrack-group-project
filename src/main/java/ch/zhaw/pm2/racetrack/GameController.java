@@ -63,7 +63,7 @@ public class GameController {
             }
             textInterface.clearTerminal();
             textInterface.printTrack(track.toString());
-            textInterface.printMessage(("\nCongratulations, car '%c' has won!!!", game.getCarId(game.getWinner())));
+            textInterface.printMessage(("\nCongratulations, car '%c' has won!", game.getCarId(game.getWinner()));
             textInterface.closeTerminal();
         }
 
