@@ -8,6 +8,7 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.INFORMAT
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 
 public class GameController {
     private TextInterface textInterface;
@@ -43,6 +44,8 @@ public class GameController {
         } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(ERROR, "invalidTrack");
             textInterface.closeTerminal();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
     }

@@ -8,6 +8,8 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -72,17 +74,17 @@ public class Track implements TrackSpecification {
      * @throws FileNotFoundException       if the given track file could not be found
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
-    public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+    public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initList(trackFile);
         initMap();
     }
 
-    private void initList(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+    private void initList(File trackFile) throws IOException, InvalidTrackFormatException {
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
 
-        Scanner scan = new Scanner(trackFile);
+        Scanner scan = new Scanner(trackFile, StandardCharsets.UTF_8);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
