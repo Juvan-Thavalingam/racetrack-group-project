@@ -76,7 +76,7 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initList(trackFile);
-        removeCars();
+        //removeCars();
         initMap();
     }
 
@@ -113,24 +113,24 @@ public class Track implements TrackSpecification {
     }
 
     private void initMap() {
-        List<String> trackWithoutCars = removeCars();
+//        List<String> trackWithoutCars = removeCars();
         String lineText;
-        for (int line = 0; line < trackWithoutCars.size(); line++) {
-            lineText = trackWithoutCars.get(line);
+        for (int line = 0; line < trackList.size(); line++) {
+            lineText = trackList.get(line);
             for (int split = 0; split < lineText.length(); split++) {
                 trackMap.put(new PositionVector(split, line), lineText.charAt(split));
             }
         }
     }
 
-    private List<String> removeCars() {
-        for (int index = 0; index < trackList.size(); index++) {
-            for (int lineIndex = 0; lineIndex < trackList.get(index).length(); lineIndex++) {
-                trackList.set(index, trackList.get(index).replaceAll("[^(#^>v<\s)]", " "));
-            }
-        }
-        return trackList;
-    }
+//    private List<String> removeCars() {
+//        for (int index = 0; index < trackList.size(); index++) {
+//            for (int lineIndex = 0; lineIndex < trackList.get(index).length(); lineIndex++) {
+//                trackList.set(index, trackList.get(index).replaceAll("[^(#^>v<\s)]", " "));
+//            }
+//        }
+//        return trackList;
+//    }
 
     private boolean checkValidTrack() throws InvalidTrackFormatException {
         // Case 1: 1. Zeile keine #
@@ -182,10 +182,11 @@ public class Track implements TrackSpecification {
     public Map<Character, PositionVector> getCarsOfTrack() {
         //TODO: Fertig machen.
         Map<Character, PositionVector> carMap = new HashMap<>();
-        for (int indexLine = 0; indexLine < 25; indexLine++) {
-            for (int indexColumn = 0; indexColumn < 62; indexColumn++) {
+        for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
+            for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
                 if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
+                    trackMap.put(new PositionVector(indexColumn, indexLine), TRACK.getValue());
                 }
             }
         }
@@ -313,6 +314,10 @@ public class Track implements TrackSpecification {
             }
         }
         return track.toString();
+    }
+
+    private void setCarsOnTrack() {
+
     }
 
     /**

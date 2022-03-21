@@ -37,6 +37,7 @@ public class Game implements GameSpecification {
      */
     public Game (Track track) {
         this.track = track;
+        carList = new ArrayList<>();
         createCarsForGame(track.getCarsOfTrack());
         entryFinishLine = track.getEntryFinishLine();
         currentCar = carList.get(0);

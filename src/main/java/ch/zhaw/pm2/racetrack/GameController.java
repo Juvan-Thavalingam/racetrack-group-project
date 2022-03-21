@@ -22,17 +22,24 @@ public class GameController {
 
     public void run() {
         setup();
+        gamePlay();
     }
 
     private void setup() {
         textInterface = new TextInterface();
         textInterface.printMessage(INFORMATION, "welcome");
-
-
         initTrack();
+        game = new Game(track);
+        initStrategy();
 
-        //Testing
         textInterface.printTrack(track.toString());
+
+    }
+
+    private void initStrategy() {
+        for (int i = 0; i < game.getCarList().size(); i++) {
+            textInterface.selectStrategyType(game.getCarId(i));
+        }
     }
 
     private void initTrack() {
@@ -49,23 +56,20 @@ public class GameController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
-        private void gamePlay() {
-            while (game.getWinner() == Game.NO_WINNER) {
-                char currentCarId = game.getCarId();
-                textInterface.clearTerminal();
-                textInterface.printTrack(track.toString());
-                game.doCarTurn();
-                if (car.isCrashed()){
-                    textInterface.printMessage(null);
-                }
-                game.switchToNextActiveCar();
-            }
+    private void gamePlay() {
+        while (game.getWinner() == Game.NO_WINNER) {
             textInterface.clearTerminal();
             textInterface.printTrack(track.toString());
-            textInterface.printMessage(("\nCongratulations, car '%c' has won!", game.getCarId(game.getWinner()));
-            textInterface.closeTerminal();
+            game.doCarTurn(PositionVector.Direction.DOWN);
+            game.switchToNextActiveCar();
         }
-
+        textInterface.clearTerminal();
+        textInterface.printTrack(track.toString());
+        textInterface.printMessage(INFORMATION, "welcome");
+        textInterface.closeTerminal();
     }
+
 }
+
