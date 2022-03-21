@@ -8,6 +8,8 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /**
@@ -74,6 +76,7 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
         initList(trackFile);
+        removeCars();
         initMap();
     }
 
@@ -82,27 +85,63 @@ public class Track implements TrackSpecification {
             throw new FileNotFoundException();
         }
 
+        //try {
         Scanner scan = new Scanner(trackFile);
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
         scan.close();
+        // StandardCharsets.UTF_8
+        //} catch (IOException i){
+        //  System.err.println("IO Exception");
 
-        try {
+
+       /* HashMap<PositionVector, Character> testMap = new HashMap<>();
+        Scanner mapScan = new Scanner(trackFile);
+        while (mapScan.hasNextLine()){
+            for(int i = 0; mapScan.hasNext(); i++){
+                testMap.put(new PositionVector(i,0), mapScan.nextLine().charAt(i));
+            }
+        }
+
+        for(int index = 0; mapScan.hasNext(); index++){
+            System.out.println(testMap.get(new PositionVector(5,0)));
+        }
+        System.out.println(trackMap.get(new PositionVector(10,10)));
+        System.out.println(trackMap.keySet());
+        System.out.println(trackMap.values());*/
+
+      /*  try {
             checkValidTrack();
         } catch (InvalidTrackFormatException exception) {
             System.out.println(exception); //TODO: textInterface add method for print exception.
-        }
+        }*/
+    }
+
+
+    public static void main(String[] args) throws InvalidTrackFormatException, FileNotFoundException {
+        Track track = new Track((new File("C:\\Users\\tjuva\\git\\gruppe5-WeDontByte-projekt1-racetrack\\tracks\\challenge.txt")));
+
     }
 
     private void initMap() {
+        List<String> trackWithoutCars = removeCars();
         String lineText;
-        for (int line = 0; line < trackList.size(); line++) {
-            lineText = trackList.get(line);
+        for (int line = 0; line < trackWithoutCars.size(); line++) {
+            lineText = trackWithoutCars.get(line);
             for (int split = 0; split < lineText.length(); split++) {
                 trackMap.put(new PositionVector(split, line), lineText.charAt(split));
             }
         }
+    }
+
+    private List<String> removeCars() {
+        for (int index = 0; index < trackList.size(); index++) {
+            for (int lineIndex = 0; lineIndex < trackList.get(index).length(); lineIndex++) {
+                trackList.set(index, trackList.get(index).replaceAll("[^(#^>v<\s)]", " "));
+            }
+        }
+        return trackList;
     }
 
     private boolean checkValidTrack() throws InvalidTrackFormatException {
@@ -151,7 +190,7 @@ public class Track implements TrackSpecification {
         Map<Character, PositionVector> carMap = new HashMap<>();
         for (int indexLine = 0; indexLine < 25; indexLine++) {
             for (int indexColumn = 0; indexColumn < 62; indexColumn++) {
-                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[s#^>v<\s]"))) {
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
                 }
             }
@@ -327,13 +366,13 @@ public class Track implements TrackSpecification {
         for (int i = 0; i < trackAsString.length(); i++) {
             character = trackAsString.charAt(i);
 
-            if (character == FINISH_UP.getValue()){
-                spaceType =  FINISH_UP;
-            } else if (character == FINISH_DOWN.getValue()){
+            if (character == FINISH_UP.getValue()) {
+                spaceType = FINISH_UP;
+            } else if (character == FINISH_DOWN.getValue()) {
                 spaceType = FINISH_DOWN;
-            } else if (character == FINISH_LEFT.getValue()){
+            } else if (character == FINISH_LEFT.getValue()) {
                 spaceType = FINISH_LEFT;
-            } else if (character == FINISH_RIGHT.getValue()){
+            } else if (character == FINISH_RIGHT.getValue()) {
                 spaceType = FINISH_RIGHT;
             }
 
