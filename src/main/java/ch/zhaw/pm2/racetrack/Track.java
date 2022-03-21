@@ -301,7 +301,7 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder track = new StringBuilder();
-
+        Map<PositionVector,Character> trackMapWithCars = trackMap;
         int width = getMaxMapX();
         int high = getMaxMapY();
 
@@ -317,7 +317,9 @@ public class Track implements TrackSpecification {
     }
 
     private void setCarsOnTrack() {
-
+        for(int index = 0; index < game.getCarList().size(); index++){
+            trackMap.put(new PositionVector(game.getCarPosition(index)), game.getCarId(index));
+        }
     }
 
     /**
