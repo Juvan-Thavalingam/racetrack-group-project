@@ -11,6 +11,7 @@ import org.beryx.textio.TextTerminal;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Random;
 
 
 /**
@@ -25,6 +26,7 @@ public class Terminal {
     private final TextTerminal<?> textTerminal; //ask
     private TerminalProperties<?> terminalProperties;
     private final Message message;
+    private Random random = new Random();
 
     private final static int PANEL_WIDTH = 900;
     private final static int PANEL_HEIGHT = 700;
@@ -61,7 +63,7 @@ public class Terminal {
             char character = track.charAt(i);
 
             if (character == WALL.getValue()) {
-                printColorChar(character, Color.GREEN);
+                printColorChar(character, RNDGreenColor());
             } else if (character == Track.CRASH_INDICATOR) {
                 printColorChar(character, Color.RED);
             } else if (character == FINISH_UP.getValue() || character == FINISH_DOWN.getValue()
@@ -107,6 +109,14 @@ public class Terminal {
 
     private void printColorChar(char character, Color charColor) {
         printColorChar(character, charColor, OUTPUT_BACKGROUND_COLOR);
+    }
+
+    private Color RNDGreenColor() {
+        float r = random.nextFloat() / 4;
+        float g = random.nextFloat();
+        float b = random.nextFloat() / 4;
+
+        return new Color(r, g, b);
     }
 
     //TODO: NEED?
