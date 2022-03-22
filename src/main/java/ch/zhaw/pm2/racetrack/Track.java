@@ -318,7 +318,12 @@ public class Track implements TrackSpecification {
     private Map<PositionVector, Character> putCarInMap(Map<PositionVector, Character> templateMap) {
 
         for (Map.Entry<PositionVector, Character> entryMap : carsMap.entrySet()) {
-            templateMap.put(entryMap.getKey(), entryMap.getValue());
+
+            if (templateMap.get(entryMap.getKey()).equals(WALL)) {
+                templateMap.put(entryMap.getKey(), CRASH_INDICATOR);
+            } else {
+                templateMap.put(entryMap.getKey(), entryMap.getValue());
+            }
         }
 
         return trackMap;
