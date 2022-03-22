@@ -41,6 +41,7 @@ public class GameController {
 
             textInterface.printTrack(game.getTrack().toString());
 
+            textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
 
             textInterface.printTrack(game.getTrack().toString());

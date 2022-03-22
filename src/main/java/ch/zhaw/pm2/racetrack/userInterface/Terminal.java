@@ -24,7 +24,7 @@ import java.util.Random;
 
 public class Terminal {
     private final org.beryx.textio.TextIO textIO;
-    private final TextTerminal<?> textTerminal; //ask
+    private final TextTerminal<?> textTerminal;
     private TerminalProperties<?> terminalProperties;
     private final Message message;
     private Random random = new Random();
@@ -87,6 +87,10 @@ public class Terminal {
 
     public void printInformationMessage(String key) {
         textTerminal.println(message.getInformation(key));
+    }
+
+    public void printWhosTurn(char carId) {
+        textTerminal.println(message.whosTurn(carId));
     }
 
     public void printErrorMessage(String key) {

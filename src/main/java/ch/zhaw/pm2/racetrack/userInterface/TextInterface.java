@@ -32,6 +32,10 @@ public class TextInterface implements UserInterface {
         }
     }
 
+    public void printWhosTurn(char carId) {
+        terminal.printWhosTurn(carId);
+    }
+
     @Override
     public void printTrack(String track) {
         terminal.clearTerminal();

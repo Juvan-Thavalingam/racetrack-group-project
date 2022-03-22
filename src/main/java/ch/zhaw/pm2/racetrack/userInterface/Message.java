@@ -40,8 +40,8 @@ public class Message {
         informationList.put("welcome", "Welcome to RaceTrack.");
     }
 
-    private void initInformation(char carId) {
-        informationList.put("whosTurn", String.format("\nPlayer" + "%c" + "s turn", carId));
+    public String whosTurn(char carId) {
+        return String.format("\nPlayer " + "%c" + "'s turn", carId);
     }
 
 
