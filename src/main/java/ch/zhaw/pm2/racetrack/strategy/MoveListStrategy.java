@@ -1,6 +1,6 @@
 package ch.zhaw.pm2.racetrack.strategy;
 
-import ch.zhaw.pm2.racetrack.InvalidTrackFormatException;
+
 import ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
 import java.io.File;
