@@ -8,6 +8,8 @@ import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
  */
 public class UserMoveStrategy implements MoveStrategy {
 
+    private TextInterface textInterface;
+
     @Override
     public Direction nextMove() {
         // TODO: implementation
