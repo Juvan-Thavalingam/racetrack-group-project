@@ -14,8 +14,8 @@ public class UserMoveStrategy implements MoveStrategy {
         this.textInterface = textInterface;
     }
 
-    @Override // Todo: return wert eingeben.
+    @Override
     public Direction nextMove() {
-        return null;
+        return textInterface.selectDirection();
     }
 }
