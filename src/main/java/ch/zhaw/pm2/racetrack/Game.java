@@ -18,7 +18,7 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 public class Game implements GameSpecification {
 
     public static final int NO_WINNER = -1;
-    private List<Car> carList;
+    private List<Car> carList = new ArrayList<>();
     private Car currentCar;
     private Track track;
     private ConfigSpecification.SpaceType entryFinishLine;
@@ -37,13 +37,19 @@ public class Game implements GameSpecification {
      */
     public Game (Track track) {
         this.track = track;
-        carList = new ArrayList<>();
+        initCarList();
         entryFinishLine = track.getEntryFinishLine();
         //currentCar = carList.get(0);
     }
 
     public String trackToString() {
         return track.toString();
+    }
+
+    private void initCarList() {
+        for (int i = 0; i < track.getCarCount(); i++) {
+            carList.add(track.getCar(i));
+        }
     }
 
     /**

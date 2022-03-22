@@ -1,6 +1,7 @@
 package ch.zhaw.pm2.racetrack;
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
+import ch.zhaw.pm2.racetrack.strategy.*;
 import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
@@ -31,14 +32,18 @@ public class GameController {
         initTrack();
         game = new Game(track);
         initStrategy();
-
-        textInterface.printTrack(game.trackToString());
-
     }
 
     private void initStrategy() {
         for (int i = 0; i < game.getCarList().size(); i++) {
-            textInterface.selectStrategyType(game.getCarId(i));
+            StrategyType strategyType = textInterface.selectStrategyType(game.getCarId(i));
+
+            switch (strategyType) {
+                case DO_NOT_MOVE -> game.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
+                case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy());
+                case MOVE_LIST -> game.getCarList().get(i).setMoveStrategy(new MoveListStrategy());
+                case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
+            }
         }
     }
 

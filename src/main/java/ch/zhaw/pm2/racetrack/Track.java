@@ -9,7 +9,6 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PipedOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
@@ -346,7 +345,7 @@ public class Track implements TrackSpecification {
 
         for (Car car : carList) {
 
-            if (templateMap.get(car.getPosition()).equals(WALL)) {
+            if (templateMap.get(car.getPosition()).equals(WALL)) { //TODO: always false?
                 templateMap.put(car.getPosition(), CRASH_INDICATOR);
             } else {
                 templateMap.put(car.getPosition(), car.getCarID());
