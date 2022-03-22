@@ -1,6 +1,7 @@
 package ch.zhaw.pm2.racetrack.strategy;
 
 import ch.zhaw.pm2.racetrack.PositionVector.Direction;
+import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 /**
  * Let the user decide the next move.
