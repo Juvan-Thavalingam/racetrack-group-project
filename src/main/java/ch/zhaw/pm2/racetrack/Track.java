@@ -131,15 +131,6 @@ public class Track implements TrackSpecification {
         }
     }
 
-//    private List<String> removeCars() {
-//        for (int index = 0; index < trackList.size(); index++) {
-//            for (int lineIndex = 0; lineIndex < trackList.get(index).length(); lineIndex++) {
-//                trackList.set(index, trackList.get(index).replaceAll("[^(#^>v<\s)]", " "));
-//            }
-//        }
-//        return trackList;
-//    }
-
     /**
      * This method creates the cars and put them in the carList.
      * @param carInfos is a map with the informations for the creation of the cars.

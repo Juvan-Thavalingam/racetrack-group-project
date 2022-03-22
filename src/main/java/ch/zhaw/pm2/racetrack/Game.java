@@ -166,7 +166,7 @@ public class Game implements GameSpecification {
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {
                 if (willCarCrash(0, position)) {
-                    currentCar.crash();
+                    //currentCar.crash(); TODO: bug fix
                     currentCar.setPosition(position);
                     break;
                 }
@@ -321,6 +321,10 @@ public class Game implements GameSpecification {
         }
 
         return willCrash;
+    }
+
+    public Track getTrack() {
+        return track;
     }
 
 }
