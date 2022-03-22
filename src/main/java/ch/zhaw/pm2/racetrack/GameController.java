@@ -2,6 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.strategy.*;
+import ch.zhaw.pm2.racetrack.userInterface.Message;
 import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
@@ -35,6 +36,7 @@ public class GameController {
     }
 
     private void gamePlay() {
+         Message message;
         while (game.getWinner() == Game.NO_WINNER) {
 
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
