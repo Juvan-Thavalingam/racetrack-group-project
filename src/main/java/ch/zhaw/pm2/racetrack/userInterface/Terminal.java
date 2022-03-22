@@ -93,6 +93,10 @@ public class Terminal {
         textTerminal.println(message.whosTurn(carId));
     }
 
+    public void printWhoHasWon(char carId) {
+        textTerminal.println(message.whoIsTheWinner(carId));
+    }
+
     public void printErrorMessage(String key) {
         textTerminal.println(message.getError(key));
     }

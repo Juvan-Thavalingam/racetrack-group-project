@@ -42,7 +42,11 @@ public class Message {
 
 
     public String whosTurn(char carId) {
-        return String.format("\nPlayer " + "%c" + "'s turn", carId);
+        return String.format("\nCar " + "%c" + "'s turn", carId);
+    }
+
+    public String whoIsTheWinner(char carId) {
+        return String.format("\nCongratulation Player with the car " + "%c" + " has won!", carId);
     }
 
 
