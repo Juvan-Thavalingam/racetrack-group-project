@@ -81,21 +81,12 @@ public class Track implements TrackSpecification {
     }
 
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
-        List<String> trackList = new ArrayList<>();
-        Scanner scan;
 
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
 
-        scan = new Scanner(trackFile, StandardCharsets.UTF_8);
-
-        while (scan.hasNextLine()) {
-            trackList.add(scan.nextLine());
-        }
-
-        scan.close();
-        createMap(trackList);
+        createMap(scanFile(trackFile));
 
         try {
             checkValidTrack();
@@ -103,6 +94,25 @@ public class Track implements TrackSpecification {
             System.out.println(exception); //TODO: textInterface add method for print exception.
         }
 
+    }
+
+    /**
+     * This method reads the trackfile and return a list.
+     * @param trackFile is the desired track
+     * @return returns every line of the file as a String in a list.
+     * @throws IOException
+     */
+    private List<String> scanFile(File trackFile) throws IOException {
+        List<String> trackList = new ArrayList<>();
+        Scanner scan = new Scanner(trackFile, StandardCharsets.UTF_8);
+
+        while (scan.hasNextLine()) {
+            trackList.add(scan.nextLine());
+        }
+
+        scan.close();
+
+        return trackList;
     }
 
     private void createMap(List<String> trackList) {
