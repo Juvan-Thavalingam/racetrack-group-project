@@ -48,7 +48,7 @@ public class GameController {
 
             switch (strategyType) {
                 case DO_NOT_MOVE -> game.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
-                case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy());
+                case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
                 case MOVE_LIST -> game.getCarList().get(i).setMoveStrategy(new MoveListStrategy());
                 case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
