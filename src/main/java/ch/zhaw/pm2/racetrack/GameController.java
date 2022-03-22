@@ -36,20 +36,12 @@ public class GameController {
 
     private void gamePlay() {
         do {
-
-            textInterface.printTrack(game.trackToString());
             //track.getCarsOfTrack(); TODO: WHY
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
-
-            textInterface.printTrack(game.trackToString());
-
-
 
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
 
-
-            System.out.println(track.getTrackMap());
 
             game.switchToNextActiveCar();
         }
@@ -75,8 +67,6 @@ public class GameController {
 
         try {
             track = new Track(trackFile);
-            System.out.println(track);
-            System.out.println(track.getTrackMap());
         } catch (FileNotFoundException exception) {
             textInterface.printMessage(ERROR, "noTrack");
             textInterface.closeTerminal();
