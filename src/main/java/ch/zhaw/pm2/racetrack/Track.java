@@ -76,7 +76,6 @@ public class Track implements TrackSpecification {
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initMap(trackFile);
         createCarsForGame(getCarsOfTrack());
-
     }
 
     /**
@@ -213,13 +212,17 @@ public class Track implements TrackSpecification {
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
 
+
+
+        System.out.println("a" + trackMap.get(position) + "a");
+
         return switch (trackMap.get(position)) {
-            case ' ' -> TRACK;
             case 'v' -> FINISH_DOWN;
             case '<' -> FINISH_LEFT;
             case '>' -> FINISH_RIGHT;
             case '^' -> FINISH_UP;
-            default -> WALL;
+            case '#' -> WALL;
+            default -> TRACK;
         };
     }
 
@@ -310,7 +313,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public String toString() {
-        StringBuilder track = new StringBuilder();
+        StringBuilder output = new StringBuilder();
         Map<PositionVector, Character> printMap = putCarInMap(trackMap);
 
         int width = getMaxMapX();
@@ -318,13 +321,13 @@ public class Track implements TrackSpecification {
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
-                track.append(printMap.get(new PositionVector(x, y)));
+                output.append(printMap.get(new PositionVector(x, y)));
                 if (x == width) {
-                    track.append("\n");
+                    output.append("\n");
                 }
             }
         }
-        return track.toString();
+        return output.toString();
     }
 
     /**
@@ -336,14 +339,14 @@ public class Track implements TrackSpecification {
 
         for (Car car : carList) {
 
-            if (templateMap.get(car.getPosition()).equals(WALL)) { //TODO: always false?
-                templateMap.put(car.getPosition(), CRASH_INDICATOR);
-            } else {
+//            if (templateMap.get(car.getPosition()).equals(WALL)) { //TODO: always false?
+//                templateMap.put(car.getPosition(), CRASH_INDICATOR);
+//            } else {
                 templateMap.put(car.getPosition(), car.getCarID());
-            }
+//            }
         }
 
-        return trackMap;
+        return templateMap;
     }
 
     /**

@@ -37,6 +37,7 @@ public class GameController {
 
     private void gamePlay() {
         do {
+            track.getCarsOfTrack();
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
 
             textInterface.printTrack(game.trackToString());
