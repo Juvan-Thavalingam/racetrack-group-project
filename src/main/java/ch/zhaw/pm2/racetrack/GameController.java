@@ -36,6 +36,7 @@ public class GameController {
     }
 
     private void gamePlay() {
+         Message message;
         while (game.getWinner() == Game.NO_WINNER) {
 
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());

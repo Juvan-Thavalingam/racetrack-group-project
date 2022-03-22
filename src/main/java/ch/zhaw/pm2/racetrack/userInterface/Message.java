@@ -41,7 +41,7 @@ public class Message {
     }
 
 
-    private void getPlayerTurn (char carId){
+    private void PlayerTurn (char carId){
       informationList.put("playerTurn",String.format("\nPlayer"+ "%c" + "s'turn",carId));
     }
 
