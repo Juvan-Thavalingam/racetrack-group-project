@@ -323,8 +323,4 @@ public class Game implements GameSpecification {
         return willCrash;
     }
 
-    public Track getTrack() {
-        return track;
-    }
-
 }

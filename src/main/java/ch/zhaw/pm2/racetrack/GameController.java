@@ -37,18 +37,14 @@ public class GameController {
 
     private void gamePlay() {
          Message message;
-        while (game.getWinner() == Game.NO_WINNER) {
+        while (game.getWinner() == -1) {
 
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
 
-            textInterface.printTrack(game.getTrack().toString());
+            textInterface.printTrack(game.trackToString());
 
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
-
-            textInterface.printTrack(game.getTrack().toString());
-
-
 
             game.switchToNextActiveCar();
         }
