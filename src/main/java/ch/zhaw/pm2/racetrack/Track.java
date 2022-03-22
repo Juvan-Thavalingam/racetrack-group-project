@@ -64,7 +64,7 @@ public class Track implements TrackSpecification {
     private Game game;
     private TextInterface textInterface;
 
-    private Map<PositionVector, Character> trackMap = new HashMap<>();
+    private final Map<PositionVector, Character> trackMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
     /**
      * Initialize a Track from the given track file.
@@ -76,6 +76,11 @@ public class Track implements TrackSpecification {
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initMap(trackFile);
         createCarsForGame(getCarsOfTrack());
+        removeCarsFromMap();
+    }
+
+    public Map<PositionVector, Character> getTrackMap() {
+        return trackMap;
     }
 
     /**
@@ -188,6 +193,16 @@ public class Track implements TrackSpecification {
         return true;
     }
 
+    private void removeCarsFromMap() {
+        for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
+            for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
+                    trackMap.put(new PositionVector(indexColumn, indexLine), TRACK.getValue());
+                }
+            }
+        }
+    }
+
     public Map<Character, PositionVector> getCarsOfTrack() {
         //TODO: Fertig machen.
         Map<Character, PositionVector> carMap = new HashMap<>();
@@ -195,7 +210,6 @@ public class Track implements TrackSpecification {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
                 if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
-                    trackMap.put(new PositionVector(indexColumn, indexLine), TRACK.getValue());
                 }
             }
         }

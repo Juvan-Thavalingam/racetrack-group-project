@@ -28,7 +28,7 @@ public class Game implements GameSpecification {
      * @return all cars.
      */
     public List<Car> getCarList(){
-        return  carList;
+        return carList;
     }
     /**
      * This constructor creates a Game object.
