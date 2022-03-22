@@ -31,30 +31,19 @@ public class Game implements GameSpecification {
         return  carList;
     }
     /**
-     * This constructor creates a Game object and creates the cars.
+     * This constructor creates a Game object.
      * The track is also initialised.
      * @param track the track on which the game is played
      */
     public Game (Track track) {
         this.track = track;
         carList = new ArrayList<>();
-        createCarsForGame(track.getCarsOfTrack());
         entryFinishLine = track.getEntryFinishLine();
         currentCar = carList.get(0);
     }
 
     public String trackToString() {
         return track.toString();
-    }
-
-    /**
-     * This method creates the cars and put them in the carList.
-     * @param carInfos is a map with the informations for the creation of the cars.
-     */
-    private void createCarsForGame(Map<Character, PositionVector> carInfos) {
-        for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
-            carList.add(new Car (entry.getKey(), entry.getValue()));
-        }
     }
 
     /**

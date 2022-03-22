@@ -77,9 +77,16 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initMap(trackFile);
+        createCarsForGame(getCarsOfTrack());
 
     }
 
+    /**
+     *
+     * @param trackFile
+     * @throws IOException
+     * @throws InvalidTrackFormatException
+     */
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
 
         if (!trackFile.exists()) {
@@ -134,6 +141,16 @@ public class Track implements TrackSpecification {
 //        }
 //        return trackList;
 //    }
+
+    /**
+     * This method creates the cars and put them in the carList.
+     * @param carInfos is a map with the informations for the creation of the cars.
+     */
+    private void createCarsForGame(Map<Character, PositionVector> carInfos) {
+        for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
+            carList.add(new Car (entry.getKey(), entry.getValue()));
+        }
+    }
 
     private boolean checkValidTrack() throws InvalidTrackFormatException {
         // TODO Case 0: Alle Zeilen gleich lang
@@ -284,12 +301,12 @@ public class Track implements TrackSpecification {
     @Override
     public char getCharAtPosition(int y, int x, Config.SpaceType currentSpace) {
         char returnChar = ' ';
-        for (int index = 0; index < game.getCarList().size(); index++) {
-            if (trackMap.get(new PositionVector(x, y)).equals(game.getCarList().get(index).getCarID())) {
-                if (game.getCarList().get(index).isCrashed()) {
+        for (int index = 0; index < carList.size(); index++) {
+            if (trackMap.get(new PositionVector(x, y)).equals(getCarId(index))) {
+                if (getCar(index).isCrashed()) {
                     returnChar = CRASH_INDICATOR;
                 } else {
-                    returnChar = game.getCarList().get(index).getCarID();
+                    returnChar = getCarId(index);
                 }
             } else {
                 returnChar = currentSpace.getValue();
