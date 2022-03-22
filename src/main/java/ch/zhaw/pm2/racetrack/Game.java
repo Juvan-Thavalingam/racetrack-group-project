@@ -165,8 +165,8 @@ public class Game implements GameSpecification {
 
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {
-                if (willCarCrash(0, position)) {
-                    //currentCar.crash(); TODO: bug fix
+                if (willCarCrash(getCurrentCarIndex(), position)) {
+                    currentCar.crash();
                     currentCar.setPosition(position);
                     break;
                 }
@@ -314,11 +314,11 @@ public class Game implements GameSpecification {
         }
 
         // Checks for the position of another car
-        for (Car car : carList) {
-            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
-                willCrash = true;
-            }
-        }
+     //   for (Car car : carList) {
+     //       if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+       //         willCrash = true;
+         //   }
+       // }
 
         return willCrash;
     }
