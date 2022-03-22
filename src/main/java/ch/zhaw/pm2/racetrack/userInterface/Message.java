@@ -30,6 +30,7 @@ public class Message {
     private void initInstruction() {
         instructionList.put("chooseTrack", "\nPlease choose a track");
         instructionList.put("chooseStrategy", "\nPlease choose a strategy for the car");
+        instructionList.put("chooseDirection", stringChooseDirection());
     }
 
     /**
@@ -46,6 +47,13 @@ public class Message {
         errorList.put("noTrack", "\nNo track file found in the folder track");
         errorList.put("noTrackFolder","\nNo track Folder found");
         errorList.put("invalidTrack", "\nInvalid Track, please choose a different one.");
+    }
+
+    private String stringChooseDirection() {
+        return "\nPlease enter a number for the direction you choose:\n" +
+            "1 2 3 \t1 = Up Left \t2 = Up \t3 = Up Right\n" +
+            "4 5 6 \t4 = Up Left \t5 = Up \t6 = Up Right\n" +
+            "7 8 9 \t7 = Up Left \t8 = Up \t9 = Up Right\n";
     }
 
     /**

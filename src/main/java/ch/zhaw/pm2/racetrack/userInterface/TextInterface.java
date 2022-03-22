@@ -1,6 +1,7 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
 
+import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType;
 
@@ -45,6 +46,11 @@ public class TextInterface implements UserInterface {
     @Override
     public StrategyType selectStrategyType(char carId) {
         return terminal.getStrategy(carId);
+    }
+
+    @Override
+    public Direction selectDirection() {
+        return terminal.getDirection();
     }
 
     @Override

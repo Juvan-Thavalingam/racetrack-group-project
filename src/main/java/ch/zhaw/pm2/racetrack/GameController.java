@@ -23,7 +23,7 @@ public class GameController {
 
     public void run() {
         setup();
-        //gamePlay();
+        gamePlay();
     }
 
     private void setup() {
@@ -32,9 +32,14 @@ public class GameController {
         initTrack();
         game = new Game(track);
         initStrategy();
+    }
 
-        textInterface.printTrack(game.trackToString());
-
+    private void gamePlay() {
+        while (game.getWinner() == Game.NO_WINNER) {
+            textInterface.printTrack(track.toString());
+            game.doCarTurn(PositionVector.Direction.DOWN);
+            //game.switchToNextActiveCar();
+        }
     }
 
     private void initStrategy() {
@@ -66,18 +71,6 @@ public class GameController {
         }
     }
 
-    private void gamePlay() {
-        while (game.getWinner() == Game.NO_WINNER) {
-            textInterface.clearTerminal();
-            textInterface.printTrack(track.toString());
-            game.doCarTurn(PositionVector.Direction.DOWN);
-            game.switchToNextActiveCar();
-        }
-        textInterface.clearTerminal();
-        textInterface.printTrack(track.toString());
-        textInterface.printMessage(INFORMATION, "welcome");
-        textInterface.closeTerminal();
-    }
 
 }
 

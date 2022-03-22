@@ -1,5 +1,6 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
+import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.Track;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
@@ -111,6 +112,7 @@ public class Terminal {
         printColorChar(character, charColor, OUTPUT_BACKGROUND_COLOR);
     }
 
+    //TODO: magic number
     private Color RNDGreenColor() {
         float r = random.nextFloat() / 4;
         float g = random.nextFloat();
@@ -151,6 +153,10 @@ public class Terminal {
     public StrategyType getStrategy(char carId) {
         textTerminal.printf(message.getInstruction("chooseStrategy") + " '%c'", carId);
         return textIO.newEnumInputReader(StrategyType.class).read();
+    }
+
+    public Direction getDirection() {
+        return textIO.newEnumInputReader(Direction.class).read(message.getInstruction("chooseDirection"));
     }
 
     public void closeTerminal() {
