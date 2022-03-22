@@ -66,7 +66,6 @@ public class Track implements TrackSpecification {
     private TextInterface textInterface;
 
     private Map<PositionVector, Character> trackMap = new HashMap<>();
-    private Map<PositionVector, Character> carsMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
     /**
      * Initialize a Track from the given track file.
@@ -207,7 +206,6 @@ public class Track implements TrackSpecification {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
                 if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
-                    carsMap.put(new PositionVector(indexColumn, indexLine), trackMap.get(new PositionVector(indexColumn, indexLine)));
                     trackMap.put(new PositionVector(indexColumn, indexLine), TRACK.getValue());
                 }
             }
@@ -346,12 +344,12 @@ public class Track implements TrackSpecification {
      */
     private Map<PositionVector, Character> putCarInMap(Map<PositionVector, Character> templateMap) {
 
-        for (Map.Entry<PositionVector, Character> entryMap : carsMap.entrySet()) {
+        for (Car car : carList) {
 
-            if (templateMap.get(entryMap.getKey()).equals(WALL)) {
-                templateMap.put(entryMap.getKey(), CRASH_INDICATOR);
+            if (templateMap.get(car.getPosition()).equals(WALL)) {
+                templateMap.put(car.getPosition(), CRASH_INDICATOR);
             } else {
-                templateMap.put(entryMap.getKey(), entryMap.getValue());
+                templateMap.put(car.getPosition(), car.getCarID());
             }
         }
 
