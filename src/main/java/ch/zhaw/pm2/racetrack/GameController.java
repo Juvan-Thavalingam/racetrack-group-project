@@ -57,7 +57,13 @@ public class GameController {
             switch (strategyType) {
                 case DO_NOT_MOVE -> game.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
                 case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
-                case MOVE_LIST -> game.getCarList().get(i).setMoveStrategy(new MoveListStrategy());
+                case MOVE_LIST -> {
+                    try {
+                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(null)); //Todo; weiss nümm witter mitem parameter in MoveListStrategy
+                    } catch (Exception e) {
+                        textInterface.printMessage(ERROR,"");
+                    }
+                }
                 case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
         }
