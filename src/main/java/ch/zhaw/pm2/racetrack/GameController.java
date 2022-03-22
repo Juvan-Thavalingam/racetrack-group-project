@@ -3,6 +3,7 @@ package ch.zhaw.pm2.racetrack;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.strategy.*;
 import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
+import ch.zhaw.pm2.racetrack.PositionVector.*;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.INFORMATION;
@@ -36,9 +37,16 @@ public class GameController {
 
     private void gamePlay() {
         while (game.getWinner() == Game.NO_WINNER) {
+            Car activeCAr = game.getCarList().get(game.getCurrentCarIndex());
+
             textInterface.printTrack(track.toString());
-            game.doCarTurn(PositionVector.Direction.DOWN);
-            //game.switchToNextActiveCar();
+
+            game.doCarTurn(activeCAr.getMoveStrategy().nextMove());
+            textInterface.printTrack(track.toString());
+
+
+
+            game.switchToNextActiveCar();
         }
     }
 

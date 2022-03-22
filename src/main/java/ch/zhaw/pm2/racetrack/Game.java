@@ -39,7 +39,7 @@ public class Game implements GameSpecification {
         this.track = track;
         initCarList();
         entryFinishLine = track.getEntryFinishLine();
-        //currentCar = carList.get(0);
+        currentCar = carList.get(0);
     }
 
     public String trackToString() {
