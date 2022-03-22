@@ -39,6 +39,8 @@ public class GameController {
             //track.getCarsOfTrack(); TODO: WHY
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
 
+            textInterface.printTrack(track.toString());
+
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
 

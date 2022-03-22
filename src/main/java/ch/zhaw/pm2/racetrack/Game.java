@@ -1,12 +1,11 @@
 package ch.zhaw.pm2.racetrack;
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
 import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
@@ -21,7 +20,7 @@ public class Game implements GameSpecification {
     private List<Car> carList = new ArrayList<>();
     private Car currentCar;
     private Track track;
-    private ConfigSpecification.SpaceType entryFinishLine;
+    private SpaceType entryFinishLine;
 
     /**
      * Return a list with cars.
@@ -309,8 +308,10 @@ public class Game implements GameSpecification {
 
         System.out.println(track.getSpaceType(position));
 
+        //TODO: check if working
+
         // Checks on a wall
-        if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
+        if (track.getSpaceType(position) == SpaceType.WALL) {
             willCrash = true;
         }
 
