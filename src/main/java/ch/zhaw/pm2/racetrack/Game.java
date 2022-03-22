@@ -43,6 +43,10 @@ public class Game implements GameSpecification {
         currentCar = carList.get(0);
     }
 
+    public String trackToString() {
+        return track.toString();
+    }
+
     /**
      * This method creates the cars and put them in the carList.
      * @param carInfos is a map with the informations for the creation of the cars.

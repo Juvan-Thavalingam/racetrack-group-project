@@ -65,8 +65,9 @@ public class Track implements TrackSpecification {
     private Game game;
     private TextInterface textInterface;
 
-    private final HashMap<PositionVector, Character> trackMap = new HashMap<>();
-    private final List<Car> carList = new ArrayList<>();
+    private Map<PositionVector, Character> trackMap = new HashMap<>();
+    private Map<PositionVector, Character> carsMap = new HashMap<>();
+    private List<Car> carList = new ArrayList<>();
     /**
      * Initialize a Track from the given track file.
      *
@@ -76,6 +77,7 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initMap(trackFile);
+
     }
 
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
@@ -93,7 +95,6 @@ public class Track implements TrackSpecification {
         }
 
         scan.close();
-
         createMap(trackList);
 
         try {
@@ -101,6 +102,7 @@ public class Track implements TrackSpecification {
         } catch (InvalidTrackFormatException exception) {
             System.out.println(exception); //TODO: textInterface add method for print exception.
         }
+
     }
 
     private void createMap(List<String> trackList) {
@@ -176,6 +178,7 @@ public class Track implements TrackSpecification {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
                 if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
+                    carsMap.put(new PositionVector(indexColumn, indexLine), trackMap.get(new PositionVector(indexColumn, indexLine)));
                     trackMap.put(new PositionVector(indexColumn, indexLine), TRACK.getValue());
                 }
             }
@@ -270,7 +273,7 @@ public class Track implements TrackSpecification {
     public char getCharAtPosition(int y, int x, Config.SpaceType currentSpace) {
         char returnChar = ' ';
         for (int index = 0; index < game.getCarList().size(); index++) {
-            if (trackMap.get(new PositionVector(y, x)).equals(game.getCarList().get(index).getCarID())) {
+            if (trackMap.get(new PositionVector(x, y)).equals(game.getCarList().get(index).getCarID())) {
                 if (game.getCarList().get(index).isCrashed()) {
                     returnChar = CRASH_INDICATOR;
                 } else {
@@ -291,15 +294,14 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder track = new StringBuilder();
-        Map<PositionVector, Character> trackMapWithCars = setCarsOnTrack(trackMap);
-
+        Map<PositionVector, Character> printMap = putCarInMap(trackMap);
 
         int width = getMaxMapX();
         int high = getMaxMapY();
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
-                track.append(trackMapWithCars.get(new PositionVector(x, y)));
+                track.append(printMap.get(new PositionVector(x, y)));
                 if (x == width) {
                     track.append("\n");
                 }
@@ -308,11 +310,18 @@ public class Track implements TrackSpecification {
         return track.toString();
     }
 
-    private Map<PositionVector, Character> setCarsOnTrack(Map<PositionVector, Character> trackMapWithCars) {
-        for(int i = 0; i < game.getCarList().size(); i++){
-            trackMapWithCars.put(new PositionVector(game.getCarPosition(i)), game.getCarId(i));
+    /**
+     * This method adds the carMap to specific map.
+     * @param templateMap is the template for the cars.
+     * @return a combined map with the carMap and the templateMap as base.
+     */
+    private Map<PositionVector, Character> putCarInMap(Map<PositionVector, Character> templateMap) {
+
+        for (Map.Entry<PositionVector, Character> entryMap : carsMap.entrySet()) {
+            templateMap.put(entryMap.getKey(), entryMap.getValue());
         }
-        return trackMapWithCars;
+
+        return trackMap;
     }
 
     /**
