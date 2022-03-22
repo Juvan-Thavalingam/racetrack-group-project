@@ -32,7 +32,7 @@ public class GameController {
         game = new Game(track);
         initStrategy();
 
-        textInterface.printTrack(track.toString());
+        textInterface.printTrack(game.trackToString());
 
     }
 
