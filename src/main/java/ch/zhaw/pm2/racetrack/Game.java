@@ -28,7 +28,7 @@ public class Game implements GameSpecification {
      * @return all cars.
      */
     public List<Car> getCarList(){
-        return  carList;
+        return carList;
     }
     /**
      * This constructor creates a Game object.
@@ -113,7 +113,6 @@ public class Game implements GameSpecification {
             if (!car.isCrashed()) {
                 livingCarList.add(car);
             }
-
         }
 
         // When only one car is still "alive".
@@ -308,17 +307,19 @@ public class Game implements GameSpecification {
 
         boolean willCrash = false;
 
+        System.out.println(track.getSpaceType(position));
+
         // Checks on a wall
         if (track.getSpaceType(position) == ConfigSpecification.SpaceType.WALL) {
             willCrash = true;
         }
 
         // Checks for the position of another car
-     //   for (Car car : carList) {
-     //       if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
-       //         willCrash = true;
-         //   }
-       // }
+//        for (Car car : carList) {
+//            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+//                willCrash = true;
+//            }
+//        }
 
         return willCrash;
     }
