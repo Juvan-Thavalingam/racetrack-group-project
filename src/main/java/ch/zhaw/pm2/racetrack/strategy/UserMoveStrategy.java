@@ -10,9 +10,12 @@ public class UserMoveStrategy implements MoveStrategy {
 
     private TextInterface textInterface;
 
+    public UserMoveStrategy(TextInterface textInterface){
+        this.textInterface = textInterface;
+    }
+
     @Override
     public Direction nextMove() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+        return null;
     }
 }
