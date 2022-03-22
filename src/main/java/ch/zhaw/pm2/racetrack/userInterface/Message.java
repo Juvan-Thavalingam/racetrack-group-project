@@ -40,6 +40,11 @@ public class Message {
         informationList.put("welcome", "Welcome to RaceTrack.");
     }
 
+    private void initInformation(char carId) {
+        informationList.put("whosTurn", String.format("\nPlayer" + "%c" + "s turn", carId));
+    }
+
+
     /**
      * This method initialise the error message list.
      */
