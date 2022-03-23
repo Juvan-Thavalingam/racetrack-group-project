@@ -64,7 +64,7 @@ public class Terminal {
             char character = track.charAt(i);
 
             if (character == WALL.getValue()) {
-                printColorChar(character, RNDGreenColor());
+                printColorChar(character, Color.GREEN);
             } else if (character == Track.CRASH_INDICATOR) {
                 printColorChar(character, Color.RED);
             } else if (character == FINISH_UP.getValue() || character == FINISH_DOWN.getValue()
