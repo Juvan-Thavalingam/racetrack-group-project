@@ -129,6 +129,12 @@ public class Terminal {
         textTerminal.resetToBookmark("Clear");
     }
 
+    /**
+     * This method set the characters with color.
+     * @param character
+     * @param charColor
+     * @param backgroundColor
+     */
     private void printColorChar(char character, Color charColor, Color backgroundColor) {
         terminalProperties.setPromptColor(charColor);
         terminalProperties.setPromptBackgroundColor(backgroundColor);
