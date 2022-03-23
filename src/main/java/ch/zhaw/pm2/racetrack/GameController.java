@@ -60,7 +60,7 @@ public class GameController {
                 case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
                 case MOVE_LIST -> {
                     try {
-                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectTrackFile())); //Todo; weiss nümm witter mitem parameter in MoveListStrategy
+                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectTrackFile()));
                     } catch (Exception e) {
                         textInterface.printMessage(ERROR,"noMoveFileFound");
                     }
