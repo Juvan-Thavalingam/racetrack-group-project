@@ -1,7 +1,9 @@
 package ch.zhaw.pm2.racetrack;
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
+import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,30 +15,40 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  * and if we have a winner.
  */
 public class Game implements GameSpecification {
+
     public static final int NO_WINNER = -1;
-    private List<Car> carList;
+    private List<Car> carList = new ArrayList<>();
     private Car currentCar;
+    private Track track;
+    private SpaceType entryFinishLine;
 
     /**
-     * Constructs the Game Object and creates the cars
-     * TODO:
-     *
+     * Return a list with cars.
+     * @return all cars.
+     */
+    public List<Car> getCarList(){
+        return carList;
+    }
+    /**
+     * This constructor creates a Game object.
+     * The track is also initialised.
      * @param track the track on which the game is played
      */
-    public Game(Track track) {
-
+    public Game (Track track) {
+        this.track = track;
+        initCarList();
+        entryFinishLine = track.getEntryFinishLine();
+        currentCar = carList.get(0);
     }
 
-
-    public List<Car> getCarList(){
-        return  carList;
+    public String trackToString() {
+        return track.toString();
     }
-    /**
-     * This method adds a car to the carList.
-     * @param car specifies the car
-     */
-    public void addCar(Car car){
-        carList.add(car);
+
+    private void initCarList() {
+        for (int i = 0; i < track.getCarCount(); i++) {
+            carList.add(track.getCar(i));
+        }
     }
 
     /**
@@ -85,8 +97,30 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getWinner() {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        List<Car> livingCarList = new ArrayList<>();
+        int winnerNr = NO_WINNER;
+
+        for (Car car : carList) {
+
+            // Checking whether the round was valid.
+            if (car.getCompletedRound() == 1) {
+                winnerNr = carList.indexOf(car);
+            }
+
+            // The car is still alive?
+            if (!car.isCrashed()) {
+                livingCarList.add(car);
+            }
+        }
+
+        // When only one car is still "alive".
+        if (livingCarList.size() == 1) {
+            winnerNr = carList.indexOf(livingCarList.get(0));
+        }
+
+        return winnerNr;
+
     }
 
     /**
@@ -117,8 +151,49 @@ public class Game implements GameSpecification {
      */
     @Override
     public void doCarTurn(Direction acceleration) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        PositionVector currentPosition;
+        PositionVector newPosition;
+
+        currentPosition = currentCar.getPosition();
+        currentCar.accelerate(acceleration);
+        newPosition = currentCar.nextPosition();
+
+        boolean crossedFinishLine = false;
+
+        if (!currentCar.isCrashed()) {
+            for (PositionVector position : calculatePath(currentPosition, newPosition)) {
+                if (willCarCrash(getCurrentCarIndex(), position)) {
+                    currentCar.crash();
+                    currentCar.setPosition(position);
+                    break;
+                }
+
+                if (track.getSpaceType(position) == entryFinishLine) {
+
+                    switch (entryFinishLine) {
+                        case FINISH_DOWN ->{ if (currentPosition.getY() < newPosition.getY()) { crossedFinishLine = true; } }
+                        case FINISH_LEFT -> { if (currentPosition.getX() > newPosition.getX()) { crossedFinishLine = true; } }
+                        case FINISH_RIGHT -> { if (currentPosition.getX() < newPosition.getX()) { crossedFinishLine = true; } }
+                        case FINISH_UP -> { if (currentPosition.getY() > newPosition.getY()) { crossedFinishLine = true; } }
+                        default -> crossedFinishLine = false;
+                    }
+
+                    // Checks that the finish line has been crossed correctly.
+                    if (crossedFinishLine) {
+                        currentCar.addCompletedRound(1);
+                    } else {
+                        currentCar.addCompletedRound(-1);
+                    }
+
+                }
+            }
+        }
+
+        if (!currentCar.isCrashed()) {
+            currentCar.move();
+        }
+
     }
 
     /**
@@ -190,8 +265,8 @@ public class Game implements GameSpecification {
         int y = startPosition.getY();
         int error = distanceFastAxis/2; // set to half distance to get a good starting value
 
-        // Print starting position (add to the list)
-        vectorList.add(startPosition);
+        // Print starting position (add to the list) // TODO: Chönt das do zu Problem führe?
+        //vectorList.add(startPosition);
 
         // path loop:
         // by default step parallel to the fast axis.
@@ -228,8 +303,28 @@ public class Game implements GameSpecification {
      */
     @Override
     public boolean willCarCrash(int carIndex, PositionVector position) {
-        // TODO: implementation
-        throw new UnsupportedOperationException();
+
+        boolean willCrash = false;
+
+        System.out.println("willCrash: " + track.getSpaceType(position));
+
+        // Checks on a wall
+        System.out.println(track.getSpaceType(position));
+        System.out.println(SpaceType.WALL);
+        if (track.getSpaceType(position) == SpaceType.WALL) {
+            willCrash = true;
+            System.out.println("willCrash: 1");
+        }
+
+        // Checks for the position of another car
+        for (Car car : carList) {
+            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+                willCrash = true;
+                System.out.println("willCrash: 2");
+            }
+        }
+
+        return willCrash;
     }
 
 }

@@ -28,7 +28,9 @@ public class Message {
      * This method initialise the instruction message list.
      */
     private void initInstruction() {
-        instructionList.put("chooseTrack", "Please choose a track");
+        instructionList.put("chooseTrack", "\nPlease choose a track");
+        instructionList.put("chooseStrategy", "\nPlease choose a strategy for the car");
+        instructionList.put("chooseDirection", "\nPlease enter a number for the direction you choose:\n");
     }
 
     /**
@@ -38,12 +40,23 @@ public class Message {
         informationList.put("welcome", "Welcome to RaceTrack.");
     }
 
+
+    public String whosTurn(char carId) {
+        return String.format("\nCar " + "%c" + "'s turn", carId);
+    }
+
+    public String whoIsTheWinner(char carId) {
+        return String.format("\nCongratulation Player with the car " + "%c" + " has won!", carId);
+    }
+
+
     /**
      * This method initialise the error message list.
      */
     private void initErrors() {
-        errorList.put("noTrack", "No track file found in the folder track");
-        errorList.put("noTrackFolder","No track Folder found");
+        errorList.put("noTrack", "\nNo track file found in the folder track");
+        errorList.put("noTrackFolder", "\nNo track Folder found");
+        errorList.put("invalidTrack", "\nInvalid Track, please choose a different one.");
     }
 
     /**
@@ -76,3 +89,4 @@ public class Message {
         return errorList.get(key);
     }
 }
+
