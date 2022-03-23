@@ -79,15 +79,19 @@ public class Track implements TrackSpecification {
         removeCarsFromMap();
     }
 
+    /**
+     * This method return a HashMap where the racetrack is initialized.
+     * @return trackMap
+     */
     public Map<PositionVector, Character> getTrackMap() {
         return trackMap;
     }
 
     /**
-     *
-     * @param trackFile
+     * This method initialize the racetrack in a hashmap.
+     * @param trackFile is the desired track.
      * @throws IOException
-     * @throws InvalidTrackFormatException
+     * @throws InvalidTrackFormatException if the track is invalid.
      */
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
 
@@ -124,6 +128,10 @@ public class Track implements TrackSpecification {
         return trackList;
     }
 
+    /**
+     * This method creates a hashmap of the Arraylist, which contains the track.
+     * @param trackList contains the trackFile
+     */
     private void createMap(List<String> trackList) {
 //        List<String> trackWithoutCars = removeCars();
         String lineText;
@@ -145,6 +153,11 @@ public class Track implements TrackSpecification {
         }
     }
 
+    /**
+     * This method check, if the racetrack is valid.
+     * @return true if all cases are valid.
+     * @throws InvalidTrackFormatException if the track ist not valid.
+     */
     private boolean checkValidTrack() throws InvalidTrackFormatException {
         // TODO Case 0: Alle Zeilen gleich lang
 
@@ -193,6 +206,9 @@ public class Track implements TrackSpecification {
         return true;
     }
 
+    /**
+     * This method remove the Cars from the Hashmap, where the racetrack is initialized.
+     */
     private void removeCarsFromMap() {
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
@@ -203,6 +219,10 @@ public class Track implements TrackSpecification {
         }
     }
 
+    /**
+     * This method
+     * @return
+     */
     public Map<Character, PositionVector> getCarsOfTrack() {
         //TODO: Fertig machen.
         Map<Character, PositionVector> carMap = new HashMap<>();
