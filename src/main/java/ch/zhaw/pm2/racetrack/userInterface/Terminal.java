@@ -102,6 +102,10 @@ public class Terminal {
         textTerminal.println(message.getInformation(key));
     }
 
+    /**
+     * This method prints the carId whose turn it is.
+     * @param carId Print carId to show, whose turn it is.
+     */
     public void printWhosTurn(char carId) {
         textTerminal.println(message.whosTurn(carId));
     }
