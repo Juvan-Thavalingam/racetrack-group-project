@@ -36,7 +36,9 @@ public class Terminal {
     private static final Color OUTPUT_BACKGROUND_COLOR = Color.BLACK;
     private static final Color INPUT_COLOR = Color.RED;
 
-
+    /**
+     * Terminal initialize the input of the game.
+     */
     public Terminal() {
         textIO = TextIoFactory.getTextIO();
         message = new Message();
@@ -44,6 +46,9 @@ public class Terminal {
         initializeTerminal();
     }
 
+    /**
+     * Set the terminalsize and terminalcolor.
+     */
     private void initializeTerminal() {
         terminalProperties = textTerminal.getProperties();
         textTerminal.setBookmark("Clear");

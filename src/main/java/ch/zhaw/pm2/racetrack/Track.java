@@ -94,7 +94,6 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track is invalid.
      */
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
-
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
