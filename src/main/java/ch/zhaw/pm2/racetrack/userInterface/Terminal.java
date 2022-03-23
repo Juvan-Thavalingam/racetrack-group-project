@@ -95,8 +95,8 @@ public class Terminal {
     }
 
     /**
-     *
-     * @param key
+     * This method give a normal message for Information!
+     * @param key ist the meesage, which will be printed.
      */
     public void printInformationMessage(String key) {
         textTerminal.println(message.getInformation(key));
