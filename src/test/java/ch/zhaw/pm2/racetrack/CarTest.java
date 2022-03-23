@@ -1,14 +1,11 @@
 package ch.zhaw.pm2.racetrack;
 
 
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
-import ch.zhaw.pm2.racetrack.strategy.MoveStrategy;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
