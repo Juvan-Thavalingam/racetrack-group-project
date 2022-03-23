@@ -97,7 +97,7 @@ public class CarTest {
     }
 
     @Test
-    void carChangeVelocity() {
+    void carChangeVelocityTest() {
         new PositionVector(4, 4);
         newCar.accelerate(PositionVector.Direction.RIGHT);
 
@@ -105,5 +105,15 @@ public class CarTest {
         PositionVector resultVelocity = newCar.getCurrentVelocity();
 
         assertEquals(expectedVelocity, resultVelocity);
+    }
+
+    @Test
+    void setMoveStrategyTest(){
+
+    }
+
+    @Test
+    void getCompletedRoundTest(){
+
     }
 }
