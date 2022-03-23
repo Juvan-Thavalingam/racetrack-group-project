@@ -330,19 +330,28 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder output = new StringBuilder();
-        Map<PositionVector, Character> printMap = putCarInMap(trackMap);
+        //Map<PositionVector, Character> printMap = putCarInMap(trackMap);
 
         int width = getMaxMapX();
         int high = getMaxMapY();
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
-                output.append(printMap.get(new PositionVector(x, y)));
+
+                for (Car car : carList) {
+                    if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
+                        output.append(car.getCarID());
+                    } else {
+                        output.append(trackMap.get(new PositionVector(x, y)));
+                    }
+                }
+
                 if (x == width) {
                     output.append("\n");
                 }
             }
         }
+
         return output.toString();
     }
 
