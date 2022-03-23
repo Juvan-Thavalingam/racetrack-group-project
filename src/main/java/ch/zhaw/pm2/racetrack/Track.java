@@ -330,6 +330,7 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder output = new StringBuilder();
+        boolean carPrinted = false;
         //Map<PositionVector, Character> printMap = putCarInMap(trackMap);
 
         int width = getMaxMapX();
@@ -338,12 +339,22 @@ public class Track implements TrackSpecification {
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
 
+                carPrinted = false;
                 for (Car car : carList) {
                     if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
-                        output.append(car.getCarID());
-                    } else {
-                        output.append(trackMap.get(new PositionVector(x, y)));
+
+                        if (car.isCrashed()) {
+                            output.append(CRASH_INDICATOR);
+                        } else {
+                            output.append(car.getCarID());
+                        }
+
+                        carPrinted = true;
                     }
+                }
+
+                if (!carPrinted) {
+                    output.append(trackMap.get(new PositionVector(x, y)));
                 }
 
                 if (x == width) {
@@ -353,25 +364,6 @@ public class Track implements TrackSpecification {
         }
 
         return output.toString();
-    }
-
-    /**
-     * This method adds the carMap to specific map.
-     * @param templateMap is the template for the cars.
-     * @return a combined map with the carMap and the templateMap as base.
-     */
-    private Map<PositionVector, Character> putCarInMap(Map<PositionVector, Character> templateMap) {
-
-        for (Car car : carList) {
-
-//            if (templateMap.get(car.getPosition()).equals(WALL)) { //TODO: always false?
-//                templateMap.put(car.getPosition(), CRASH_INDICATOR);
-//            } else {
-                templateMap.put(car.getPosition(), car.getCarID());
-//            }
-        }
-
-        return templateMap;
     }
 
     /**
