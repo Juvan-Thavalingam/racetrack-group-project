@@ -197,9 +197,7 @@ public class Track implements TrackSpecification {
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
                 if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
-                    System.out.println(trackMap.get(new PositionVector(indexColumn, indexLine)));
                     trackMap.put(new PositionVector(indexColumn, indexLine), ' ');
-                    System.out.println("what" + trackMap.get(new PositionVector(indexColumn, indexLine)));
                 }
             }
         }
@@ -231,6 +229,9 @@ public class Track implements TrackSpecification {
 
 
         System.out.println("a" + trackMap.get(position) + "a");
+        System.out.println(trackMap.get(position));
+        System.out.println("Start: " + position);
+
 
         return switch (trackMap.get(position)) {
             case 'v' -> FINISH_DOWN;

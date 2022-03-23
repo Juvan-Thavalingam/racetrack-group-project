@@ -157,7 +157,7 @@ public class Game implements GameSpecification {
 
         currentPosition = currentCar.getPosition();
         currentCar.accelerate(acceleration);
-        newPosition = currentCar.getPosition();
+        newPosition = currentCar.nextPosition();
 
         boolean crossedFinishLine = false;
 
@@ -266,7 +266,7 @@ public class Game implements GameSpecification {
         int error = distanceFastAxis/2; // set to half distance to get a good starting value
 
         // Print starting position (add to the list) // TODO: Chönt das do zu Problem führe?
-        vectorList.add(startPosition);
+        //vectorList.add(startPosition);
 
         // path loop:
         // by default step parallel to the fast axis.
@@ -306,21 +306,23 @@ public class Game implements GameSpecification {
 
         boolean willCrash = false;
 
-        System.out.println(track.getSpaceType(position));
-
-        //TODO: check if working
+        System.out.println("willCrash: " + track.getSpaceType(position));
 
         // Checks on a wall
+        System.out.println(track.getSpaceType(position));
+        System.out.println(SpaceType.WALL);
         if (track.getSpaceType(position) == SpaceType.WALL) {
             willCrash = true;
+            System.out.println("willCrash: 1");
         }
 
         // Checks for the position of another car
-//        for (Car car : carList) {
-//            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
-//                willCrash = true;
-//            }
-//        }
+        for (Car car : carList) {
+            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+                willCrash = true;
+                System.out.println("willCrash: 2");
+            }
+        }
 
         return willCrash;
     }
