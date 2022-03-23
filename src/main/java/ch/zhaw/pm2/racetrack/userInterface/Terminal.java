@@ -104,12 +104,16 @@ public class Terminal {
 
     /**
      * This method prints the carId whose turn it is.
-     * @param carId Print carId to show, whose turn it is.
+     * @param carId whose turn it is.
      */
     public void printWhosTurn(char carId) {
         textTerminal.println(message.whosTurn(carId));
     }
 
+    /**
+     * This method prints the carId, who has won.
+     * @param carId who has won.
+     */
     public void printWhoHasWon(char carId) {
         textTerminal.println(message.whoIsTheWinner(carId));
     }
