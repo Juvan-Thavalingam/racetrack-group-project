@@ -48,7 +48,8 @@ public class GameController {
             game.switchToNextActiveCar();
         }
         while (game.getWinner() == Game.NO_WINNER);
-            textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+        textInterface.printTrack(track.toString());
+        textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
     }
 
     private void initStrategy() {
@@ -59,12 +60,12 @@ public class GameController {
                 case DO_NOT_MOVE -> game.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
                 case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
                 case MOVE_LIST -> //{
-   //                 try {
-                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy()); //Todo; weiss nümm witter mitem parameter in MoveListStrategy
-   //                 } catch (Exception e) {
-   //                     textInterface.printMessage(ERROR,"");
-   //                 }
-   //             }
+                    //                 try {
+                    game.getCarList().get(i).setMoveStrategy(new MoveListStrategy()); //Todo; weiss nümm witter mitem parameter in MoveListStrategy
+                //                 } catch (Exception e) {
+                //                     textInterface.printMessage(ERROR,"");
+                //                 }
+                //             }
                 case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
         }
