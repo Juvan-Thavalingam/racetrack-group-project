@@ -86,10 +86,18 @@ public class Terminal {
         }
     }
 
+    /**
+     * This method prints the Instructionsmessage to understand, what the player should do.
+     * @param key is the message, which will be printed.
+     */
     public void printInstructionMessage(String key) {
         textTerminal.println(message.getInformation(key));
     }
 
+    /**
+     *
+     * @param key
+     */
     public void printInformationMessage(String key) {
         textTerminal.println(message.getInformation(key));
     }
