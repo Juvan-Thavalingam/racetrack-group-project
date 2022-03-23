@@ -220,8 +220,8 @@ public class Track implements TrackSpecification {
     }
 
     /**
-     * This method
-     * @return
+     * This method get the cars of a Hashmap, where the racetrack is initialized and put it in a new Hashmap.
+     * @return carMap, where only cars were added.
      */
     public Map<Character, PositionVector> getCarsOfTrack() {
         //TODO: Fertig machen.
