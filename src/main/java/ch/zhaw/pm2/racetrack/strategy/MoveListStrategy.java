@@ -11,9 +11,9 @@ import java.util.Scanner;
 public class MoveListStrategy implements MoveStrategy {
     private Scanner scanner;
 
-  //  public MoveListStrategy(File moveList) throws FileNotFoundException{ //Question: goht das mitem File moveList?
-  //      scanner = new Scanner(moveList);
-  //  }
+    public MoveListStrategy(File moveList) throws FileNotFoundException{
+        scanner = new Scanner(moveList);
+    }
     @Override
     public Direction nextMove() {
         Direction nextTurnDirection;
