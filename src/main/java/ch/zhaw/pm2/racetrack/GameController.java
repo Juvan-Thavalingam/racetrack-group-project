@@ -59,20 +59,20 @@ public class GameController {
             switch (strategyType) {
                 case DO_NOT_MOVE -> game.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
                 case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
-                case MOVE_LIST -> //{
-                    //                 try {
-                    game.getCarList().get(i).setMoveStrategy(new MoveListStrategy()); //Todo; weiss nümm witter mitem parameter in MoveListStrategy
-                //                 } catch (Exception e) {
-                //                     textInterface.printMessage(ERROR,"");
-                //                 }
-                //             }
+                case MOVE_LIST -> {
+                    try {
+                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(FileType.MOVE_FILE)));
+                    } catch (Exception e) {
+                        textInterface.printMessage(ERROR, "noMoveFileFound");
+                    }
+                }
                 case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
         }
     }
 
     private void initTrack() {
-        File trackFile = textInterface.selectTrackFile();
+        File trackFile = textInterface.selectFile(FileType.TRACK_FILE);
 
         try {
             track = new Track(trackFile);
