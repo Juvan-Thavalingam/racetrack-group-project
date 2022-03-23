@@ -1,6 +1,8 @@
 package ch.zhaw.pm2.racetrack;
 
 
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification;
+import ch.zhaw.pm2.racetrack.strategy.MoveStrategy;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -8,8 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CarTest {
     private Car newCar;
@@ -27,8 +28,8 @@ public class CarTest {
 
         newCar.accelerate(PositionVector.Direction.DOWN_LEFT);
         PositionVector expectedResult = new PositionVector(
-                currentPosition.getX() + currentAcceleration.getX(),
-                currentPosition.getY() + currentAcceleration.getY());
+            currentPosition.getX() + currentAcceleration.getX(),
+            currentPosition.getY() + currentAcceleration.getY());
         PositionVector calculatedResult = newCar.nextPosition();
         PositionVector endingPosition = new PositionVector(newCar.getPosition());
 
@@ -73,8 +74,39 @@ public class CarTest {
 
     @Test
     public void testCrash() {
-        Assertions.assertFalse(newCar.isCrashed());
+        assertFalse(newCar.isCrashed());
         newCar.crash();
         Assertions.assertTrue(newCar.isCrashed());
+    }
+
+    @Test
+    void testCarDontMoveAfterCrash() {
+        new PositionVector(0, 0);
+        newCar.crash();
+        newCar.accelerate(PositionVector.Direction.DOWN_LEFT);
+        newCar.move();
+        PositionVector downLeftPosition = new PositionVector(1, 1);
+        boolean isNewPosition = (new PositionVector(0, 0).equals(downLeftPosition));
+        assertFalse(isNewPosition);
+    }
+
+    @Test
+    void carVelocityTest() {
+        new PositionVector(4, 4);
+        PositionVector expectedVelocity = new PositionVector(0, 0);
+        PositionVector resultVelocity = newCar.getCurrentVelocity();
+
+        assertEquals(expectedVelocity, resultVelocity);
+    }
+
+    @Test
+    void carChangeVelocity() {
+        new PositionVector(4, 4);
+        newCar.accelerate(PositionVector.Direction.RIGHT);
+
+        PositionVector expectedVelocity = new PositionVector(1, 0);
+        PositionVector resultVelocity = newCar.getCurrentVelocity();
+
+        assertEquals(expectedVelocity, resultVelocity);
     }
 }
