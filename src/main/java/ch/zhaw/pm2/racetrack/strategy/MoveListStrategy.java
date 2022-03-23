@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 
 public class MoveListStrategy implements MoveStrategy {
-    private Scanner scanner;
+    private final Scanner scanner;
 
     public MoveListStrategy(File moveList) throws FileNotFoundException{
         scanner = new Scanner(moveList);
@@ -26,6 +26,7 @@ public class MoveListStrategy implements MoveStrategy {
         } else {
             nextTurnDirection = null;
         }
+        //scanner.close(); TODO: ask Michi
         return nextTurnDirection;
     }
 }

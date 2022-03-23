@@ -48,7 +48,8 @@ public class GameController {
             game.switchToNextActiveCar();
         }
         while (game.getWinner() == Game.NO_WINNER);
-            textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+        textInterface.printTrack(track.toString());
+        textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
     }
 
     private void initStrategy() {
@@ -60,9 +61,9 @@ public class GameController {
                 case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
                 case MOVE_LIST -> {
                     try {
-                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectTrackFile()));
+                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(FileType.MOVE_FILE)));
                     } catch (Exception e) {
-                        textInterface.printMessage(ERROR,"noMoveFileFound");
+                        textInterface.printMessage(ERROR, "noMoveFileFound");
                     }
                 }
                 case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
@@ -71,7 +72,7 @@ public class GameController {
     }
 
     private void initTrack() {
-        File trackFile = textInterface.selectTrackFile();
+        File trackFile = textInterface.selectFile(FileType.TRACK_FILE);
 
         try {
             track = new Track(trackFile);

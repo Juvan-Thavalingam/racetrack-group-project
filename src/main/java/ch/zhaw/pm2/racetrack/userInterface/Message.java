@@ -55,7 +55,7 @@ public class Message {
      */
     private void initErrors() {
         errorList.put("noTrack", "\nNo track file found in the folder track");
-        errorList.put("noTrackFolder", "\nNo track Folder found");
+        errorList.put("noFolder", "\nNo folder found");
         errorList.put("invalidTrack", "\nInvalid Track, please choose a different one.");
         errorList.put("noMoveFileFound", "\nNo move file found in the folder moves");
     }

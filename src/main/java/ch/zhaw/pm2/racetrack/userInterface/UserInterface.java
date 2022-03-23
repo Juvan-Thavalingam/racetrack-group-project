@@ -18,5 +18,5 @@ public interface UserInterface {
 
     Direction selectDirection();
 
-    File selectTrackFile();
+    File selectFile(FileType fileType);
 }
