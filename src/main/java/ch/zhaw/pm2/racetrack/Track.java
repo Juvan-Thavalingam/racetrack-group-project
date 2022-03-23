@@ -245,9 +245,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
-
-
-
         System.out.println("a" + trackMap.get(position) + "a");
         System.out.println(trackMap.get(position));
         System.out.println("Start: " + position);
