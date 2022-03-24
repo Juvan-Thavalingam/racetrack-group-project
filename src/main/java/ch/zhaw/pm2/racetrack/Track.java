@@ -342,25 +342,41 @@ public class Track implements TrackSpecification {
     public String toString() {
         StringBuilder output = new StringBuilder();
         boolean carPrinted = false;
-        //Map<PositionVector, Character> printMap = putCarInMap(trackMap);
+        List<Car> crashCarList = new ArrayList<>();
 
         int width = getMaxMapX();
         int high = getMaxMapY();
 
-        //TODO: clean code: refactoring to simple code
+        // Puts car in a local list if the car is crashed.
+        for (Car car : carList) {
+            for (Car otherCar : carList) {
+                if (car != otherCar) {
+                    if (car.getPosition().equals(otherCar.getPosition())) {
+                        if (car.isCrashed()) {
+                            crashCarList.add(car);
+                            trackMap.put(car.getPosition(), CRASH_INDICATOR);
+                        }
+                    }
+                }
+            }
+        }
+
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
 
                 carPrinted = false;
-                for (Car car : carList) {
-                    if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
 
-                        if (car.isCrashed()) {
-                            output.append(CRASH_INDICATOR);
-                        } else {
-                            output.append(car.getCarID());
+                for (Car car : carList) {
+                    if (!crashCarList.contains(car)) {
+                        if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
+                            if (car.isCrashed()) {
+                                output.append(CRASH_INDICATOR);
+                            } else {
+                                output.append(car.getCarID());
+                            }
+
+                            carPrinted = true;
                         }
-                        carPrinted = true;
                     }
                 }
 
@@ -373,6 +389,7 @@ public class Track implements TrackSpecification {
                 }
             }
         }
+
         return output.toString();
     }
 

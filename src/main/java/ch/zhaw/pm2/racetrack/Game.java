@@ -199,11 +199,22 @@ public class Game implements GameSpecification {
     @Override
     public void switchToNextActiveCar() {
 
-        if (getCurrentCarIndex() + 1 == carList.size()) {
-            currentCar = carList.get(FIRST_CAR_IN_LIST);
-        } else {
-            currentCar = carList.get(getCurrentCarIndex() + 1);
+        int nextCar = getCurrentCarIndex() + 1;
+        boolean isNextCar = false;
+
+        while (!isNextCar) {
+            if (nextCar == carList.size()) {
+                nextCar = 0;
+            }
+
+            if (!carList.get(nextCar).isCrashed()) {
+                currentCar = carList.get(nextCar);
+                isNextCar = true;
+            }
+
+            nextCar++;
         }
+
     }
 
     /**
