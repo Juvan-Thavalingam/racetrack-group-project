@@ -4,8 +4,10 @@ import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.strategy.*;
 import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
-import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.ERROR;
-import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.INFORMATION;
+import static ch.zhaw.pm2.racetrack.Game.NO_WINNER;
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.FileType.*;
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*;
+import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType.DO_NOT_MOVE;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -15,7 +17,6 @@ public class GameController {
     private TextInterface textInterface;
     private Track track;
     private Game game;
-    private Car car;
 
     public GameController() {
         textInterface = new TextInterface();
@@ -47,12 +48,14 @@ public class GameController {
 
             game.switchToNextActiveCar();
         }
-        while (game.getWinner() == Game.NO_WINNER);
+        while (game.getWinner() == NO_WINNER);
         textInterface.printTrack(track.toString());
         textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
     }
 
     private void initStrategy() {
+        int countDoNotMoveCars = 0;
+
         for (int i = 0; i < game.getCarList().size(); i++) {
             StrategyType strategyType = textInterface.selectStrategyType(game.getCarId(i));
 
@@ -61,18 +64,27 @@ public class GameController {
                 case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
                 case MOVE_LIST -> {
                     try {
-                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(FileType.MOVE_FILE)));
+                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (Exception e) {
                         textInterface.printMessage(ERROR, "noMoveFileFound");
                     }
                 }
                 case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
+
+            if (strategyType == DO_NOT_MOVE) {
+                countDoNotMoveCars++;
+            }
+        }
+        if (countDoNotMoveCars == game.getCarList().size()) {
+            textInterface.clearTerminal();
+            textInterface.printMessage(ERROR, "allDoNotMove");
+            textInterface.closeTerminal();
         }
     }
 
     private void initTrack() {
-        File trackFile = textInterface.selectFile(FileType.TRACK_FILE);
+        File trackFile = textInterface.selectFile(TRACK_FILE);
 
         try {
             track = new Track(trackFile);
@@ -87,6 +99,13 @@ public class GameController {
         }
     }
 
+    private void countDoNotMoveCars() {
+        for (int i = 0; i < game.getCarList().size(); i++) {
+            MoveStrategy DoNotMoveStrategy = new DoNotMoveStrategy();
+            if (game.getCarList().get(i).getMoveStrategy() == new DoNotMoveStrategy()) {
 
+            }
+        }
+    }
 }
 

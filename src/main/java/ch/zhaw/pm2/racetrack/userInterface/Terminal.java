@@ -195,7 +195,7 @@ public class Terminal {
     }
 
     public void closeTerminal() {
-        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
+        boolean endIt = textIO.newBooleanInputReader().read("\nWould you like to end the program?");
         if (endIt) {
             textIO.dispose();
         } else {
