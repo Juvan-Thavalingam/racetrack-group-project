@@ -251,7 +251,7 @@ public class Track implements TrackSpecification {
      * @return The type of track position at the given location
      */
     @Override
-    public Config.SpaceType getSpaceType(PositionVector position) {
+    public SpaceType getSpaceType(PositionVector position) {
         return switch (trackMap.get(position)) {
             case 'v' -> FINISH_DOWN;
             case '<' -> FINISH_LEFT;
@@ -326,7 +326,7 @@ public class Track implements TrackSpecification {
      * @return character representing position (x,y) on the track
      */
     @Override
-    public char getCharAtPosition(int y, int x, Config.SpaceType currentSpace) {
+    public char getCharAtPosition(int y, int x, SpaceType currentSpace) {
         char returnChar = ' ';
         for (int index = 0; index < carList.size(); index++) {
             if (trackMap.get(new PositionVector(x, y)).equals(getCarId(index))) {
