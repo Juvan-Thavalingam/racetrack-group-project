@@ -126,6 +126,10 @@ public class Terminal {
         textTerminal.println(message.getError(key));
     }
 
+    public void printMessage(String message) {
+        textTerminal.println(message);
+    }
+
     /**
      * Clears the Terminal from content.
      */

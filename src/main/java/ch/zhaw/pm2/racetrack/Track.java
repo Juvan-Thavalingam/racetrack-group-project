@@ -66,6 +66,7 @@ public class Track implements TrackSpecification {
 
     private Map<PositionVector, Character> trackMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
+
     /**
      * Initialize a Track from the given track file.
      *
@@ -81,6 +82,7 @@ public class Track implements TrackSpecification {
 
     /**
      * This method return a HashMap where the racetrack is initialized.
+     *
      * @return trackMap
      */
     public Map<PositionVector, Character> getTrackMap() {
@@ -89,6 +91,7 @@ public class Track implements TrackSpecification {
 
     /**
      * This method initialize the racetrack in a hashmap.
+     *
      * @param trackFile is the desired track.
      * @throws IOException
      * @throws InvalidTrackFormatException if the track is invalid.
@@ -103,13 +106,14 @@ public class Track implements TrackSpecification {
         try {
             checkValidTrack();
         } catch (InvalidTrackFormatException exception) {
-            System.out.println(exception); //TODO: textInterface add method for print exception.
+            textInterface.printMessage(exception.toString());
         }
 
     }
 
     /**
      * This method reads the trackfile and return a list.
+     *
      * @param trackFile is the desired track
      * @return returns every line of the file as a String in a list.
      * @throws IOException
@@ -129,6 +133,7 @@ public class Track implements TrackSpecification {
 
     /**
      * This method creates a hashmap of the Arraylist, which contains the track.
+     *
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
@@ -144,16 +149,18 @@ public class Track implements TrackSpecification {
 
     /**
      * This method creates the cars and put them in the carList.
+     *
      * @param carInfos is a map with the informations for the creation of the cars.
      */
     private void createCarsForGame(Map<Character, PositionVector> carInfos) {
         for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
-            carList.add(new Car (entry.getKey(), entry.getValue()));
+            carList.add(new Car(entry.getKey(), entry.getValue()));
         }
     }
 
     /**
      * This method check, if the racetrack is valid.
+     *
      * @return true if all cases are valid.
      * @throws InvalidTrackFormatException if the track ist not valid.
      */
@@ -220,6 +227,7 @@ public class Track implements TrackSpecification {
 
     /**
      * This method get the cars of a Hashmap, where the racetrack is initialized and put it in a new Hashmap.
+     *
      * @return carMap, where only cars were added.
      */
     public Map<Character, PositionVector> getCarsOfTrack() {
@@ -244,11 +252,6 @@ public class Track implements TrackSpecification {
      */
     @Override
     public Config.SpaceType getSpaceType(PositionVector position) {
-        System.out.println("a" + trackMap.get(position) + "a");
-        System.out.println(trackMap.get(position));
-        System.out.println("Start: " + position);
-
-
         return switch (trackMap.get(position)) {
             case 'v' -> FINISH_DOWN;
             case '<' -> FINISH_LEFT;

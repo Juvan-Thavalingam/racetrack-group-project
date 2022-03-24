@@ -37,6 +37,10 @@ public class TextInterface implements UserInterface {
         }
     }
 
+    public void printMessage(String message) {
+        terminal.printMessage(message);
+    }
+
     public void printWhosTurn(char carId) {
         terminal.printWhosTurn(carId);
     }

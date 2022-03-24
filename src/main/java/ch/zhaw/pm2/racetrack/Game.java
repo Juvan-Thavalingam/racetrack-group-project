@@ -306,21 +306,15 @@ public class Game implements GameSpecification {
 
         boolean willCrash = false;
 
-        System.out.println("willCrash: " + track.getSpaceType(position));
-
         // Checks on a wall
-        System.out.println(track.getSpaceType(position));
-        System.out.println(SpaceType.WALL);
         if (track.getSpaceType(position) == SpaceType.WALL) {
             willCrash = true;
-            System.out.println("willCrash: 1");
         }
 
         // Checks for the position of another car
         for (Car car : carList) {
             if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
                 willCrash = true;
-                System.out.println("willCrash: 2");
             }
         }
 
