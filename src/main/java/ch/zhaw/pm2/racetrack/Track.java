@@ -97,7 +97,7 @@ public class Track implements TrackSpecification {
         try {
             checkValidTrack();
         } catch (InvalidTrackFormatException exception) {
-            textInterface.printMessage(exception.toString());
+            //textInterface.printMessage(exception.toString()); TODO Catch anderer Ort, ask Michi wo catchen
         }
 
     }
@@ -354,7 +354,6 @@ public class Track implements TrackSpecification {
                     if (car.getPosition().equals(otherCar.getPosition())) {
                         if (car.isCrashed()) {
                             crashCarList.add(car);
-                            trackMap.put(car.getPosition(), CRASH_INDICATOR);
                         }
                     }
                 }
@@ -370,7 +369,11 @@ public class Track implements TrackSpecification {
                     if (!crashCarList.contains(car)) {
                         if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
                             if (car.isCrashed()) {
-                                output.append(CRASH_INDICATOR);
+                                if (car.getCompletedRound() == 1) {
+                                    output.append(car.getCarID());
+                                } else {
+                                    output.append(CRASH_INDICATOR);
+                                }
                             } else {
                                 output.append(car.getCarID());
                             }
