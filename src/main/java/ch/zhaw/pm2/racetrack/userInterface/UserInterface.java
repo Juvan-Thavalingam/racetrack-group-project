@@ -6,7 +6,9 @@ import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import java.io.File;
 
 public interface UserInterface {
-    void closeTerminal();
+    boolean askNewGame();
+
+    void closeGame();
 
     void printMessage(PrintType type, String key);
 
@@ -18,5 +20,5 @@ public interface UserInterface {
 
     Direction selectDirection();
 
-    File selectTrackFile();
+    File selectFile(FileType fileType);
 }

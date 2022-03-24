@@ -2,8 +2,7 @@ package ch.zhaw.pm2.racetrack.userInterface;
 
 
 import ch.zhaw.pm2.racetrack.PositionVector.*;
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType;
-import ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType;
+import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*;
 
@@ -19,8 +18,14 @@ public class TextInterface implements UserInterface {
     }
 
     @Override
-    public void closeTerminal() {
-        terminal.closeTerminal();
+    public boolean askNewGame() {
+        return terminal.askNewGame();
+    }
+
+    @Override
+    public void closeGame() {
+        terminal.clearTerminal();
+        terminal.closeGame();
     }
 
     @Override
@@ -30,6 +35,10 @@ public class TextInterface implements UserInterface {
             case INFORMATION -> terminal.printInformationMessage(key);
             case ERROR -> terminal.printErrorMessage(key);
         }
+    }
+
+    public void printMessage(String message) {
+        terminal.printMessage(message);
     }
 
     public void printWhosTurn(char carId) {
@@ -61,25 +70,25 @@ public class TextInterface implements UserInterface {
         return terminal.getDirection();
     }
 
-    @Override
-    public File selectTrackFile() {
+    @Override //TODO: Better names for clean code.
+    public File selectFile(FileType fileType) {
 
-        ArrayList<String> trackNameList = new ArrayList<>();
+        ArrayList<String> FileNameList = new ArrayList<>();
 
-        File[] trackFileList = getTrackFileList();
+        File[] FileList = getFileList(fileType);
 
-        for (File track : trackFileList) {
-            trackNameList.add(getFileNameWithoutExtension(track));
+        for (File track : FileList) {
+            FileNameList.add(getFileNameWithoutExtension(track));
         }
 
-        String trackName = terminal.getTrackName(trackNameList);
+        String trackName = terminal.getTrackName(FileNameList);
 
-        for (int i = 0; i < trackNameList.size(); i++) {
-            if (trackName.equals(getFileNameWithoutExtension(trackFileList[i]))) {
-                return trackFileList[i];
+        for (int i = 0; i < FileNameList.size(); i++) {
+            if (trackName.equals(getFileNameWithoutExtension(FileList[i]))) {
+                return FileList[i];
             }
         }
-        return null;
+        return FileList[EMPTY];
     }
 
     private String getFileNameWithoutExtension(File file) {
@@ -97,15 +106,17 @@ public class TextInterface implements UserInterface {
         return fileName;
     }
 
-    private File[] getTrackFileList() {
-        File[] trackFileList;
-        trackFileList = new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt")); //lambda expression for Filter.
+    private File[] getFileList(FileType fileType) {
+        File[] FileList = switch (fileType) {
+            case TRACK_FILE -> new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
+            case MOVE_FILE -> new File("./moves").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
+        };
 
         try {
-            return trackFileList;
+            return FileList;
         } catch (NullPointerException exception) {
-            printMessage(ERROR, "noTrackFolder");
+            printMessage(ERROR, "noFolder");
         }
-        return trackFileList;
+        return FileList;
     }
 }

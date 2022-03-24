@@ -10,6 +10,8 @@ public class InvalidFileFormatException extends Exception {
     public String getKey() {
         return key;
     }
+
+    @Override
     public String toString() {
         return "Invalid file format: '" + key +"'.";
     }

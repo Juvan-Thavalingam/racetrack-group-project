@@ -10,6 +10,8 @@ public class InvalidTrackFormatException extends Exception {
     public String getKey() {
         return key;
     }
+
+    @Override
     public String toString() {
         return "Invalid track format: '" + key +"'.";
     }

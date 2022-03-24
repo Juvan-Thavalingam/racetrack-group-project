@@ -37,7 +37,8 @@ public class Message {
      * This method initialise the information message list.
      */
     private void initInformation() {
-        informationList.put("welcome", "Welcome to RaceTrack.");
+        informationList.put("welcome", "\nWelcome to RaceTrack.");
+        instructionList.put("thanks", "\nThank you for playing our RaceTrack game. To end press enter.");
     }
 
 
@@ -55,8 +56,10 @@ public class Message {
      */
     private void initErrors() {
         errorList.put("noTrack", "\nNo track file found in the folder track");
-        errorList.put("noTrackFolder", "\nNo track Folder found");
+        errorList.put("noFolder", "\nNo folder found");
         errorList.put("invalidTrack", "\nInvalid Track, please choose a different one.");
+        errorList.put("noMoveFileFound", "\nNo move file found in the folder moves");
+        errorList.put("allDoNotMove", "\nAll cars have set to 'do not move' strategy.");
     }
 
     /**

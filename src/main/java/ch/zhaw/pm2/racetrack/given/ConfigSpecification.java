@@ -56,4 +56,8 @@ public interface ConfigSpecification {
     public enum PrintType {
         INSTRUCTION, INFORMATION, ERROR
     }
+
+    public enum FileType {
+        TRACK_FILE, MOVE_FILE
+    }
 }

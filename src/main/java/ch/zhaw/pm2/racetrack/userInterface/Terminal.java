@@ -36,7 +36,9 @@ public class Terminal {
     private static final Color OUTPUT_BACKGROUND_COLOR = Color.BLACK;
     private static final Color INPUT_COLOR = Color.RED;
 
-
+    /**
+     * Terminal initialize the input of the game.
+     */
     public Terminal() {
         textIO = TextIoFactory.getTextIO();
         message = new Message();
@@ -44,6 +46,9 @@ public class Terminal {
         initializeTerminal();
     }
 
+    /**
+     * Set the terminalsize and terminalcolor.
+     */
     private void initializeTerminal() {
         terminalProperties = textTerminal.getProperties();
         textTerminal.setBookmark("Clear");
@@ -81,24 +86,48 @@ public class Terminal {
         }
     }
 
+    /**
+     * This method prints the Instructionsmessage to understand, what the player should do.
+     *
+     * @param key is the message, which will be printed.
+     */
     public void printInstructionMessage(String key) {
         textTerminal.println(message.getInformation(key));
     }
 
+    /**
+     * This method give a normal message for Information!
+     *
+     * @param key ist the meesage, which will be printed.
+     */
     public void printInformationMessage(String key) {
         textTerminal.println(message.getInformation(key));
     }
 
+    /**
+     * This method prints the carId whose turn it is.
+     *
+     * @param carId whose turn it is.
+     */
     public void printWhosTurn(char carId) {
         textTerminal.println(message.whosTurn(carId));
     }
 
+    /**
+     * This method prints the carId, who has won.
+     *
+     * @param carId who has won.
+     */
     public void printWhoHasWon(char carId) {
         textTerminal.println(message.whoIsTheWinner(carId));
     }
 
     public void printErrorMessage(String key) {
         textTerminal.println(message.getError(key));
+    }
+
+    public void printMessage(String message) {
+        textTerminal.println(message);
     }
 
     /**
@@ -108,6 +137,13 @@ public class Terminal {
         textTerminal.resetToBookmark("Clear");
     }
 
+    /**
+     * This method set the characters with color.
+     *
+     * @param character
+     * @param charColor
+     * @param backgroundColor
+     */
     private void printColorChar(char character, Color charColor, Color backgroundColor) {
         terminalProperties.setPromptColor(charColor);
         terminalProperties.setPromptBackgroundColor(backgroundColor);
@@ -167,13 +203,21 @@ public class Terminal {
         return textIO.newEnumInputReader(Direction.class).read(message.getInstruction("chooseDirection"));
     }
 
-    public void closeTerminal() {
-        boolean endIt = textIO.newBooleanInputReader().read("Would you like to end the program?");
-        if (endIt) {
-            textIO.dispose();
+    public void closeGame() {
+        clearTerminal();
+        textTerminal.printf(message.getInstruction("thanks"));
+        textTerminal.read(false);
+        textTerminal.dispose();
+        textIO.dispose();
+    }
+
+    public boolean askNewGame() {
+        boolean newGame = false;
+        if (textIO.newBooleanInputReader().read("\nWould you like to start a new game?")) {
+            newGame = true;
         } else {
-            //TODO: Was besseres?
-            closeTerminal();
+            closeGame();
         }
+        return newGame;
     }
 }

@@ -3,7 +3,6 @@ package ch.zhaw.pm2.racetrack;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
-import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +15,8 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  */
 public class Game implements GameSpecification {
 
-    public static final int NO_WINNER = -1;
+    private static final int FIRST_CAR_IN_LIST = 0;
+    public static final int NO_WINNER = -1; //TODO: clean code?
     private List<Car> carList = new ArrayList<>();
     private Car currentCar;
     private Track track;
@@ -38,11 +38,7 @@ public class Game implements GameSpecification {
         this.track = track;
         initCarList();
         entryFinishLine = track.getEntryFinishLine();
-        currentCar = carList.get(0);
-    }
-
-    public String trackToString() {
-        return track.toString();
+        currentCar = carList.get(FIRST_CAR_IN_LIST);
     }
 
     private void initCarList() {
@@ -106,6 +102,7 @@ public class Game implements GameSpecification {
             // Checking whether the round was valid.
             if (car.getCompletedRound() == 1) {
                 winnerNr = carList.indexOf(car);
+                livingCarList.add(car);
             }
 
             // The car is still alive?
@@ -116,7 +113,7 @@ public class Game implements GameSpecification {
 
         // When only one car is still "alive".
         if (livingCarList.size() == 1) {
-            winnerNr = carList.indexOf(livingCarList.get(0));
+            winnerNr = carList.indexOf(livingCarList.get(FIRST_CAR_IN_LIST));
         }
 
         return winnerNr;
@@ -317,21 +314,15 @@ public class Game implements GameSpecification {
 
         boolean willCrash = false;
 
-        System.out.println("willCrash: " + track.getSpaceType(position));
-
         // Checks on a wall
-        System.out.println(track.getSpaceType(position));
-        System.out.println(SpaceType.WALL);
         if (track.getSpaceType(position) == SpaceType.WALL) {
             willCrash = true;
-            System.out.println("willCrash: 1");
         }
 
         // Checks for the position of another car
         for (Car car : carList) {
             if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
                 willCrash = true;
-                System.out.println("willCrash: 2");
             }
         }
 
