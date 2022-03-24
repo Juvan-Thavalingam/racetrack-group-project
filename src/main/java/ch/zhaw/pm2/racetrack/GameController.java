@@ -28,6 +28,8 @@ public class GameController {
         mainGame();
     }
 
+    //COMAND TEST
+
     private void mainGame() {
         if (correctSetup) {
             gamePlay();
