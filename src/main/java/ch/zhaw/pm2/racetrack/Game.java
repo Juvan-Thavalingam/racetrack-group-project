@@ -16,7 +16,6 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 public class Game implements GameSpecification {
 
     private static final int FIRST_CAR_IN_LIST = 0;
-
     public static final int NO_WINNER = -1; //TODO: clean code?
     private List<Car> carList = new ArrayList<>();
     private Car currentCar;

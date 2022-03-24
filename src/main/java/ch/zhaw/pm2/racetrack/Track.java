@@ -347,6 +347,7 @@ public class Track implements TrackSpecification {
         int width = getMaxMapX();
         int high = getMaxMapY();
 
+        //TODO: clean code: refactoring to simple code
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
 
@@ -359,7 +360,6 @@ public class Track implements TrackSpecification {
                         } else {
                             output.append(car.getCarID());
                         }
-
                         carPrinted = true;
                     }
                 }
@@ -373,7 +373,6 @@ public class Track implements TrackSpecification {
                 }
             }
         }
-
         return output.toString();
     }
 
