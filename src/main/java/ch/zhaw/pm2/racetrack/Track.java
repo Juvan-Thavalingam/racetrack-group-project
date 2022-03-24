@@ -338,24 +338,19 @@ public class Track implements TrackSpecification {
         int width = getMaxMapX();
         int high = getMaxMapY();
 
-
+        // Puts car in a local list if the car is crashed.
         for (Car car : carList) {
             for (Car otherCar : carList) {
                 if (car != otherCar) {
                     if (car.getPosition().equals(otherCar.getPosition())) {
-                        System.out.println(2);
                         if (car.isCrashed()) {
-                            System.out.println(3);
-                            System.out.println("Input " + car);
                             crashCarList.add(car);
+                            trackMap.put(car.getPosition(), CRASH_INDICATOR);
                         }
                     }
                 }
             }
-            System.out.println(car.getCarID() + " " +car.getPosition());
         }
-        System.out.println(crashCarList.size());
-        System.out.println(crashCarList);
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
