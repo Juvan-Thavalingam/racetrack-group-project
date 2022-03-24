@@ -48,7 +48,9 @@ public class GameController {
             game.switchToNextActiveCar();
         }
         while (game.getWinner() == Game.NO_WINNER);
-            textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+
+        textInterface.printTrack(track.toString());
+        textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
     }
 
     private void initStrategy() {
