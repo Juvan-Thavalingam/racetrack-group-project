@@ -46,15 +46,10 @@ public class GameController {
 
     private void gamePlay() {
         do {
-            //track.getCarsOfTrack(); TODO: WHY
             Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
-
             textInterface.printTrack(track.toString());
-
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
-
-
             game.switchToNextActiveCar();
         }
         while (game.getWinner() == NO_WINNER);
