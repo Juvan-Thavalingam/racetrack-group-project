@@ -2,6 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 
 
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,6 @@ public class CarTest {
         PositionVector endingPosition = new PositionVector(newCar.getPosition());
 
         assertEquals(expectedResult, calculatedResult);
-        // Checks if the current Position ist still the same as at the beginning.
         assertEquals(startingPosition, endingPosition);
     }
 
@@ -63,14 +63,14 @@ public class CarTest {
     }
 
     @Test
-    public void testSetPosition() {
+    void testSetPosition() {
         PositionVector newPosition = new PositionVector(3, 4);
         newCar.setPosition(newPosition);
         Assertions.assertEquals(newPosition, newCar.getPosition());
     }
 
     @Test
-    public void testCrash() {
+    void testCrash() {
         assertFalse(newCar.isCrashed());
         newCar.crash();
         Assertions.assertTrue(newCar.isCrashed());
@@ -105,15 +105,5 @@ public class CarTest {
         PositionVector resultVelocity = newCar.getCurrentVelocity();
 
         assertEquals(expectedVelocity, resultVelocity);
-    }
-
-    @Test
-    void setMoveStrategyTest(){
-
-    }
-
-    @Test
-    void getCompletedRoundTest(){
-
     }
 }
