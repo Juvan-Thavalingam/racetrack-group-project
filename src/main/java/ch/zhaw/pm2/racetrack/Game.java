@@ -41,10 +41,6 @@ public class Game implements GameSpecification {
         currentCar = carList.get(FIRST_CAR_IN_LIST);
     }
 
-    public String trackToString() {
-        return track.toString();
-    }
-
     private void initCarList() {
         for (int i = 0; i < track.getCarCount(); i++) {
             carList.add(track.getCar(i));
