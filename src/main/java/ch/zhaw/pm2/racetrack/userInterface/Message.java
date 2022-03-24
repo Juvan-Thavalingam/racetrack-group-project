@@ -38,6 +38,7 @@ public class Message {
      */
     private void initInformation() {
         informationList.put("welcome", "Welcome to RaceTrack.");
+        instructionList.put("thanks", "Thank you for playing our RaceTrack game. To end press any key.");
     }
 
 

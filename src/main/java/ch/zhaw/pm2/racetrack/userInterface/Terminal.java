@@ -88,6 +88,7 @@ public class Terminal {
 
     /**
      * This method prints the Instructionsmessage to understand, what the player should do.
+     *
      * @param key is the message, which will be printed.
      */
     public void printInstructionMessage(String key) {
@@ -96,6 +97,7 @@ public class Terminal {
 
     /**
      * This method give a normal message for Information!
+     *
      * @param key ist the meesage, which will be printed.
      */
     public void printInformationMessage(String key) {
@@ -104,6 +106,7 @@ public class Terminal {
 
     /**
      * This method prints the carId whose turn it is.
+     *
      * @param carId whose turn it is.
      */
     public void printWhosTurn(char carId) {
@@ -112,6 +115,7 @@ public class Terminal {
 
     /**
      * This method prints the carId, who has won.
+     *
      * @param carId who has won.
      */
     public void printWhoHasWon(char carId) {
@@ -131,6 +135,7 @@ public class Terminal {
 
     /**
      * This method set the characters with color.
+     *
      * @param character
      * @param charColor
      * @param backgroundColor
@@ -195,12 +200,13 @@ public class Terminal {
     }
 
     public void closeTerminal() {
-        boolean endIt = textIO.newBooleanInputReader().read("\nWould you like to end the program?");
-        if (endIt) {
-            textIO.dispose();
-        } else {
-            //TODO: Was besseres?
-            closeTerminal();
-        }
+        textTerminal.printf(message.getInformation("thanks"));
+        textIO.newBooleanInputReader().read(message.getInformation("thanks"));
+        textIO.dispose();
+    }
+
+    public boolean newGame() {
+        boolean newGame = textIO.newBooleanInputReader().read("\nWould you like to start a new game?");
+        return newGame;
     }
 }

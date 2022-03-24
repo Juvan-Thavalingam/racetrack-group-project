@@ -28,8 +28,13 @@ public class GameController {
         if (correctSetup) {
             gamePlay();
         } else {
+            if (textInterface.newGame()) {
+                textInterface.clearTerminal();
+                run();
+            } else {
+                textInterface.closeTerminal();
+            }
 
-            textInterface.closeTerminal();
         }
     }
 
