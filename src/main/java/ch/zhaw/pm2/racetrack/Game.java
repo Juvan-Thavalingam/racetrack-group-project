@@ -3,7 +3,6 @@ package ch.zhaw.pm2.racetrack;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
-import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +15,9 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
  */
 public class Game implements GameSpecification {
 
-    public static final int NO_WINNER = -1;
+    private static final int FIRST_CAR_IN_LIST = 0;
+
+    public static final int NO_WINNER = -1; //TODO: clean code?
     private List<Car> carList = new ArrayList<>();
     private Car currentCar;
     private Track track;
@@ -38,7 +39,7 @@ public class Game implements GameSpecification {
         this.track = track;
         initCarList();
         entryFinishLine = track.getEntryFinishLine();
-        currentCar = carList.get(0);
+        currentCar = carList.get(FIRST_CAR_IN_LIST);
     }
 
     public String trackToString() {
@@ -106,6 +107,7 @@ public class Game implements GameSpecification {
             // Checking whether the round was valid.
             if (car.getCompletedRound() == 1) {
                 winnerNr = carList.indexOf(car);
+                livingCarList.add(car);
             }
 
             // The car is still alive?
@@ -116,7 +118,7 @@ public class Game implements GameSpecification {
 
         // When only one car is still "alive".
         if (livingCarList.size() == 1) {
-            winnerNr = carList.indexOf(livingCarList.get(0));
+            winnerNr = carList.indexOf(livingCarList.get(FIRST_CAR_IN_LIST));
         }
 
         return winnerNr;
@@ -203,7 +205,7 @@ public class Game implements GameSpecification {
     public void switchToNextActiveCar() {
 
         if (getCurrentCarIndex() + 1 == carList.size()) {
-            currentCar = carList.get(0);
+            currentCar = carList.get(FIRST_CAR_IN_LIST);
         } else {
             currentCar = carList.get(getCurrentCarIndex() + 1);
         }
