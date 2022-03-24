@@ -332,25 +332,47 @@ public class Track implements TrackSpecification {
     public String toString() {
         StringBuilder output = new StringBuilder();
         boolean carPrinted = false;
+        List<Car> crashCarList = new ArrayList<>();
         //Map<PositionVector, Character> printMap = putCarInMap(trackMap);
 
         int width = getMaxMapX();
         int high = getMaxMapY();
 
+
+        for (Car car : carList) {
+            for (Car otherCar : carList) {
+                if (car != otherCar) {
+                    if (car.getPosition().equals(otherCar.getPosition())) {
+                        System.out.println(2);
+                        if (car.isCrashed()) {
+                            System.out.println(3);
+                            System.out.println("Input " + car);
+                            crashCarList.add(car);
+                        }
+                    }
+                }
+            }
+            System.out.println(car.getCarID() + " " +car.getPosition());
+        }
+        System.out.println(crashCarList.size());
+        System.out.println(crashCarList);
+
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
 
                 carPrinted = false;
+
                 for (Car car : carList) {
-                    if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
+                    if (!crashCarList.contains(car)) {
+                        if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
+                            if (car.isCrashed()) {
+                                output.append(CRASH_INDICATOR);
+                            } else {
+                                output.append(car.getCarID());
+                            }
 
-                        if (car.isCrashed()) {
-                            output.append(CRASH_INDICATOR);
-                        } else {
-                            output.append(car.getCarID());
+                            carPrinted = true;
                         }
-
-                        carPrinted = true;
                     }
                 }
 
