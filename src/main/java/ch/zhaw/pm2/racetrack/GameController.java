@@ -27,6 +27,9 @@ public class GameController {
         setup();
         if (correctSetup) {
             gamePlay();
+        } else {
+
+            textInterface.closeTerminal();
         }
     }
 
@@ -79,16 +82,23 @@ public class GameController {
                 countDoNotMoveCars++;
             }
         }
-        checkDoNotMoveCars(countDoNotMoveCars);
+        correctSetup = checkDoNotMoveCars(countDoNotMoveCars);
     }
 
-    private void checkDoNotMoveCars(int countDoNotMoveCars) {
+    //TODO: return false wenn es so ist? clean code?
+    /**
+     * returns false if all cars have the DO_NOT_MOVE strategy selected
+     *
+     * @param countDoNotMoveCars how many cars have O_NOT_MOVE strategy selected
+     * @return false or true
+     */
+    private boolean checkDoNotMoveCars(int countDoNotMoveCars) {
         if (countDoNotMoveCars == game.getCarList().size()) {
             textInterface.clearTerminal();
             textInterface.printMessage(ERROR, "allDoNotMove");
-            textInterface.closeTerminal();
-            correctSetup = false;
+            return false;
         }
+        return true;
     }
 
     private void initTrack() {
