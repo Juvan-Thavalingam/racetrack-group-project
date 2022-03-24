@@ -81,15 +81,6 @@ public class Track implements TrackSpecification {
     }
 
     /**
-     * This method return a HashMap where the racetrack is initialized.
-     *
-     * @return trackMap
-     */
-    public Map<PositionVector, Character> getTrackMap() {
-        return trackMap;
-    }
-
-    /**
      * This method initialize the racetrack in a hashmap.
      *
      * @param trackFile is the desired track.
