@@ -200,13 +200,20 @@ public class Terminal {
     }
 
     public void closeGame() {
+        clearTerminal();
         textTerminal.printf(message.getInstruction("thanks"));
         textTerminal.read(false);
         textTerminal.dispose();
         textIO.dispose();
     }
 
-    public boolean newGame() {
-        return textIO.newBooleanInputReader().read("\nWould you like to start a new game?");
+    public boolean askNewGame() {
+        boolean newGame = false;
+        if (textIO.newBooleanInputReader().read("\nWould you like to start a new game?")) {
+            newGame = true;
+        } else {
+            closeGame();
+        }
+        return newGame;
     }
 }

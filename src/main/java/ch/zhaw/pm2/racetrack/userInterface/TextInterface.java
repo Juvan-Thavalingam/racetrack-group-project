@@ -18,8 +18,8 @@ public class TextInterface implements UserInterface {
     }
 
     @Override
-    public boolean newGame() {
-        return terminal.newGame();
+    public boolean askNewGame() {
+        return terminal.askNewGame();
     }
 
     @Override

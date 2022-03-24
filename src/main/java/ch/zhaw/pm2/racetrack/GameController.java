@@ -32,12 +32,7 @@ public class GameController {
         if (correctSetup) {
             gamePlay();
         } else {
-            if (textInterface.newGame()) {
-                textInterface.clearTerminal();
-                run();
-            } else {
-                textInterface.closeGame();
-            }
+            askPlayerForNewGame();
         }
     }
 
@@ -65,6 +60,14 @@ public class GameController {
         while (game.getWinner() == NO_WINNER);
         textInterface.printTrack(track.toString());
         textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+        askPlayerForNewGame();
+    }
+
+    private void askPlayerForNewGame() {
+        if (textInterface.askNewGame()) {
+            textInterface.clearTerminal();
+            run();
+        }
     }
 
     private void initStrategy() {
