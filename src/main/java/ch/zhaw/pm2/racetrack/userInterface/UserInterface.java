@@ -8,7 +8,7 @@ import java.io.File;
 public interface UserInterface {
     boolean newGame();
 
-    void closeTerminal();
+    void closeGame();
 
     void printMessage(PrintType type, String key);
 

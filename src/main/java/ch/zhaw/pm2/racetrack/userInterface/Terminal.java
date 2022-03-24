@@ -199,7 +199,7 @@ public class Terminal {
         return textIO.newEnumInputReader(Direction.class).read(message.getInstruction("chooseDirection"));
     }
 
-    public void closeTerminal() {
+    public void closeGame() {
         textTerminal.printf(message.getInstruction("thanks"));
         textTerminal.read(false);
         textTerminal.dispose();

@@ -36,7 +36,7 @@ public class GameController {
                 textInterface.clearTerminal();
                 run();
             } else {
-                textInterface.closeTerminal();
+                textInterface.closeGame();
             }
         }
     }
