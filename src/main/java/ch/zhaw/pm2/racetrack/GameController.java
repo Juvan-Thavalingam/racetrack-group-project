@@ -119,9 +119,6 @@ public class GameController {
         } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(ERROR, "invalidTrack");
             correctSetup = false;
-        } catch (IOException e) {
-            e.printStackTrace();
-            correctSetup = false;
         }
     }
 }

@@ -74,8 +74,12 @@ public class Track implements TrackSpecification {
      * @throws FileNotFoundException       if the given track file could not be found
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
-    public Track(File trackFile) throws IOException, InvalidTrackFormatException {
-        initMap(trackFile);
+    public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+        try {
+            initMap(trackFile);
+        } catch (IOException exception) {
+            textInterface.printMessage(exception.getMessage());
+        }
         createCarsForGame(getCarsOfTrack());
         removeCarsFromMap();
     }
@@ -96,14 +100,15 @@ public class Track implements TrackSpecification {
      * @throws IOException
      * @throws InvalidTrackFormatException if the track is invalid.
      */
-    private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
+    private void initMap(File trackFile) throws IOException {
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
 
-        createMap(scanFile(trackFile));
+
 
         try {
+            createMap(scanFile(trackFile));
             checkValidTrack();
         } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(exception.toString());
