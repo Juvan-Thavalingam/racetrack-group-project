@@ -79,6 +79,10 @@ public class GameController {
                 countDoNotMoveCars++;
             }
         }
+        checkDoNotMoveCars(countDoNotMoveCars);
+    }
+
+    private void checkDoNotMoveCars(int countDoNotMoveCars) {
         if (countDoNotMoveCars == game.getCarList().size()) {
             textInterface.clearTerminal();
             textInterface.printMessage(ERROR, "allDoNotMove");
