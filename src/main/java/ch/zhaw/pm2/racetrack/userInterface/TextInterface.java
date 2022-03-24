@@ -24,6 +24,7 @@ public class TextInterface implements UserInterface {
 
     @Override
     public void closeTerminal() {
+        terminal.clearTerminal();
         terminal.closeTerminal();
     }
 

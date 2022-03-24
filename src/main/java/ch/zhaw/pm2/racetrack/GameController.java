@@ -25,6 +25,10 @@ public class GameController {
 
     public void run() {
         setup();
+        mainGame();
+    }
+
+    private void mainGame() {
         if (correctSetup) {
             gamePlay();
         } else {
@@ -34,7 +38,6 @@ public class GameController {
             } else {
                 textInterface.closeTerminal();
             }
-
         }
     }
 
@@ -91,6 +94,7 @@ public class GameController {
     }
 
     //TODO: return false wenn es so ist? clean code?
+
     /**
      * returns false if all cars have the DO_NOT_MOVE strategy selected
      *

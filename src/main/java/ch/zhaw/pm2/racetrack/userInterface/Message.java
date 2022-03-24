@@ -37,8 +37,8 @@ public class Message {
      * This method initialise the information message list.
      */
     private void initInformation() {
-        informationList.put("welcome", "Welcome to RaceTrack.");
-        instructionList.put("thanks", "Thank you for playing our RaceTrack game. To end press any key.");
+        informationList.put("welcome", "\nWelcome to RaceTrack.");
+        instructionList.put("thanks", "\nThank you for playing our RaceTrack game. To end press enter.");
     }
 
 
