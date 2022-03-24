@@ -7,7 +7,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
+/**
+ * This class tests the MoveListStrategy class.
+ *
+ * @author Labinot Ismaili
+ * @version 1.0
+ */
 public class MoveListStrategyTest {
 
     @Test

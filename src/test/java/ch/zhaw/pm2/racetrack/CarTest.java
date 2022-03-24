@@ -10,6 +10,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * This class Tests the class car.
+ *
+ * @author Labinot Ismaili
+ * @version 1.0
+ */
 public class CarTest {
     private Car newCar;
 
