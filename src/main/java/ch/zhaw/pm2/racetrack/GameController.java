@@ -17,6 +17,7 @@ public class GameController {
     private TextInterface textInterface;
     private Track track;
     private Game game;
+    private boolean correctSetup;
 
     public GameController() {
         textInterface = new TextInterface();
@@ -24,7 +25,9 @@ public class GameController {
 
     public void run() {
         setup();
-        gamePlay();
+        if (correctSetup) {
+            gamePlay();
+        }
     }
 
     private void setup() {
@@ -80,6 +83,7 @@ public class GameController {
             textInterface.clearTerminal();
             textInterface.printMessage(ERROR, "allDoNotMove");
             textInterface.closeTerminal();
+            correctSetup = false;
         }
     }
 
@@ -90,21 +94,13 @@ public class GameController {
             track = new Track(trackFile);
         } catch (FileNotFoundException exception) {
             textInterface.printMessage(ERROR, "noTrack");
-            textInterface.closeTerminal();
+            correctSetup = false;
         } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(ERROR, "invalidTrack");
-            textInterface.closeTerminal();
+            correctSetup = false;
         } catch (IOException e) {
             e.printStackTrace();
-        }
-    }
-
-    private void countDoNotMoveCars() {
-        for (int i = 0; i < game.getCarList().size(); i++) {
-            MoveStrategy DoNotMoveStrategy = new DoNotMoveStrategy();
-            if (game.getCarList().get(i).getMoveStrategy() == new DoNotMoveStrategy()) {
-
-            }
+            correctSetup = false;
         }
     }
 }
