@@ -1,9 +1,12 @@
 package ch.zhaw.pm2.racetrack.strategy;
 
+import ch.zhaw.pm2.racetrack.InvalidFileFormatException;
 import ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -13,34 +16,45 @@ import java.util.Scanner;
  * @version 1.0
  */
 public class MoveListStrategy implements MoveStrategy {
-    private final Scanner scanner;
+    private List<Direction> moveList = new ArrayList<>();
+    private int currentLine;
 
     /**
      * This constructor creates the MoveListStrategy and creates a scanner.
-     * @param moveList is the file for this strategy.
-     * @throws FileNotFoundException
+     *
+     * @param moveFile is the file for this strategy.
+     * @throws FileNotFoundException      if the given move file could not be found
+     * @throws InvalidFileFormatException if the move file contains invalid data
      */
-    public MoveListStrategy(File moveList) throws FileNotFoundException{
-        scanner = new Scanner(moveList);
+    public MoveListStrategy(File moveFile) throws FileNotFoundException, InvalidFileFormatException {
+        currentLine = -1;
+        readFile(moveFile);
     }
 
     /**
      * This method reads the file line by line.
+     *
      * @return the direction of the current line.
      */
     @Override
     public Direction nextMove() {
-        Direction nextTurnDirection;
-        if (scanner.hasNext()){
-            try {
-                nextTurnDirection = Direction.valueOf(scanner.next());
-            } catch (Exception e) {
-                nextTurnDirection = null;
+        currentLine++;
+        return moveList.get(currentLine);
+    }
+
+    private void readFile(File moveFile) throws FileNotFoundException, InvalidFileFormatException, NullPointerException {
+        String nextLineString;
+        try {
+            Scanner scanner = new Scanner(moveFile);
+            while (scanner.hasNextLine()) {
+                nextLineString = scanner.nextLine();
+                if (!nextLineString.isBlank()) {
+                    moveList.add(Direction.valueOf(nextLineString));
+                }
             }
-        } else {
-            nextTurnDirection = null;
+            scanner.close();
+        } catch (IllegalArgumentException exception) {
+            throw new InvalidFileFormatException("");
         }
-        //scanner.close(); TODO: ask Michi
-        return nextTurnDirection;
     }
 }

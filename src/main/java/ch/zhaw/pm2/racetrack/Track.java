@@ -74,8 +74,13 @@ public class Track implements TrackSpecification {
      * @throws FileNotFoundException       if the given track file could not be found
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
-    public Track(File trackFile) throws IOException, InvalidTrackFormatException {
-        initMap(trackFile);
+    public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+        try {
+            initMap(trackFile);
+        } catch (IOException exception) {
+            throw new InvalidTrackFormatException("IOException");
+        }
+        createCarsForGame(getCarsOfTrack());
         removeCarsFromMap();
     }
 
@@ -83,8 +88,8 @@ public class Track implements TrackSpecification {
      * This method initialize the racetrack in a hashmap.
      *
      * @param trackFile is the desired track.
-     * @throws IOException
-     * @throws InvalidTrackFormatException if the track is invalid.
+     * @throws IOException when corrupted or some error occurred during reading the data
+     * @throws InvalidTrackFormatException when the track is not Valid for the game
      */
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
         if (!trackFile.exists()) {
@@ -92,14 +97,7 @@ public class Track implements TrackSpecification {
         }
 
         createMap(scanFile(trackFile));
-        createCarsForGame(getCarsOfTrack());
-
-        try {
-            checkValidTrack();
-        } catch (InvalidTrackFormatException exception) {
-            //textInterface.printMessage(exception.toString()); TODO Catch anderer Ort, ask Michi wo catchen
-        }
-
+        checkValidTrack();
     }
 
     /**
@@ -107,7 +105,7 @@ public class Track implements TrackSpecification {
      *
      * @param trackFile is the desired track
      * @return returns every line of the file as a String in a list.
-     * @throws IOException
+     * @throws IOException when corrupted or some error occurred during reading the data
      */
     private List<String> scanFile(File trackFile) throws IOException {
         List<String> trackList = new ArrayList<>();
@@ -201,8 +199,6 @@ public class Track implements TrackSpecification {
         if (getCarCount() > Config.MAX_CARS) {
             throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
         }
-
-        //
 
         // TODO Case 6: Not unique car id
 
@@ -314,7 +310,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarPos(int carIndex) {
-        return getCar(carIndex).getPosition();
+        return game.getCarPosition(carIndex);
     }
 
     /**
@@ -325,7 +321,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        return getCar(carIndex).getCurrentVelocity();
+        return game.getCarVelocity(carIndex);
     }
 
     /**
