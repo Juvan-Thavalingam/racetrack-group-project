@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class MoveListStrategyTest {
 
     /**
-     * This tests the movelist for car a.
+     * This method tests the movelist for car a.
      */
     @Test
     void testMoveListCarA(){
@@ -26,7 +26,7 @@ public class MoveListStrategyTest {
     }
 
     /**
-     * This tests the movelist for car b.
+     * This method tests the movelist for car b.
      */
     @Test
     void testMoveListCarB(){
