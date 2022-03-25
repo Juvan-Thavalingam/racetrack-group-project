@@ -12,7 +12,6 @@ import org.beryx.textio.TextTerminal;
 
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Random;
 
 
 /**
@@ -27,10 +26,10 @@ public class Terminal {
     private final TextTerminal<?> textTerminal;
     private TerminalProperties<?> terminalProperties;
     private final Message message;
-    private Random random = new Random();
+    public static final String EMPTY_STRING = "";
 
-    private final static int PANEL_WIDTH = 900;
-    private final static int PANEL_HEIGHT = 700;
+    private static final int PANEL_WIDTH = 900;
+    private static final int PANEL_HEIGHT = 700;
     private static final Color BACKGROUND_COLOR = Color.BLACK;
     private static final Color OUTPUT_COLOR = Color.ORANGE;
     private static final Color OUTPUT_BACKGROUND_COLOR = Color.BLACK;
@@ -62,7 +61,6 @@ public class Terminal {
         terminalProperties.setPromptColor(OUTPUT_COLOR);
     }
 
-    //TODO: ASK für Reassigned variable.
     public void printTrack(String track) {
         int alternate = 0;
         for (int i = 0; i < track.length(); i++) {
@@ -79,7 +77,7 @@ public class Terminal {
             } else if (character == TRACK.getValue()) {
                 printColorChar(character, Color.LIGHT_GRAY, Color.LIGHT_GRAY);
             } else if (character == '\n') {
-                textTerminal.println("");
+                textTerminal.println(EMPTY_STRING);
             } else {
                 printColorChar(character, Color.RED, Color.LIGHT_GRAY);
             }
@@ -87,7 +85,7 @@ public class Terminal {
     }
 
     /**
-     * This method prints the Instructionsmessage to understand, what the player should do.
+     * This method prints the InstructionsMessage to understand, what the player should do.
      *
      * @param key is the message, which will be printed.
      */
@@ -156,19 +154,6 @@ public class Terminal {
         printColorChar(character, charColor, OUTPUT_BACKGROUND_COLOR);
     }
 
-    //TODO: magic number
-    private Color RNDGreenColor() {
-        float r = random.nextFloat() / 4;
-        float g = random.nextFloat();
-        float b = random.nextFloat() / 4;
-
-        return new Color(r, g, b);
-    }
-
-    //TODO: NEED?
-    private void printColorChar(char character) {
-        printColorChar(character, OUTPUT_COLOR, OUTPUT_BACKGROUND_COLOR);
-    }
 
     private void alternateColorFinish(char character, int alternate) {
         if (alternate % 2 == 0) {

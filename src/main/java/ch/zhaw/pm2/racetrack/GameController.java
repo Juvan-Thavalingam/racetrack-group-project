@@ -11,7 +11,6 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType.DO_NO
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 
 /**
  * This class handles the game process..

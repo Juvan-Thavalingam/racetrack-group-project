@@ -1,10 +1,8 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
-import ch.zhaw.pm2.racetrack.InvalidTrackFormatException;
 import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 
-import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
