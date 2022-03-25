@@ -77,7 +77,7 @@ public class GameController {
                 case MOVE_LIST -> {
                     try {
                         game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
-                    } catch (Exception e) {
+                    } catch (FileNotFoundException exception) {
                         textInterface.printMessage(ERROR, "noMoveFileFound");
                     }
                 }
