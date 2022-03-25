@@ -53,12 +53,15 @@ public interface ConfigSpecification {
     }
 
     /**
-     * Possible Names for Printing types
+     * Possible names for Printing types for output
      */
     public enum PrintType {
         INSTRUCTION, INFORMATION, ERROR
     }
 
+    /**
+     * Possible names for File type to read
+     */
     public enum FileType {
         TRACK_FILE, MOVE_FILE
     }

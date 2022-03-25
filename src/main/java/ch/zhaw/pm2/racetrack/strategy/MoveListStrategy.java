@@ -23,8 +23,7 @@ public class MoveListStrategy implements MoveStrategy {
      * This constructor creates the MoveListStrategy and creates a scanner.
      *
      * @param moveFile is the file for this strategy.
-     * @throws FileNotFoundException      if the given move file could not be found
-     * @throws InvalidFileFormatException if the move file contains invalid data
+     * @throws FileNotFoundException if the given move file could not be found
      */
     public MoveListStrategy(File moveFile) throws FileNotFoundException {
         currentLine = -1;
@@ -42,16 +41,21 @@ public class MoveListStrategy implements MoveStrategy {
         return moveList.get(currentLine);
     }
 
+    /**
+     * This method reads a specific file
+     *
+     * @param moveFile the file with the moves
+     * @throws FileNotFoundException if no file is found
+     */
     private void readFile(File moveFile) throws FileNotFoundException {
         String nextLineString;
-            Scanner scanner = new Scanner(moveFile);
-            while (scanner.hasNextLine()) {
-                nextLineString = scanner.nextLine();
-                if (!nextLineString.isBlank()) {
-                    moveList.add(Direction.valueOf(nextLineString));
-                }
+        Scanner scanner = new Scanner(moveFile);
+        while (scanner.hasNextLine()) {
+            nextLineString = scanner.nextLine();
+            if (!nextLineString.isBlank()) {
+                moveList.add(Direction.valueOf(nextLineString));
             }
-            scanner.close();
-
+        }
+        scanner.close();
     }
 }
