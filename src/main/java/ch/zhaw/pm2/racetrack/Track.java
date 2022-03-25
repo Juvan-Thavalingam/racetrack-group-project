@@ -369,11 +369,7 @@ public class Track implements TrackSpecification {
                     if (!crashCarList.contains(car)) {
                         if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
                             if (car.isCrashed()) {
-                                if (car.getCompletedRound() == 1) {
-                                    output.append(car.getCarID());
-                                } else {
                                     output.append(CRASH_INDICATOR);
-                                }
                             } else {
                                 output.append(car.getCarID());
                             }
