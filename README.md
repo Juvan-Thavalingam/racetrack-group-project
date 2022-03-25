@@ -32,17 +32,26 @@ Dieses Projekt beinhaltet das Spiel RaceTrack als Textvariante.
      * Falls ja, Spiel vorbei. Der aktive Spieler hat gewonnen.
      * Falls nein, ist der nächste Spieler dran.
 
+### Strategie auswählen
+| Strategie             | Beschreibung|
+|-----------------------| ---|
+| 1: Do not move           | Das ausgewählte Auto wird sich während dem ganzen Spiel nicht bewegen.|
+| 2: User               | Der Spieler kann jeden Zug für jede Runde wählen.|
+| 3: MoveList          | Das Spiel lest eine Liste mit Anweisungen für den Track ein, welche automatisch ausgeführt werden.|
+
+### Branching-Model
+Wir haben die Strategie *feature branches* verwendet. Bei dieser Strategie ist die aktuelle stabile Variante auf dem Master-Branch. Bevor ein Stand in den Master kommt, ist der Code im Develop-Branch. In diesem Branch werden die Funktionen getestet, welche ohne Fehler in den Master gepusht werden. Jedes neue Feature bekommt einen neuen Branch, welches nach dessen Entwicklung geschlossen wird.
+
 ## Tests
-All unsere Test sind in einer Übersicht [hier]() verfügbar.
+All unsere Test sind in einer Übersicht [hier](docs/tests.md) verfügbar.
 Die Tests wurden mit der aktuellen JUnit Version (5) umgesetzt.<br /><br />
 
 # Diagramme
 
 ## Klassendiagramm
-![Klassendiagramm]()
+![Klassendiagramm](docs/charts/Klassendiagramm_V1.0.png)
+Wir haben bei IntelliJ alle Optionen für die Erstellung des Klassendiagramms aktiviert, weil wir dachten, dass ansonsten gegebenenfalls etwas für eine Drittpersonen fehlen könnte, wenn sich diese einlesen will. <br />
+Die Bedeutung der einzelnen Icons kann [hier](https://www.jetbrains.com/help/idea/class-diagram-toolbar-and-context-menu.html#toolbar) gefunden werden.
    
 ## Flowchart
-![Flowchart]()
-
-## Package Struktur
-![Package Struktur]()
+![Flowchart](docs/charts/Flowchart_V1.0.svg)
