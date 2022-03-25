@@ -26,7 +26,7 @@ public class MoveListStrategy implements MoveStrategy {
      * @throws FileNotFoundException      if the given move file could not be found
      * @throws InvalidFileFormatException if the move file contains invalid data
      */
-    public MoveListStrategy(File moveFile) throws FileNotFoundException, InvalidFileFormatException {
+    public MoveListStrategy(File moveFile) throws FileNotFoundException {
         currentLine = -1;
         readFile(moveFile);
     }
@@ -42,9 +42,8 @@ public class MoveListStrategy implements MoveStrategy {
         return moveList.get(currentLine);
     }
 
-    private void readFile(File moveFile) throws FileNotFoundException, InvalidFileFormatException, NullPointerException {
+    private void readFile(File moveFile) throws FileNotFoundException {
         String nextLineString;
-        try {
             Scanner scanner = new Scanner(moveFile);
             while (scanner.hasNextLine()) {
                 nextLineString = scanner.nextLine();
@@ -53,8 +52,6 @@ public class MoveListStrategy implements MoveStrategy {
                 }
             }
             scanner.close();
-        } catch (IllegalArgumentException exception) {
-            throw new InvalidFileFormatException("");
-        }
+
     }
 }

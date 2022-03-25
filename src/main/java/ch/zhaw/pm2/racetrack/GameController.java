@@ -93,6 +93,7 @@ public class GameController {
      * This method assigns the move strategy to the player.
      */
     private void initStrategy() {
+        boolean correctMoveFile = true;
         int countDoNotMoveCars = 0;
 
         for (int i = 0; i < track.getCarList().size(); i++) {
@@ -105,21 +106,23 @@ public class GameController {
                     try {
                         track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (FileNotFoundException exception) {
-                        textInterface.printMessage(ERROR, "noMoveFileFound");
-                        textInterface.closeGame();
-                    } catch (InvalidFileFormatException exception) {
+                        textInterface.printMessage(ERROR, "noFolderMove");
+                        correctMoveFile = false;
+                    } catch (NullPointerException exception) {
+                        textInterface.printMessage(ERROR, "noMoveFile");
+                        correctMoveFile = false;
+                    } catch (IllegalArgumentException exception) {
                         textInterface.printMessage(ERROR, "invalidMove");
-                        textInterface.closeGame();
+                        correctMoveFile = false;
                     }
                 }
                 case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
-
             if (strategyType == DO_NOT_MOVE) {
                 countDoNotMoveCars++;
             }
         }
-        correctSetup = checkDoNotMoveCars(countDoNotMoveCars);
+        correctSetup = checkDoNotMoveCars(countDoNotMoveCars) && correctMoveFile;
     }
 
 
