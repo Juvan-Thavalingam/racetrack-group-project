@@ -1,11 +1,13 @@
 package ch.zhaw.pm2.racetrack.userInterface;
 
+import ch.zhaw.pm2.racetrack.InvalidTrackFormatException;
 import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.PrintType.*;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 /**
@@ -27,6 +29,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This methods asks if the player(s) want to play a new game.
+     *
      * @return true if a new game should start and false not.
      */
     @Override
@@ -39,14 +42,14 @@ public class TextInterface implements UserInterface {
      */
     @Override
     public void closeGame() {
-        terminal.clearTerminal();
         terminal.closeGame();
     }
 
     /**
      * This method prints a specific message.
+     *
      * @param type defines the kind of message.
-     * @param key specifies the message.
+     * @param key  specifies the message.
      */
     @Override
     public void printMessage(PrintType type, String key) {
@@ -59,6 +62,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method prints a message.
+     *
      * @param message defines the message.
      */ //TODO this method is not used
     public void printMessage(String message) {
@@ -67,6 +71,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method prints who's turn it is.
+     *
      * @param carId is the char of the car.
      */
     public void printWhosTurn(char carId) {
@@ -75,6 +80,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method prints who won.
+     *
      * @param carId is the char of the car.
      */
     public void printWhoHasWon(char carId) {
@@ -83,6 +89,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method prints the track.
+     *
      * @param track is the track as a string.
      */
     @Override
@@ -101,6 +108,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method selects the strategy of the car.
+     *
      * @param carId is the char of the car.
      * @return the selected strategy.
      */
@@ -111,6 +119,7 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method selects the direction of the acceleration.
+     *
      * @return the direction of the acceleration.
      */
     @Override
@@ -120,16 +129,23 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method handles the selection of a file.
+     *
      * @param fileType defines which kind of file can be selected.
      * @return the selcted file.
      */
     @Override //TODO: Better names for clean code.
-    public File selectFile(FileType fileType) {
+    public File selectFile(FileType fileType) throws FileNotFoundException {
 
         ArrayList<String> fileNameList = new ArrayList<>();
 
         File[] fileList;
         fileList = getFileList(fileType);
+
+        if (fileList == null) {
+            throw new FileNotFoundException();
+        } else if (fileList.length == 0) {
+            throw new NullPointerException();
+        }
 
         for (File track : fileList) {
             fileNameList.add(getFileNameWithoutExtension(track));
@@ -147,21 +163,23 @@ public class TextInterface implements UserInterface {
 
     /**
      * This method removes the extension of the file (bsp. "example.txt").
+     *
      * @param file is the source path of the desired file.
      * @return the filename without extension.
      */ // TODO @Philipp han ich die Methode richtig verstande?
     private String getFileNameWithoutExtension(File file) {
         String fileName = "";
 
-            if (file != null && file.exists()) {
-                String name = file.getName();
-                fileName = name.replaceFirst("[.][^.]+$", "");
-            }
+        if (file != null && file.exists()) {
+            String name = file.getName();
+            fileName = name.replaceFirst("[.][^.]+$", "");
+        }
         return fileName;
     }
 
     /**
      * This method returns a list of the desired type files.
+     *
      * @param fileType selects the type of files.
      * @return the file list.
      */
@@ -170,12 +188,6 @@ public class TextInterface implements UserInterface {
             case TRACK_FILE -> new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
             case MOVE_FILE -> new File("./moves").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
         };
-
-        try {
-            return fileList;
-        } catch (NullPointerException exception) {
-            printMessage(ERROR, "noFolder");
-        }
         return fileList;
     }
 }

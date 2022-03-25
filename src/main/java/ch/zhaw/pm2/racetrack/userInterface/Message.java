@@ -55,11 +55,11 @@ public class Message {
      * This method initialise the error message list.
      */
     private void initErrors() {
-        errorList.put("noTrack", "\nNo track file found in the folder track");
-        errorList.put("noFolder", "\nNo folder found");
-        errorList.put("invalidTrack", "\nInvalid Track, please choose a different one.");
+        errorList.put("noTrack", "\nNo track file found");
+        errorList.put("noTrackFile", "\nNo track files were found in track folder.");
+        errorList.put("invalidTrack", "Invalid Track file, please choose a different one");
+        errorList.put("noFolderMove", "\nNo move folder found");
         errorList.put("invalidMove", "\nInvalid Move File, please choose a different one.");
-        errorList.put("noMoveFileFound", "\nNo move file found in the folder moves");
         errorList.put("allDoNotMove", "\nAll cars have set to 'do not move' strategy.");
     }
 

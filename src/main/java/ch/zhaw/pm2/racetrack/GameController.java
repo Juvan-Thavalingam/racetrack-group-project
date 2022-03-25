@@ -107,8 +107,10 @@ public class GameController {
                         track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (FileNotFoundException exception) {
                         textInterface.printMessage(ERROR, "noMoveFileFound");
+                        textInterface.closeGame();
                     } catch (InvalidFileFormatException exception) {
                         textInterface.printMessage(ERROR, "invalidMove");
+                        textInterface.closeGame();
                     }
                 }
                 case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
@@ -142,19 +144,18 @@ public class GameController {
      * This method selects the track for the game.
      */
     private void initTrack() {
-        File trackFile = textInterface.selectFile(TRACK_FILE);
-
         try {
+            File trackFile = textInterface.selectFile(TRACK_FILE);
             track = new Track(trackFile);
         } catch (FileNotFoundException exception) {
             textInterface.printMessage(ERROR, "noTrack");
-            correctSetup = false;
+            textInterface.closeGame();
         } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(ERROR, "invalidTrack");
-            correctSetup = false;
-        } catch (IOException e) {
-            e.printStackTrace();
-            correctSetup = false;
+            textInterface.closeGame();
+        } catch (NullPointerException exception) {
+            textInterface.printMessage(ERROR, "noTrackFile");
+            textInterface.closeGame();
         }
     }
 }
