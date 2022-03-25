@@ -161,11 +161,10 @@ public class GameController {
                     isPathFollow = true;
                 }
             }
-            if (isPathFollow){
+            if (isPathFollow) {
                 textInterface.closeGame();
                 break;
             }
-
             if (strategyType == DO_NOT_MOVE) {
                 countDoNotMoveCars++;
             }
