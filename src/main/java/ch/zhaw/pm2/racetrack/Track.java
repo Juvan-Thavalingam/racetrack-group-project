@@ -200,13 +200,14 @@ public class Track implements TrackSpecification {
             throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
         }
 
-        // TODO Case 6: Not unique car id
+        // Case 6: Finishline is not the same
+        for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
+            if (entry.getValue() != getEntryFinishLine().getValue() &&
+                (Arrays.asList(FINISH_DOWN.getValue(), FINISH_LEFT.getValue(), FINISH_UP.getValue(), FINISH_RIGHT.getValue()).contains(entry.getValue()))) {
+                throw new InvalidTrackFormatException("The track contains a contradictory finish line.");
+            }
 
-        // TODO Case 7: Finishline is not the same
-
-        // TODO Case 8: Finishline not on the whole witdh
-
-        // TODO Zielgerade verkehrtcheck
+        }
 
 
         return true;
