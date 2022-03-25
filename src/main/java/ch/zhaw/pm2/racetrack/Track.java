@@ -154,10 +154,9 @@ public class Track implements TrackSpecification {
     /**
      * This method check, if the racetrack is valid.
      *
-     * @return true if all cases are valid.
      * @throws InvalidTrackFormatException if the track ist not valid.
      */
-    private boolean checkValidTrack() throws InvalidTrackFormatException {
+    private void checkValidTrack() throws InvalidTrackFormatException {
         int localMaxX;
 
         // Case 1: Check if all lines have the same length.
@@ -185,7 +184,6 @@ public class Track implements TrackSpecification {
                 throw new InvalidTrackFormatException("The track contains a contradictory finish line.");
             }
         }
-        return true;
     }
 
     /**
@@ -196,28 +194,28 @@ public class Track implements TrackSpecification {
     private void checkBorderOfTrack() throws InvalidTrackFormatException {
         // Case 1: Check if the first line of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapX(); index++) {
-            if (!(trackMap.get(new PositionVector(index, 0)) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(index, 0)) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("The first line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
         // Case 2: Check if the last line of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapX(); index++) {
-            if (!(trackMap.get(new PositionVector(index, getMaxMapY())) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(index, getMaxMapY())) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("Last line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
         // Case 3: Check if the first row of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapY(); index++) {
-            if (!(trackMap.get(new PositionVector(0, index)) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(0, index)) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("First character per line of the track is not only # (Problem with line " + index + ").");
             }
         }
 
         // Case 4: Check if the last row of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapY(); index++) {
-            if (!(trackMap.get(new PositionVector(getMaxMapX(), index)) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(getMaxMapX(), index)) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("Last character per line of the track does not only consist of #. (Problem with line " + index + ").");
             }
         }
@@ -392,17 +390,14 @@ public class Track implements TrackSpecification {
                         }
                     }
                 }
-
                 if (!carPrinted) {
                     output.append(trackMap.get(new PositionVector(x, y)));
                 }
-
                 if (x == width) {
                     output.append("\n");
                 }
             }
         }
-
         return output.toString();
     }
 
@@ -410,12 +405,11 @@ public class Track implements TrackSpecification {
      * This method creates a list of cars which are crashed.
      *
      * @param carList is the list of cars which are checked if they are crashed.
-     * @return
+     * @return crash car list
      */
     private List<Car> createCrashCarList(List<Car> carList) {
         List<Car> crashCarList = new ArrayList<>();
 
-        // Puts car in a local list if the car is crashed.
         for (Car car : carList) {
             for (Car otherCar : carList) {
                 if (car != otherCar) {
@@ -425,7 +419,6 @@ public class Track implements TrackSpecification {
                 }
             }
         }
-
         return crashCarList;
     }
 

@@ -108,14 +108,9 @@ public class GameController {
             }
         }
 
-        if (doNotCarList.size() > 1 && livingCarList.size() == 0) {
-            onlyDoNot = true;
-        } else {
-            onlyDoNot = false;
-        }
+        onlyDoNot = doNotCarList.size() > 1 && livingCarList.isEmpty();
 
         return onlyDoNot;
-
     }
 
     /**
