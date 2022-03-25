@@ -9,7 +9,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import java.util.Arrays;
 
 /**
  * This class represents the racetrack board.
@@ -60,7 +65,6 @@ import java.util.*;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
-
     private Map<PositionVector, Character> trackMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
 
@@ -105,7 +109,7 @@ public class Track implements TrackSpecification {
     /**
      * This method reads the trackfile and return a list.
      *
-     * @param trackFile is the desired track
+     * @param trackFile is the chosen track
      * @return returns every line of the file as a String in a list.
      * @throws IOException when corrupted or some error occurred during reading the data
      */
@@ -116,23 +120,22 @@ public class Track implements TrackSpecification {
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
-
         scan.close();
-
         return trackList;
     }
 
     /**
      * This method creates a hashmap of the Arraylist, which contains the track.
-     *
+     * The hashmap contains the column & line, which will combined in a key.
+     * The character of the SpaceType is the value.
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
-            for (int split = 0; split < lineText.length(); split++) {
-                trackMap.put(new PositionVector(split, line), lineText.charAt(split));
+            for (int column = 0; column < lineText.length(); column++) {
+                trackMap.put(new PositionVector(column, line), lineText.charAt(column));
             }
         }
     }
