@@ -7,6 +7,10 @@ import ch.zhaw.pm2.racetrack.PositionVector.Direction;
  */
 public class PathFollowerMoveStrategy implements MoveStrategy {
 
+    /**
+     * This method makes each move according to the instructions for the PathFollower.
+     * @return the next direction.
+     */
     @Override
     public Direction nextMove() {
         // TODO: implementation
