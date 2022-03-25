@@ -78,11 +78,11 @@ public class GameController {
                     try {
                         track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (FileNotFoundException exception) {
-                        textInterface.printMessage(ERROR, "noMoveFileFound");
-                        textInterface.closeGame();
-                    } catch (InvalidFileFormatException exception) {
-                        textInterface.printMessage(ERROR, "invalidMove");
-                        textInterface.closeGame();
+                        textInterface.printMessage(ERROR, "noFolderMove");
+                        correctSetup = false;
+                    } catch (NullPointerException exception) {
+                        textInterface.printMessage(ERROR, "noMoveFile");
+                        correctSetup = false;
                     }
                 }
                 case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
@@ -92,7 +92,7 @@ public class GameController {
                 countDoNotMoveCars++;
             }
         }
-        correctSetup = checkDoNotMoveCars(countDoNotMoveCars);
+        //correctSetup = checkDoNotMoveCars(countDoNotMoveCars);
     }
 
     //TODO: return false wenn es so ist? clean code?
