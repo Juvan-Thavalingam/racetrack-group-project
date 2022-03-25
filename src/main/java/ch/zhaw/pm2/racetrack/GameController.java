@@ -2,7 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.strategy.*;
-import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
+import ch.zhaw.pm2.racetrack.userinterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.Game.NO_WINNER;
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.FileType.*;

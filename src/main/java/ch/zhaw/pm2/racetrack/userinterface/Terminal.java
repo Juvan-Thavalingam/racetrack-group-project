@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack.userInterface;
+package ch.zhaw.pm2.racetrack.userinterface;
 
 import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.Track;

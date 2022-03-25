@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack.userInterface;
+package ch.zhaw.pm2.racetrack.userinterface;
 
 import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
@@ -19,7 +19,7 @@ public class TextInterface implements UserInterface {
     private static final int EMPTY = 0;
 
     /**
-     * The contsructor creates a new terminal.
+     * The constructor creates a new terminal.
      */
     public TextInterface() {
         terminal = new Terminal();
@@ -173,10 +173,9 @@ public class TextInterface implements UserInterface {
      * @return the file list.
      */
     private File[] getFileList(FileType fileType) {
-        File[] fileList = switch (fileType) {
+        return switch (fileType) {
             case TRACK_FILE -> new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
             case MOVE_FILE -> new File("./moves").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
         };
-        return fileList;
     }
 }
