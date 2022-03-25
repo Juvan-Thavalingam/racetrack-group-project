@@ -79,6 +79,8 @@ public class GameController {
                         track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (FileNotFoundException exception) {
                         textInterface.printMessage(ERROR, "noMoveFileFound");
+                    } catch (InvalidFileFormatException exception) {
+                        textInterface.printMessage(ERROR, "invalidMove");
                     }
                 }
                 case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());

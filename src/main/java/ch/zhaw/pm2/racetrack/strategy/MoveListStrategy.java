@@ -1,5 +1,6 @@
 package ch.zhaw.pm2.racetrack.strategy;
 
+import ch.zhaw.pm2.racetrack.InvalidFileFormatException;
 import ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
 import java.io.File;
@@ -20,8 +21,10 @@ public class MoveListStrategy implements MoveStrategy {
 
     /**
      * This constructor creates the MoveListStrategy and creates a scanner.
-     * @param moveList is the file for this strategy.
-     * @throws FileNotFoundException
+     *
+     * @param moveFile is the file for this strategy.
+     * @throws FileNotFoundException      if the given move file could not be found
+     * @throws InvalidFileFormatException if the move file contains invalid data
      */
     public MoveListStrategy(File moveFile) throws FileNotFoundException, InvalidFileFormatException {
         currentLine = -1;
@@ -30,6 +33,7 @@ public class MoveListStrategy implements MoveStrategy {
 
     /**
      * This method reads the file line by line.
+     *
      * @return the direction of the current line.
      */
     @Override
