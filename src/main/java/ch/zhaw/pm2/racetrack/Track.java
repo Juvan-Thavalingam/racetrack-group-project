@@ -76,7 +76,6 @@ public class Track implements TrackSpecification {
      */
     public Track(File trackFile) throws IOException, InvalidTrackFormatException {
         initMap(trackFile);
-        createCarsForGame(getCarsOfTrack());
         removeCarsFromMap();
     }
 
@@ -93,6 +92,7 @@ public class Track implements TrackSpecification {
         }
 
         createMap(scanFile(trackFile));
+        createCarsForGame(getCarsOfTrack());
 
         try {
             checkValidTrack();
@@ -128,7 +128,6 @@ public class Track implements TrackSpecification {
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
-//        List<String> trackWithoutCars = removeCars();
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
@@ -156,7 +155,19 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException if the track ist not valid.
      */
     private boolean checkValidTrack() throws InvalidTrackFormatException {
-        // TODO Case 0: Alle Zeilen gleich lang
+        int localMaxX;
+
+        // Case 0: Alle Zeilen gleich lang
+        for (int row = 0; row < getMaxMapY(); row++) {
+            localMaxX = 0;
+            for (int column = 0; column <= getMaxMapX(); column++) {
+                localMaxX = column;
+            }
+
+            if (localMaxX != getMaxMapX()) {
+                throw new InvalidTrackFormatException("At least one line does not correspond to the remaining lines.");
+            }
+        }
 
         // Case 1: 1. Zeile keine #
         for (int index = 0; index <= getMaxMapX(); index++) {
@@ -187,9 +198,11 @@ public class Track implements TrackSpecification {
         }
 
         // Case 5: Too many cars
-//        if (getCarsOfTrack().size() > Config.MAX_CARS) {
-//            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
-//        }
+        if (getCarCount() > Config.MAX_CARS) {
+            throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
+        }
+
+        //
 
         // TODO Case 6: Not unique car id
 
@@ -301,7 +314,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarPos(int carIndex) {
-        return game.getCarPosition(carIndex);
+        return getCar(carIndex).getPosition();
     }
 
     /**
@@ -312,7 +325,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        return game.getCarVelocity(carIndex);
+        return getCar(carIndex).getCurrentVelocity();
     }
 
     /**
@@ -350,23 +363,9 @@ public class Track implements TrackSpecification {
     public String toString() {
         StringBuilder output = new StringBuilder();
         boolean carPrinted = false;
-        List<Car> crashCarList = new ArrayList<>();
 
         int width = getMaxMapX();
         int high = getMaxMapY();
-
-        // Puts car in a local list if the car is crashed.
-        for (Car car : carList) {
-            for (Car otherCar : carList) {
-                if (car != otherCar) {
-                    if (car.getPosition().equals(otherCar.getPosition())) {
-                        if (car.isCrashed()) {
-                            crashCarList.add(car);
-                        }
-                    }
-                }
-            }
-        }
 
         for (int y = 0; y <= high; y++) {
             for (int x = 0; x <= width; x++) {
@@ -374,7 +373,7 @@ public class Track implements TrackSpecification {
                 carPrinted = false;
 
                 for (Car car : carList) {
-                    if (!crashCarList.contains(car)) {
+                    if (!createCrashCarList(carList).contains(car)) {
                         if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
                             if (car.isCrashed()) {
                                     output.append(CRASH_INDICATOR);
@@ -398,6 +397,30 @@ public class Track implements TrackSpecification {
         }
 
         return output.toString();
+    }
+
+    /**
+     * This method creates a list of cars which are crashed.
+     * @param carList is the list of cars which are checked if they are crashed.
+     * @return
+     */
+    private List<Car> createCrashCarList(List<Car> carList) {
+        List<Car> crashCarList = new ArrayList<>();
+
+        // Puts car in a local list if the car is crashed.
+        for (Car car : carList) {
+            for (Car otherCar : carList) {
+                if (car != otherCar) {
+                    if (car.getPosition().equals(otherCar.getPosition())) {
+                        if (car.isCrashed()) {
+                            crashCarList.add(car);
+                        }
+                    }
+                }
+            }
+        }
+
+        return crashCarList;
     }
 
     /**
