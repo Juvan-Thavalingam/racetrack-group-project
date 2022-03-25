@@ -6,7 +6,7 @@ import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 /**
  * this class let the user decide the next move.
  *
- * @author Labinot Ismaili, Philipp Schiess
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
  * @version 1.0
  */
 public class UserMoveStrategy implements MoveStrategy {

@@ -3,14 +3,10 @@ package ch.zhaw.pm2.racetrack.strategy;
 import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
 /**
- * This class handels the move DoNotMove.
- *
- * @author Labinot Ismaili
- * @version 1.0
- */
-
-/**
  * Do not accelerate in any direction.
+ *
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
  */
 public class DoNotMoveStrategy implements MoveStrategy {
 
@@ -21,5 +17,14 @@ public class DoNotMoveStrategy implements MoveStrategy {
     @Override
     public Direction nextMove() {
         return Direction.NONE;
+    }
+
+    /**
+     * This method returns as toString DO_NOT_MOVE for the detection of the strategy.
+     * @return DO_NOT_MOVE
+     */
+    @Override
+    public String toString() {
+        return "DO_NOT_MOVE";
     }
 }

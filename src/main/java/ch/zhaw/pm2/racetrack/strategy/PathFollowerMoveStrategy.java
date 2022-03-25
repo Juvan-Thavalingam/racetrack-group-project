@@ -4,6 +4,8 @@ import ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
 /**
  * The PathFollowerMoveStrategy class determines the next move based on a file containing points on a path.
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
  */
 public class PathFollowerMoveStrategy implements MoveStrategy {
 
