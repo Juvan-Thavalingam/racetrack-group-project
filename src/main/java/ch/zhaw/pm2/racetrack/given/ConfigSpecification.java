@@ -52,6 +52,9 @@ public interface ConfigSpecification {
         }
     }
 
+    /**
+     * Possible Names for Printing types
+     */
     public enum PrintType {
         INSTRUCTION, INFORMATION, ERROR
     }
