@@ -254,6 +254,14 @@ public class Track implements TrackSpecification {
     }
 
     /**
+     * Return a list with cars.
+     * @return all cars.
+     */
+    public List<Car> getCarList(){
+        return carList;
+    }
+
+    /**
      * Return the number of cars.
      *
      * @return Number of cars

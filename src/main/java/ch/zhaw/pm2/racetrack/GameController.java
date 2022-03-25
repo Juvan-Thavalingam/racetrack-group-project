@@ -48,7 +48,7 @@ public class GameController {
 
     private void gamePlay() {
         do {
-            Car activeCar = game.getCarList().get(game.getCurrentCarIndex());
+            Car activeCar = track.getCarList().get(game.getCurrentCarIndex());
             textInterface.printTrack(track.toString());
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
@@ -56,7 +56,7 @@ public class GameController {
         }
         while (game.getWinner() == NO_WINNER);
         textInterface.printTrack(track.toString());
-        textInterface.printWhoHasWon(game.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+        textInterface.printWhoHasWon(track.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
         askPlayerForNewGame();
     }
 
@@ -70,20 +70,20 @@ public class GameController {
     private void initStrategy() {
         int countDoNotMoveCars = 0;
 
-        for (int i = 0; i < game.getCarList().size(); i++) {
+        for (int i = 0; i < track.getCarList().size(); i++) {
             StrategyType strategyType = textInterface.selectStrategyType(game.getCarId(i));
 
             switch (strategyType) {
-                case DO_NOT_MOVE -> game.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
-                case USER -> game.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
+                case DO_NOT_MOVE -> track.getCarList().get(i).setMoveStrategy(new DoNotMoveStrategy());
+                case USER -> track.getCarList().get(i).setMoveStrategy(new UserMoveStrategy(textInterface));
                 case MOVE_LIST -> {
                     try {
-                        game.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
+                        track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (Exception e) {
                         textInterface.printMessage(ERROR, "noMoveFileFound");
                     }
                 }
-                case PATH_FOLLOWER -> game.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
+                case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
 
             if (strategyType == DO_NOT_MOVE) {
@@ -102,7 +102,7 @@ public class GameController {
      * @return false or true
      */
     private boolean checkDoNotMoveCars(int countDoNotMoveCars) {
-        if (countDoNotMoveCars == game.getCarList().size()) {
+        if (countDoNotMoveCars == track.getCarList().size()) {
             textInterface.clearTerminal();
             textInterface.printMessage(ERROR, "allDoNotMove");
             return false;

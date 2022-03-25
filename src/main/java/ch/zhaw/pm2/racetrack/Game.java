@@ -16,19 +16,11 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 public class Game implements GameSpecification {
 
     private static final int FIRST_CAR_IN_LIST = 0;
-    public static final int NO_WINNER = -1; //TODO: clean code?
-    private List<Car> carList = new ArrayList<>();
+    public static final int NO_WINNER = -1;
     private Car currentCar;
     private Track track;
     private SpaceType entryFinishLine;
 
-    /**
-     * Return a list with cars.
-     * @return all cars.
-     */
-    public List<Car> getCarList(){
-        return carList;
-    }
     /**
      * This constructor creates a Game object.
      * The track is also initialised.
@@ -36,15 +28,8 @@ public class Game implements GameSpecification {
      */
     public Game (Track track) {
         this.track = track;
-        initCarList();
         entryFinishLine = track.getEntryFinishLine();
-        currentCar = carList.get(FIRST_CAR_IN_LIST);
-    }
-
-    private void initCarList() {
-        for (int i = 0; i < track.getCarCount(); i++) {
-            carList.add(track.getCar(i));
-        }
+        currentCar = track.getCarList().get(FIRST_CAR_IN_LIST);
     }
 
     /**
@@ -54,7 +39,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public int getCurrentCarIndex() {
-        return carList.indexOf(currentCar);
+        return track.getCarList().indexOf(currentCar);
     }
 
     /**
@@ -64,7 +49,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public char getCarId(int carIndex) {
-        return carList.get(carIndex).getCarID();
+        return track.getCarId(carIndex);
     }
 
     /**
@@ -74,7 +59,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarPosition(int carIndex) {
-        return carList.get(carIndex).getPosition();
+        return track.getCarPos(carIndex);
     }
 
     /**
@@ -84,7 +69,7 @@ public class Game implements GameSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        return carList.get(carIndex).getCurrentVelocity();
+        return track.getCarVelocity(carIndex);
     }
 
     /**
@@ -97,11 +82,11 @@ public class Game implements GameSpecification {
         List<Car> livingCarList = new ArrayList<>();
         int winnerNr = NO_WINNER;
 
-        for (Car car : carList) {
+        for (Car car : track.getCarList()) {
 
             // Checking whether the round was valid.
             if (car.getCompletedRound() == 1) {
-                winnerNr = carList.indexOf(car);
+                winnerNr = track.getCarList().indexOf(car);
                 livingCarList.add(car);
             }
 
@@ -113,7 +98,7 @@ public class Game implements GameSpecification {
 
         // When only one car is still "alive".
         if (livingCarList.size() == 1) {
-            winnerNr = carList.indexOf(livingCarList.get(FIRST_CAR_IN_LIST));
+            winnerNr = track.getCarList().indexOf(livingCarList.get(FIRST_CAR_IN_LIST));
         }
 
         return winnerNr;
@@ -203,12 +188,12 @@ public class Game implements GameSpecification {
         boolean isNextCar = false;
 
         while (!isNextCar) {
-            if (nextCar == carList.size()) {
+            if (nextCar == track.getCarCount()) {
                 nextCar = 0;
             }
 
-            if (!carList.get(nextCar).isCrashed()) {
-                currentCar = carList.get(nextCar);
+            if (!track.getCarList().get(nextCar).isCrashed()) {
+                currentCar = track.getCarList().get(nextCar);
                 isNextCar = true;
             }
 
@@ -273,7 +258,7 @@ public class Game implements GameSpecification {
         int y = startPosition.getY();
         int error = distanceFastAxis/2; // set to half distance to get a good starting value
 
-        // Print starting position (add to the list) // TODO: Chönt das do zu Problem führe?
+        // Print starting position (add to the list) // Startpunkt wird nicht mitgegeben, weil wenn jemand in ein anderes Auto gecrashst ist, das "heile Auto" auch beim nächsten Zug crashen würde.
         //vectorList.add(startPosition);
 
         // path loop:
@@ -320,8 +305,8 @@ public class Game implements GameSpecification {
         }
 
         // Checks for the position of another car
-        for (Car car : carList) {
-            if (car.getPosition().equals(position) && carList.indexOf(car) != carIndex) {
+        for (Car car : track.getCarList()) {
+            if (car.getPosition().equals(position) && track.getCarList().indexOf(car) != carIndex) {
                 willCrash = true;
             }
         }
