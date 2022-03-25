@@ -52,8 +52,11 @@ public interface ConfigSpecification {
         }
     }
 
-    //TODO: Ask hier nemum machen
     public enum PrintType {
         INSTRUCTION, INFORMATION, ERROR
+    }
+
+    public enum FileType {
+        TRACK_FILE, MOVE_FILE
     }
 }
