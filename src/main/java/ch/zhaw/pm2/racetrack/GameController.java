@@ -84,6 +84,9 @@ public class GameController {
                     } catch (NullPointerException exception) {
                         textInterface.printMessage(ERROR, "noMoveFile");
                         correctMoveFile = false;
+                    } catch (IllegalArgumentException exception) {
+                        textInterface.printMessage(ERROR, "invalidMove");
+                        correctMoveFile = false;
                     }
                 }
                 case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
