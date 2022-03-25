@@ -189,7 +189,7 @@ public class Terminal {
     }
 
     public void closeGame() {
-        textTerminal.printf(message.getInstruction("thanks"));
+        textTerminal.printf("\nThank you for playing our RaceTrack game. To end press enter.");
         textTerminal.read(false);
         textTerminal.dispose();
         textIO.dispose();
