@@ -69,21 +69,19 @@ public class GameController {
      */
     private void gamePlay() {
         do {
+            if (onlyDoNotMove()) {
+                break;
+            }
             Car activeCar = track.getCarList().get(game.getCurrentCarIndex());
             textInterface.printTrack(track.toString());
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
             game.switchToNextActiveCar();
-
-            if (onlyDoNotMove()) {
-                break;
-            }
-
         }
         while (game.getWinner() == NO_WINNER);
         textInterface.printTrack(track.toString());
         if (!onlyDoNotMove()) {
-            textInterface.printWhoHasWon(track.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+            textInterface.printWhoHasWon(track.getCarList().get(game.getWinner()).getCarID());
         } else {
             textInterface.printMessage(INFORMATION, "onlyDoNotCars");
         }
@@ -104,14 +102,12 @@ public class GameController {
                 doNotCarList.add(car);
             }
 
-            if (!car.isCrashed()) {
+            if (!car.isCrashed() && !(car.getMoveStrategy().toString().equals("DO_NOT_MOVE"))) {
                 livingCarList.add(car);
             }
         }
 
-        System.out.println("Not" + doNotCarList.size());
-        System.out.println("Liv" + livingCarList.size());
-        if (doNotCarList.size() == livingCarList.size()) {
+        if (doNotCarList.size() > 1 && livingCarList.size() == 0) {
             onlyDoNot = true;
         } else {
             onlyDoNot = false;
