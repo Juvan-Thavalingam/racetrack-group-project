@@ -11,6 +11,8 @@ import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.StrategyType.DO_NO
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class handles the game process..
@@ -72,11 +74,51 @@ public class GameController {
             textInterface.printWhosTurn(activeCar.getCarID());
             game.doCarTurn(activeCar.getMoveStrategy().nextMove());
             game.switchToNextActiveCar();
+
+            if (onlyDoNotMove()) {
+                break;
+            }
+
         }
         while (game.getWinner() == NO_WINNER);
         textInterface.printTrack(track.toString());
-        textInterface.printWhoHasWon(track.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+        if (!onlyDoNotMove()) {
+            textInterface.printWhoHasWon(track.getCarList().get(game.getWinner()).getCarID());  //TODO: CLEAN CODE
+        } else {
+            textInterface.printMessage(INFORMATION, "onlyDoNotCars");
+        }
         askPlayerForNewGame();
+    }
+
+    /**
+     * This method checks if all remaining cars have the strategy do not move.
+     * @return true if all non do not move cars are crashed.
+     */
+    private boolean onlyDoNotMove() {
+        boolean onlyDoNot = false;
+        List<Car> doNotCarList = new ArrayList<>();
+        List<Car> livingCarList = new ArrayList<>();
+
+        for (Car car : track.getCarList()) {
+            if (car.getMoveStrategy().toString().equals("DO_NOT_MOVE")) {
+                doNotCarList.add(car);
+            }
+
+            if (!car.isCrashed()) {
+                livingCarList.add(car);
+            }
+        }
+
+        System.out.println("Not" + doNotCarList.size());
+        System.out.println("Liv" + livingCarList.size());
+        if (doNotCarList.size() == livingCarList.size()) {
+            onlyDoNot = true;
+        } else {
+            onlyDoNot = false;
+        }
+
+        return onlyDoNot;
+
     }
 
     /**
