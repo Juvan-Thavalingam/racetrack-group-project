@@ -11,6 +11,12 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * This class tests the game class.
+ *
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
+ */
 class GameTest {
 
     private final String SRC_TEST_TRACK_ONE_CAR = "src/test/resources/TestTrack_1C.txt";
@@ -23,6 +29,9 @@ class GameTest {
     private Game game2C;
     private Game game3C;
 
+    /**
+     * This method defines the setting for the tests.
+     */
     @BeforeEach
     void setUp() throws InvalidTrackFormatException, FileNotFoundException {
         try {
@@ -151,6 +160,21 @@ class GameTest {
 
     }
 
-    /*@Test
-    void*/
+    /**
+     * This test tests if the doCarTurn is correct.
+     */
+    @Test
+    void doCarTurn() {
+        PositionVector currentPosition = track2C.getCarPos(game2C.getCurrentCarIndex());
+
+        // Before doCarTurn
+        assertEquals(0, game2C.getCurrentCarIndex());
+        game2C.doCarTurn(PositionVector.Direction.LEFT);
+
+        // After doCarTurn
+        assertEquals(-1, game2C.getWinner());
+        assertFalse(game2C.willCarCrash(game2C.getCurrentCarIndex(), new PositionVector(5, 1)));
+        assertEquals(0, game2C.getCurrentCarIndex());
+        assertNotEquals(track2C.getCarPos(game2C.getCurrentCarIndex()), currentPosition);
+    }
 }
