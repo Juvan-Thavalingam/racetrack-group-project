@@ -16,6 +16,9 @@ class GameTest {
     private final String SRC_TEST_TRACK_ONE_CAR = "src/test/resources/TestTrack_1C.txt";
     private final String SRC_TEST_TRACK_TWO_CAR = "src/test/resources/TestTrack_2C.txt";
     private final String SRC_TEST_TRACK_THREE_CAR = "src/test/resources/TestTrack_3C.txt";
+    private Track track1C;
+    private Track track2C;
+    private Track track3C;
     private Game game1C;
     private Game game2C;
     private Game game3C;
@@ -23,9 +26,13 @@ class GameTest {
     @BeforeEach
     void setUp() throws InvalidTrackFormatException, FileNotFoundException {
         try {
-            game1C = new Game(new Track(new File(SRC_TEST_TRACK_ONE_CAR)));
-            game2C = new Game(new Track(new File(SRC_TEST_TRACK_TWO_CAR)));
-            game3C = new Game(new Track(new File(SRC_TEST_TRACK_THREE_CAR)));
+            track1C = new Track(new File(SRC_TEST_TRACK_ONE_CAR));
+            track2C = new Track(new File(SRC_TEST_TRACK_TWO_CAR));
+            track3C = new Track(new File(SRC_TEST_TRACK_THREE_CAR));
+
+            game1C = new Game(track1C);
+            game2C = new Game(track2C);
+            game3C = new Game(track3C);
         } catch (InvalidTrackFormatException | FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -128,15 +135,15 @@ class GameTest {
         // Two cars
 
         assertEquals(-1, game2C.getWinner());
-        game2C.getCarList().get(0).crash();
+        track2C.getCarList().get(0).crash();
         assertEquals(1, game2C.getWinner());
 
         // Three cars
 
         assertEquals(-1, game3C.getWinner());
-        game3C.getCarList().get(0).crash();
+        track3C.getCarList().get(0).crash();
         assertEquals(-1, game3C.getWinner());
-        game3C.getCarList().get(1).crash();
+        track3C.getCarList().get(1).crash();
         assertEquals(2, game3C.getWinner());
 
     }
