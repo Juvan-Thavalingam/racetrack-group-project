@@ -23,7 +23,7 @@ public class MoveListStrategyTest {
 
     @Test
     void testMoveListCarB(){
-        File moveList = new File("src/moves/challenge-car-b.txt");
-        assertThrows(FileNotFoundException.class, () -> new MoveListStrategy(moveList));
+        File moveFile = new File("src/moves/challenge-car-b.txt");
+        assertThrows(FileNotFoundException.class, () -> new MoveListStrategy(moveFile));
     }
 }
