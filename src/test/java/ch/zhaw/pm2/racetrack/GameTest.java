@@ -50,20 +50,22 @@ class GameTest {
 
     /**
      * Testcases for possible car crash.
-     *  - no crash
-     *  - crash
+     * - no crash
+     * - crash
      */
     @Test
     void willCarCrash() {
-        assertFalse(game2C.willCarCrash(0, new PositionVector(30, 22)));
-        assertTrue(game2C.willCarCrash(0, new PositionVector(1, 1)));
-        assertThrows(NullPointerException.class, () -> { game2C.willCarCrash(0, null); });
+        assertTrue(game2C.willCarCrash(0, new PositionVector(7, 0)));
+        assertFalse(game2C.willCarCrash(0, new PositionVector(1, 1)));
+        assertThrows(NullPointerException.class, () -> {
+            game2C.willCarCrash(0, null);
+        });
     }
 
     /**
      * Testcases for the Bresenham-Algorithmus
-     *  - Test in X direction
-     *  - Test in Y direction
+     * - Test in X direction
+     * - Test in Y direction
      */
     @Test
     void calculatePath() {
@@ -95,8 +97,9 @@ class GameTest {
 
     /**
      * This test tests if the current car is the right one after switchToNextCar.
-     *  - "normal" change, increase the index by 1.
-     *  - "special" change, reset the index to 0.
+     * - "normal" change, increase the index by 1.
+     * - "special" change, reset the index to 0.
+     *
      * @throws InvalidTrackFormatException
      * @throws IOException
      */
@@ -132,8 +135,8 @@ class GameTest {
 
     /**
      * This test tests if the correct car won.
-     *  - Win after crossing the finish line.
-     *  - Win for beeing the last one on track.
+     * - Win after crossing the finish line.
+     * - Win for beeing the last one on track.
      */
     @Test
     void getWinner() throws InvalidTrackFormatException, IOException {
