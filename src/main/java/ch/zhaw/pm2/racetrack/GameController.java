@@ -66,6 +66,7 @@ public class GameController {
     }
 
     private void initStrategy() {
+        boolean correctMoveFile = true;
         int countDoNotMoveCars = 0;
 
         for (int i = 0; i < track.getCarList().size(); i++) {
@@ -79,20 +80,19 @@ public class GameController {
                         track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
                     } catch (FileNotFoundException exception) {
                         textInterface.printMessage(ERROR, "noFolderMove");
-                        correctSetup = false;
+                        correctMoveFile = false;
                     } catch (NullPointerException exception) {
                         textInterface.printMessage(ERROR, "noMoveFile");
-                        correctSetup = false;
+                        correctMoveFile = false;
                     }
                 }
                 case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
             }
-
             if (strategyType == DO_NOT_MOVE) {
                 countDoNotMoveCars++;
             }
         }
-        //correctSetup = checkDoNotMoveCars(countDoNotMoveCars);
+        correctSetup = checkDoNotMoveCars(countDoNotMoveCars) && correctMoveFile;
     }
 
     //TODO: return false wenn es so ist? clean code?
