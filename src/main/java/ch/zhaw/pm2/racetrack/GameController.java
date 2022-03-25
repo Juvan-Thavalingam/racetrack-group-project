@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * This class handles the game process..
+ * This class handles the game process.
  *
  * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
  * @version 1.0
@@ -94,7 +94,7 @@ public class GameController {
      * @return true if all non do not move cars are crashed.
      */
     private boolean onlyDoNotMove() {
-        boolean onlyDoNot = false;
+        boolean onlyDoNot;
         List<Car> doNotCarList = new ArrayList<>();
         List<Car> livingCarList = new ArrayList<>();
 

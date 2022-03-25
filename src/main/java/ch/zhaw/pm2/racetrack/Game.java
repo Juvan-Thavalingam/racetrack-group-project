@@ -90,7 +90,7 @@ public class Game implements GameSpecification {
                 livingCarList.add(car);
             }
 
-            // The car is still alive?
+            // Check if the car is still alive.
             if (!car.isCrashed()) {
                 livingCarList.add(car);
             }
@@ -139,8 +139,6 @@ public class Game implements GameSpecification {
         currentPosition = currentCar.getPosition();
         currentCar.accelerate(acceleration);
         newPosition = currentCar.nextPosition();
-
-        boolean crossedFinishLine = false;
 
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {

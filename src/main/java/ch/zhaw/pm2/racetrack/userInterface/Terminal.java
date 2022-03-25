@@ -10,8 +10,10 @@ import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
-import java.awt.*;
+
 import java.util.List;
+import java.awt.Color;
+
 
 
 /**

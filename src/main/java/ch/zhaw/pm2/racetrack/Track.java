@@ -128,6 +128,7 @@ public class Track implements TrackSpecification {
      * This method creates a hashmap of the Arraylist, which contains the track.
      * The hashmap contains the column & line, which will combined in a key.
      * The character of the SpaceType is the value.
+     *
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
@@ -143,7 +144,7 @@ public class Track implements TrackSpecification {
     /**
      * This method creates the cars and put them in the carList.
      *
-     * @param carInfos is a map with the informations for the creation of the cars.
+     * @param carInfos is a map with the information for creation of the cars.
      */
     private void createCarsForGame(Map<Character, PositionVector> carInfos) {
         for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
@@ -160,7 +161,7 @@ public class Track implements TrackSpecification {
     private boolean checkValidTrack() throws InvalidTrackFormatException {
         int localMaxX;
 
-        // Case 0: Alle Zeilen gleich lang
+        // Case 1: Check if all lines have the same length.
         for (int row = 0; row < getMaxMapY(); row++) {
             localMaxX = 0;
             for (int column = 0; column <= getMaxMapX(); column++) {
@@ -173,21 +174,18 @@ public class Track implements TrackSpecification {
         }
         checkBorderOfTrack();
 
-        // Case 5: Too many cars
+        // Case 2: Check if count of Cars is more than allowed.
         if (getCarCount() > Config.MAX_CARS) {
             throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
         }
 
-        // Case 6: Finishline is not the same
+        // Case 4: Check if all the Finish-lines are the same.
         for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
             if (entry.getValue() != getEntryFinishLine().getValue() &&
                 (Arrays.asList(FINISH_DOWN.getValue(), FINISH_LEFT.getValue(), FINISH_UP.getValue(), FINISH_RIGHT.getValue()).contains(entry.getValue()))) {
                 throw new InvalidTrackFormatException("The track contains a contradictory finish line.");
             }
-
         }
-
-
         return true;
     }
 
@@ -197,28 +195,28 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException is thrown if the border is not correct.
      */
     private void checkBorderOfTrack() throws InvalidTrackFormatException {
-        // Case 1: 1. row no #
+        // Case 1: Check if the first line of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapX(); index++) {
             if (!(trackMap.get(new PositionVector(index, 0)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("The first line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
-        // Case 2: last row no #
+        // Case 2: Check if the last line of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapX(); index++) {
             if (!(trackMap.get(new PositionVector(index, getMaxMapY())) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
-        // Case 3: 1. column no #
+        // Case 3: Check if the first row of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapY(); index++) {
             if (!(trackMap.get(new PositionVector(0, index)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("First character per line of the track is not only # (Problem with line " + index + ").");
             }
         }
 
-        // Case 4: last column no #
+        // Case 4: Check if the last row of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapY(); index++) {
             if (!(trackMap.get(new PositionVector(getMaxMapX(), index)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last character per line of the track does not only consist of #. (Problem with line " + index + ").");
