@@ -179,7 +179,7 @@ public class Track implements TrackSpecification {
             throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
         }
 
-        // Case 4: Check if all the Finish-lines are the same.
+        // Case 3: Check if all the Finish-lines are the same.
         for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
             if (entry.getValue() != getEntryFinishLine().getValue() &&
                 (Arrays.asList(FINISH_DOWN.getValue(), FINISH_LEFT.getValue(), FINISH_UP.getValue(), FINISH_RIGHT.getValue()).contains(entry.getValue()))) {
@@ -230,7 +230,7 @@ public class Track implements TrackSpecification {
     private void removeCarsFromMap() {
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
-                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) {
                     trackMap.put(new PositionVector(indexColumn, indexLine), ' ');
                 }
             }
@@ -246,7 +246,7 @@ public class Track implements TrackSpecification {
         Map<Character, PositionVector> carMap = new HashMap<>();
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
-                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) {
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
                 }
             }
@@ -470,18 +470,18 @@ public class Track implements TrackSpecification {
     public SpaceType getEntryFinishLine() {
         String trackAsString = trackMap.toString();
         SpaceType spaceType = null;
-        char character;
+        char type;
 
         for (int i = 0; i < trackAsString.length(); i++) {
-            character = trackAsString.charAt(i);
+            type = trackAsString.charAt(i);
 
-            if (character == FINISH_UP.getValue()) {
+            if (type == FINISH_UP.getValue()) {
                 spaceType = FINISH_UP;
-            } else if (character == FINISH_DOWN.getValue()) {
+            } else if (type == FINISH_DOWN.getValue()) {
                 spaceType = FINISH_DOWN;
-            } else if (character == FINISH_LEFT.getValue()) {
+            } else if (type == FINISH_LEFT.getValue()) {
                 spaceType = FINISH_LEFT;
-            } else if (character == FINISH_RIGHT.getValue()) {
+            } else if (type == FINISH_RIGHT.getValue()) {
                 spaceType = FINISH_RIGHT;
             }
 
