@@ -15,7 +15,6 @@ public class PathFollowerMoveStrategy implements MoveStrategy {
      */
     @Override
     public Direction nextMove() {
-        // TODO: implementation
         throw new UnsupportedOperationException();
     }
 }
