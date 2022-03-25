@@ -109,8 +109,6 @@ public class GameController {
             }
         }
 
-        System.out.println("Not" + doNotCarList.size());
-        System.out.println("Liv" + livingCarList.size());
         if (doNotCarList.size() == livingCarList.size()) {
             onlyDoNot = true;
         } else {
