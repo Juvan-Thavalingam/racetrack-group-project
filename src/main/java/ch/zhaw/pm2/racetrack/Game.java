@@ -133,7 +133,6 @@ public class Game implements GameSpecification {
      */
     @Override
     public void doCarTurn(Direction acceleration) {
-
         PositionVector currentPosition;
         PositionVector newPosition;
 
@@ -151,24 +150,7 @@ public class Game implements GameSpecification {
                     break;
                 }
 
-                if (track.getSpaceType(position) == entryFinishLine) {
-
-                    switch (entryFinishLine) {
-                        case FINISH_DOWN ->{ if (currentPosition.getY() < newPosition.getY()) { crossedFinishLine = true; } }
-                        case FINISH_LEFT -> { if (currentPosition.getX() > newPosition.getX()) { crossedFinishLine = true; } }
-                        case FINISH_RIGHT -> { if (currentPosition.getX() < newPosition.getX()) { crossedFinishLine = true; } }
-                        case FINISH_UP -> { if (currentPosition.getY() > newPosition.getY()) { crossedFinishLine = true; } }
-                        default -> crossedFinishLine = false;
-                    }
-
-                    // Checks that the finish line has been crossed correctly.
-                    if (crossedFinishLine) {
-                        currentCar.addCompletedRound(1);
-                    } else {
-                        currentCar.addCompletedRound(-1);
-                    }
-
-                }
+                crossFinishLine(position, currentPosition, newPosition);
             }
         }
 
@@ -176,6 +158,35 @@ public class Game implements GameSpecification {
             currentCar.move();
         }
 
+    }
+
+    /**
+     * This method checks if the current car crossed the finish line.
+     * @param position is the checked position.
+     * @param currentPosition is the start position of the car.
+     * @param newPosition is the next position of the car.
+     */
+    private void crossFinishLine(PositionVector position, PositionVector currentPosition, PositionVector newPosition) {
+        boolean crossedFinishLine = false;
+
+        if (track.getSpaceType(position) == entryFinishLine) {
+
+            switch (entryFinishLine) {
+                case FINISH_DOWN ->{ if (currentPosition.getY() < newPosition.getY()) { crossedFinishLine = true; } }
+                case FINISH_LEFT -> { if (currentPosition.getX() > newPosition.getX()) { crossedFinishLine = true; } }
+                case FINISH_RIGHT -> { if (currentPosition.getX() < newPosition.getX()) { crossedFinishLine = true; } }
+                case FINISH_UP -> { if (currentPosition.getY() > newPosition.getY()) { crossedFinishLine = true; } }
+                default -> crossedFinishLine = false;
+            }
+
+            // Checks that the finish line has been crossed correctly.
+            if (crossedFinishLine) {
+                currentCar.addCompletedRound(1);
+            } else {
+                currentCar.addCompletedRound(-1);
+            }
+
+        }
     }
 
     /**
