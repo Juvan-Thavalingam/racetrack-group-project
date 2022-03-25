@@ -83,13 +83,14 @@ public class GameController {
         if (!onlyDoNotMove()) {
             textInterface.printWhoHasWon(track.getCarList().get(game.getWinner()).getCarID());
         } else {
-            textInterface.printMessage(INFORMATION, "onlyDoNotCars");
+            textInterface.printMessage(INFORMATION, "allDoNotMove");
         }
         askPlayerForNewGame();
     }
 
     /**
      * This method checks if all remaining cars have the strategy do not move.
+     *
      * @return true if all non do not move cars are crashed.
      */
     private boolean onlyDoNotMove() {
@@ -131,6 +132,7 @@ public class GameController {
      * This method assigns the move strategy to the player.
      */
     private void initStrategy() {
+        boolean isPathFollow = false;
         boolean correctMoveFile = true;
         int countDoNotMoveCars = 0;
 
@@ -154,8 +156,16 @@ public class GameController {
                         correctMoveFile = false;
                     }
                 }
-                case PATH_FOLLOWER -> track.getCarList().get(i).setMoveStrategy(new PathFollowerMoveStrategy());
+                case PATH_FOLLOWER -> {
+                    textInterface.printMessage(INFORMATION, "pathFollow");
+                    isPathFollow = true;
+                }
             }
+            if (isPathFollow){
+                textInterface.closeGame();
+                break;
+            }
+
             if (strategyType == DO_NOT_MOVE) {
                 countDoNotMoveCars++;
             }
@@ -173,7 +183,7 @@ public class GameController {
     private boolean checkDoNotMoveCars(int countDoNotMoveCars) {
         if (countDoNotMoveCars == track.getCarList().size()) {
             textInterface.clearTerminal();
-            textInterface.printMessage(ERROR, "allDoNotMove");
+            textInterface.printMessage(INFORMATION, "allDoNotMove");
             return false;
         }
         return true;

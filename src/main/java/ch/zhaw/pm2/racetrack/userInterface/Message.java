@@ -38,7 +38,8 @@ public class Message {
      */
     private void initInformation() {
         informationList.put("welcome", "\nWelcome to RaceTrack.");
-        informationList.put("onlyDoNotCars", "\nOnly cars with the do not move strategy are still active on the track.");
+        informationList.put("allDoNotMove", "\nAll cars have set to 'do not move' strategy.");
+        informationList.put("pathFollow", "\nPath follow is not implemented.");
     }
 
 
@@ -61,7 +62,6 @@ public class Message {
         errorList.put("noFolderMove", "\nNo move folder found");
         errorList.put("noMoveFile", "\nNo move files were found in moves folder.");
         errorList.put("invalidMove", "\nInvalid Move File, please choose a different one.");
-        errorList.put("allDoNotMove", "\nAll cars have set to 'do not move' strategy.");
     }
 
     /**
