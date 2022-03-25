@@ -57,7 +57,7 @@ public class Message {
     private void initErrors() {
         errorList.put("noTrack", "\nNo track file found");
         errorList.put("noTrackFile", "\nNo track files were found in track folder.");
-        errorList.put("invalidTrack", "Invalid Track file, please choose a different one");
+        errorList.put("invalidTrack", "\nInvalid Track file, please choose a different one");
         errorList.put("noFolderMove", "\nNo move folder found");
         errorList.put("invalidMove", "\nInvalid Move File, please choose a different one.");
         errorList.put("allDoNotMove", "\nAll cars have set to 'do not move' strategy.");

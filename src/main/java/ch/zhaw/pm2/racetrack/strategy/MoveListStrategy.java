@@ -12,7 +12,7 @@ import java.util.Scanner;
 /**
  * This class handles the MoveStrategy MoveList.
  *
- * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @author Labinot Ismaili, Philipp Schiess
  * @version 1.0
  */
 public class MoveListStrategy implements MoveStrategy {
