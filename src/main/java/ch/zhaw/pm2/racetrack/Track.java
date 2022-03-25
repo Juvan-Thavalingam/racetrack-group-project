@@ -192,28 +192,28 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException is thrown if the border is not correct.
      */
     private void checkBorderOfTrack() throws InvalidTrackFormatException {
-        // Case 1: 1. Zeile keine #
+        // Case 1: 1. row no #
         for (int index = 0; index <= getMaxMapX(); index++) {
             if (!(trackMap.get(new PositionVector(index, 0)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("The first line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
-        // Case 2: Letzte Zeile keine #
+        // Case 2: last row no #
         for (int index = 0; index <= getMaxMapX(); index++) {
             if (!(trackMap.get(new PositionVector(index, getMaxMapY())) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
-        // Case 3: 1. Spalte keine #
+        // Case 3: 1. column no #
         for (int index = 0; index <= getMaxMapY(); index++) {
-            if (!(trackMap.get(new PositionVector(1, index)) == "#".charAt(0))) {
+            if (!(trackMap.get(new PositionVector(0, index)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("First character per line of the track is not only # (Problem with line " + index + ").");
             }
         }
 
-        // Case 4: Letzte Spalte keine #
+        // Case 4: last column no #
         for (int index = 0; index <= getMaxMapY(); index++) {
             if (!(trackMap.get(new PositionVector(getMaxMapX(), index)) == "#".charAt(0))) {
                 throw new InvalidTrackFormatException("Last character per line of the track does not only consist of #. (Problem with line " + index + ").");
