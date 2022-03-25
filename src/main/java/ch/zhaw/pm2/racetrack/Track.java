@@ -9,7 +9,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import java.util.Arrays;
 
 /**
  * This class represents the racetrack board.
@@ -60,7 +65,6 @@ import java.util.*;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
-
     private Map<PositionVector, Character> trackMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
 
@@ -103,9 +107,9 @@ public class Track implements TrackSpecification {
     }
 
     /**
-     * This method reads the trackfile and return a list.
+     * This method reads the trackFile and return a list.
      *
-     * @param trackFile is the desired track
+     * @param trackFile is the chosen track
      * @return returns every line of the file as a String in a list.
      * @throws IOException when corrupted or some error occurred during reading the data
      */
@@ -116,23 +120,22 @@ public class Track implements TrackSpecification {
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
-
         scan.close();
-
         return trackList;
     }
 
     /**
      * This method creates a hashmap of the Arraylist, which contains the track.
-     *
+     * The hashmap contains the column & line, which will combined in a key.
+     * The character of the SpaceType is the value.
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
-            for (int split = 0; split < lineText.length(); split++) {
-                trackMap.put(new PositionVector(split, line), lineText.charAt(split));
+            for (int column = 0; column < lineText.length(); column++) {
+                trackMap.put(new PositionVector(column, line), lineText.charAt(column));
             }
         }
     }
@@ -151,13 +154,12 @@ public class Track implements TrackSpecification {
     /**
      * This method check, if the racetrack is valid.
      *
-     * @return true if all cases are valid.
      * @throws InvalidTrackFormatException if the track ist not valid.
      */
-    private boolean checkValidTrack() throws InvalidTrackFormatException {
+    private void checkValidTrack() throws InvalidTrackFormatException {
         int localMaxX;
 
-        // Case 0: Alle Zeilen gleich lang
+        // Case 1: Check if all lines have the same length.
         for (int row = 0; row < getMaxMapY(); row++) {
             localMaxX = 0;
             for (int column = 0; column <= getMaxMapX(); column++) {
@@ -170,22 +172,18 @@ public class Track implements TrackSpecification {
         }
         checkBorderOfTrack();
 
-        // Case 5: Too many cars
+        // Case 2: Check if count of Cars is more than allowed.
         if (getCarCount() > Config.MAX_CARS) {
             throw new InvalidTrackFormatException("The track contains " + getCarsOfTrack().size() + " cars, although the maximum number of cars is " + Config.MAX_CARS + ".");
         }
 
-        // Case 6: Finishline is not the same
+        // Case 3: Check if all the Finish-lines are the same.
         for (Map.Entry<PositionVector, Character> entry : trackMap.entrySet()) {
             if (entry.getValue() != getEntryFinishLine().getValue() &&
                 (Arrays.asList(FINISH_DOWN.getValue(), FINISH_LEFT.getValue(), FINISH_UP.getValue(), FINISH_RIGHT.getValue()).contains(entry.getValue()))) {
                 throw new InvalidTrackFormatException("The track contains a contradictory finish line.");
             }
-
         }
-
-
-        return true;
     }
 
     /**
@@ -194,30 +192,30 @@ public class Track implements TrackSpecification {
      * @throws InvalidTrackFormatException is thrown if the border is not correct.
      */
     private void checkBorderOfTrack() throws InvalidTrackFormatException {
-        // Case 1: 1. row no #
+        // Case 1: Check if the first line of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapX(); index++) {
-            if (!(trackMap.get(new PositionVector(index, 0)) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(index, 0)) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("The first line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
-        // Case 2: last row no #
+        // Case 2: Check if the last line of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapX(); index++) {
-            if (!(trackMap.get(new PositionVector(index, getMaxMapY())) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(index, getMaxMapY())) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("Last line of the track does not only consist of # (Problem at the " + index + ". position).");
             }
         }
 
-        // Case 3: 1. column no #
+        // Case 3: Check if the first row of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapY(); index++) {
-            if (!(trackMap.get(new PositionVector(0, index)) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(0, index)) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("First character per line of the track is not only # (Problem with line " + index + ").");
             }
         }
 
-        // Case 4: last column no #
+        // Case 4: Check if the last row of the track does only contain Wall.
         for (int index = 0; index <= getMaxMapY(); index++) {
-            if (!(trackMap.get(new PositionVector(getMaxMapX(), index)) == "#".charAt(0))) {
+            if (trackMap.get(new PositionVector(getMaxMapX(), index)) != "#".charAt(0)) {
                 throw new InvalidTrackFormatException("Last character per line of the track does not only consist of #. (Problem with line " + index + ").");
             }
         }
@@ -229,7 +227,7 @@ public class Track implements TrackSpecification {
     private void removeCarsFromMap() {
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
-                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) {
                     trackMap.put(new PositionVector(indexColumn, indexLine), ' ');
                 }
             }
@@ -245,7 +243,7 @@ public class Track implements TrackSpecification {
         Map<Character, PositionVector> carMap = new HashMap<>();
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
-                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) { //regex s am anfang entfernt
+                if (!(trackMap.get(new PositionVector(indexColumn, indexLine)).toString().matches("[#^>v<\s]"))) {
                     carMap.put(trackMap.get(new PositionVector(indexColumn, indexLine)), new PositionVector(indexColumn, indexLine));
                 }
             }
@@ -392,17 +390,14 @@ public class Track implements TrackSpecification {
                         }
                     }
                 }
-
                 if (!carPrinted) {
                     output.append(trackMap.get(new PositionVector(x, y)));
                 }
-
                 if (x == width) {
                     output.append("\n");
                 }
             }
         }
-
         return output.toString();
     }
 
@@ -410,12 +405,11 @@ public class Track implements TrackSpecification {
      * This method creates a list of cars which are crashed.
      *
      * @param carList is the list of cars which are checked if they are crashed.
-     * @return
+     * @return crash car list
      */
     private List<Car> createCrashCarList(List<Car> carList) {
         List<Car> crashCarList = new ArrayList<>();
 
-        // Puts car in a local list if the car is crashed.
         for (Car car : carList) {
             for (Car otherCar : carList) {
                 if (car != otherCar) {
@@ -425,7 +419,6 @@ public class Track implements TrackSpecification {
                 }
             }
         }
-
         return crashCarList;
     }
 
@@ -469,18 +462,18 @@ public class Track implements TrackSpecification {
     public SpaceType getEntryFinishLine() {
         String trackAsString = trackMap.toString();
         SpaceType spaceType = null;
-        char character;
+        char type;
 
         for (int i = 0; i < trackAsString.length(); i++) {
-            character = trackAsString.charAt(i);
+            type = trackAsString.charAt(i);
 
-            if (character == FINISH_UP.getValue()) {
+            if (type == FINISH_UP.getValue()) {
                 spaceType = FINISH_UP;
-            } else if (character == FINISH_DOWN.getValue()) {
+            } else if (type == FINISH_DOWN.getValue()) {
                 spaceType = FINISH_DOWN;
-            } else if (character == FINISH_LEFT.getValue()) {
+            } else if (type == FINISH_LEFT.getValue()) {
                 spaceType = FINISH_LEFT;
-            } else if (character == FINISH_RIGHT.getValue()) {
+            } else if (type == FINISH_RIGHT.getValue()) {
                 spaceType = FINISH_RIGHT;
             }
 

@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack.userInterface;
+package ch.zhaw.pm2.racetrack.userinterface;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -43,10 +43,20 @@ public class Message {
     }
 
 
+    /**
+     * Create the String whose turn it ist
+     * @param carId the char from the car
+     * @return the String whose turn it is with the char from the car
+     */
     public String whosTurn(char carId) {
         return String.format("\nCar " + "%c" + "'s turn", carId);
     }
 
+    /**
+     * Create the String who has won the game
+     * @param carId the char from the car
+     * @return the String who has won with the char from the winner
+     */
     public String whoIsTheWinner(char carId) {
         return String.format("\nCongratulation Player with the car " + "%c" + " has won!", carId);
     }

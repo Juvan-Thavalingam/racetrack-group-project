@@ -90,7 +90,7 @@ public class Game implements GameSpecification {
                 livingCarList.add(car);
             }
 
-            // The car is still alive?
+            // Check if the car is still alive.
             if (!car.isCrashed()) {
                 livingCarList.add(car);
             }
@@ -140,8 +140,6 @@ public class Game implements GameSpecification {
         currentCar.accelerate(acceleration);
         newPosition = currentCar.nextPosition();
 
-        boolean crossedFinishLine = false;
-
         if (!currentCar.isCrashed()) {
             for (PositionVector position : calculatePath(currentPosition, newPosition)) {
                 if (willCarCrash(getCurrentCarIndex(), position)) {
@@ -179,7 +177,6 @@ public class Game implements GameSpecification {
                 default -> crossedFinishLine = false;
             }
 
-            // Checks that the finish line has been crossed correctly.
             if (crossedFinishLine) {
                 currentCar.addCompletedRound(1);
             } else {
@@ -254,23 +251,18 @@ public class Game implements GameSpecification {
             diagonalStepX = dirX; diagonalStepY = dirY; // diagonal step moves in both directions
             distanceSlowAxis = distY;
             distanceFastAxis = distX;
-
         } else {
             // y axis is the 'fast' direction
             parallelStepX = 0; parallelStepY = dirY; // parallel step only moves in y direction
             diagonalStepX = dirX; diagonalStepY = dirY; // diagonal step moves in both directions
             distanceSlowAxis = distX;
             distanceFastAxis = distY;
-
         }
 
         // initialize path loop
         int x = startPosition.getX();
         int y = startPosition.getY();
         int error = distanceFastAxis/2; // set to half distance to get a good starting value
-
-        // Print starting position (add to the list) // Startpunkt wird nicht mitgegeben, weil wenn jemand in ein anderes Auto gecrashst ist, das "heile Auto" auch beim nächsten Zug crashen würde.
-        //vectorList.add(startPosition);
 
         // path loop:
         // by default step parallel to the fast axis.
@@ -291,11 +283,9 @@ public class Game implements GameSpecification {
                 x += parallelStepX;
                 y += parallelStepY;
             }
-
             // Print position (add to the list)
             vectorList.add(new PositionVector(x, y));
         }
-
         return vectorList;
     }
 
@@ -307,21 +297,13 @@ public class Game implements GameSpecification {
      */
     @Override
     public boolean willCarCrash(int carIndex, PositionVector position) {
+        boolean willCrash = track.getSpaceType(position) == SpaceType.WALL;
 
-        boolean willCrash = false;
-
-        // Checks on a wall
-        if (track.getSpaceType(position) == SpaceType.WALL) {
-            willCrash = true;
-        }
-
-        // Checks for the position of another car
         for (Car car : track.getCarList()) {
             if (car.getPosition().equals(position) && track.getCarList().indexOf(car) != carIndex) {
                 willCrash = true;
             }
         }
-
         return willCrash;
     }
 

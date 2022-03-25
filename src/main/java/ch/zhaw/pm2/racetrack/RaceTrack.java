@@ -9,7 +9,7 @@ package ch.zhaw.pm2.racetrack;
 public class RaceTrack {
 
     /**
-     * This method is the starpoint for the whole project.
+     * This method is the start point for the whole project.
      * @param args
      */
     public static void main(String args[]) {

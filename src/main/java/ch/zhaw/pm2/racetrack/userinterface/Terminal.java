@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack.userInterface;
+package ch.zhaw.pm2.racetrack.userinterface;
 
 import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.Track;
@@ -10,8 +10,10 @@ import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
-import java.awt.*;
-import java.util.ArrayList;
+
+import java.util.List;
+import java.awt.Color;
+
 
 
 /**
@@ -61,6 +63,11 @@ public class Terminal {
         terminalProperties.setPromptColor(OUTPUT_COLOR);
     }
 
+    /**
+     * Prints the track from a String in the terminal. it adds for each char color
+     *
+     * @param track the track to print as String
+     */
     public void printTrack(String track) {
         int alternate = 0;
         for (int i = 0; i < track.length(); i++) {
@@ -94,21 +101,30 @@ public class Terminal {
     }
 
     /**
-     * This method give a normal message for Information!
-     *
-     * @param key ist the meesage, which will be printed.
-     */
-    public void printInformationMessage(String key) {
-        textTerminal.println(message.getInformation(key));
-    }
-
-    /**
      * This method prints the carId whose turn it is.
      *
      * @param carId whose turn it is.
      */
     public void printWhosTurn(char carId) {
         textTerminal.println(message.whosTurn(carId));
+    }
+
+    /**
+     * This method give a normal message for Information!
+     *
+     * @param key ist the message key, which will be printed.
+     */
+    public void printInformationMessage(String key) {
+        textTerminal.println(message.getInformation(key));
+    }
+
+    /**
+     * This method give a normal message for Errors!
+     *
+     * @param key ist the message key, which will be printed.
+     */
+    public void printErrorMessage(String key) {
+        textTerminal.println(message.getError(key));
     }
 
     /**
@@ -120,14 +136,6 @@ public class Terminal {
         textTerminal.println(message.whoIsTheWinner(carId));
     }
 
-    public void printErrorMessage(String key) {
-        textTerminal.println(message.getError(key));
-    }
-
-    public void printMessage(String message) {
-        textTerminal.println(message);
-    }
-
     /**
      * Clears the Terminal from content.
      */
@@ -136,11 +144,11 @@ public class Terminal {
     }
 
     /**
-     * This method set the characters with color.
+     * This method set the characters and background with color.
      *
-     * @param character
-     * @param charColor
-     * @param backgroundColor
+     * @param character       the char
+     * @param charColor       the char color
+     * @param backgroundColor the background color
      */
     private void printColorChar(char character, Color charColor, Color backgroundColor) {
         terminalProperties.setPromptColor(charColor);
@@ -150,11 +158,23 @@ public class Terminal {
         terminalProperties.setPromptBackgroundColor(OUTPUT_BACKGROUND_COLOR);
     }
 
+    /**
+     * his method set the characters with color
+     *
+     * @param character the char
+     * @param charColor the char color
+     */
     private void printColorChar(char character, Color charColor) {
         printColorChar(character, charColor, OUTPUT_BACKGROUND_COLOR);
     }
 
 
+    /**
+     * this method sets the finish line alternate black and white
+     *
+     * @param character the char
+     * @param alternate the current alternate int
+     */
     private void alternateColorFinish(char character, int alternate) {
         if (alternate % 2 == 0) {
             printColorChar(character, Color.BLACK, Color.LIGHT_GRAY);
@@ -169,7 +189,7 @@ public class Terminal {
      * @param trackNames List with all Track Names
      * @return The selected Track
      */
-    public String getTrackName(ArrayList<String> trackNames) {
+    public String getTrackName(List<String> trackNames) {
         return textIO.newStringInputReader().withNumberedPossibleValues(trackNames).read(message.getInstruction("chooseTrack"));
     }
 
