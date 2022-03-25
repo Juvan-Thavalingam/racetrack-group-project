@@ -16,13 +16,16 @@ class GameTest {
     private final String SRC_TEST_TRACK_ONE_CAR = "src/test/resources/TestTrack_1C.txt";
     private final String SRC_TEST_TRACK_TWO_CAR = "src/test/resources/TestTrack_2C.txt";
     private final String SRC_TEST_TRACK_THREE_CAR = "src/test/resources/TestTrack_3C.txt";
-
-    Game game;
+    private Game game1C;
+    private Game game2C;
+    private Game game3C;
 
     @BeforeEach
     void setUp() throws InvalidTrackFormatException, FileNotFoundException {
         try {
-            game = new Game(new Track(new File("./tracks/challenge.txt")));
+            game1C = new Game(new Track(new File(SRC_TEST_TRACK_ONE_CAR)));
+            game2C = new Game(new Track(new File(SRC_TEST_TRACK_TWO_CAR)));
+            game3C = new Game(new Track(new File(SRC_TEST_TRACK_THREE_CAR)));
         } catch (InvalidTrackFormatException | FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -38,9 +41,9 @@ class GameTest {
      */
     @Test
     void willCarCrash() {
-        assertFalse(game.willCarCrash(0, new PositionVector(30, 22)));
-        assertTrue(game.willCarCrash(0, new PositionVector(1, 1)));
-        assertThrows(NullPointerException.class, () -> { game.willCarCrash(0, null); });
+        assertFalse(game2C.willCarCrash(0, new PositionVector(30, 22)));
+        assertTrue(game2C.willCarCrash(0, new PositionVector(1, 1)));
+        assertThrows(NullPointerException.class, () -> { game2C.willCarCrash(0, null); });
     }
 
     /**
@@ -60,7 +63,7 @@ class GameTest {
         theoreticalXPositionList.add(new PositionVector(37, 2));
         theoreticalXPositionList.add(new PositionVector(38, 2));
 
-        assertEquals(theoreticalXPositionList, game.calculatePath(startXPosition, endXPosition));
+        assertEquals(theoreticalXPositionList, game1C.calculatePath(startXPosition, endXPosition));
 
         // Test in Y direction
         PositionVector startYPosition = new PositionVector(35, 1);
@@ -69,7 +72,7 @@ class GameTest {
         List<PositionVector> theoreticalYPositionList = new ArrayList<>();
         theoreticalYPositionList.add(new PositionVector(35, 2));
 
-        assertEquals(theoreticalYPositionList, game.calculatePath(startYPosition, endYPosition));
+        assertEquals(theoreticalYPositionList, game1C.calculatePath(startYPosition, endYPosition));
 
 
     }
@@ -83,11 +86,6 @@ class GameTest {
      */
     @Test
     void switchToNextCar() throws InvalidTrackFormatException, IOException {
-
-        Game game1C = new Game(new Track(new File(SRC_TEST_TRACK_ONE_CAR)));
-        Game game2C = new Game(new Track(new File(SRC_TEST_TRACK_TWO_CAR)));
-        Game game3C = new Game(new Track(new File(SRC_TEST_TRACK_THREE_CAR)));
-
 
         // Test with one car
         game1C.switchToNextActiveCar();
@@ -122,18 +120,18 @@ class GameTest {
     @Test
     void getWinner() throws InvalidTrackFormatException, IOException {
 
+        // Winning by crossing the finish line
+
 
         // Win after a crash
 
         // Two cars
-        Game game2C = new Game(new Track(new File(SRC_TEST_TRACK_TWO_CAR)));
 
         assertEquals(-1, game2C.getWinner());
         game2C.getCarList().get(0).crash();
         assertEquals(1, game2C.getWinner());
 
-        // Two cars
-        Game game3C = new Game(new Track(new File(SRC_TEST_TRACK_THREE_CAR)));
+        // Three cars
 
         assertEquals(-1, game3C.getWinner());
         game3C.getCarList().get(0).crash();
