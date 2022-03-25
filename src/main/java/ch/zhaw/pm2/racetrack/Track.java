@@ -2,8 +2,6 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
-import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
-
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
@@ -62,7 +60,6 @@ public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
-    private TextInterface textInterface;
 
     private Map<PositionVector, Character> trackMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
@@ -78,19 +75,10 @@ public class Track implements TrackSpecification {
         try {
             initMap(trackFile);
         } catch (IOException exception) {
-            textInterface.printMessage(exception.getMessage());
+           throw new InvalidTrackFormatException("IOException");
         }
         createCarsForGame(getCarsOfTrack());
         removeCarsFromMap();
-    }
-
-    /**
-     * This method return a HashMap where the racetrack is initialized.
-     *
-     * @return trackMap
-     */
-    public Map<PositionVector, Character> getTrackMap() {
-        return trackMap;
     }
 
     /**
@@ -105,13 +93,11 @@ public class Track implements TrackSpecification {
             throw new FileNotFoundException();
         }
 
-
-
         try {
             createMap(scanFile(trackFile));
             checkValidTrack();
         } catch (InvalidTrackFormatException exception) {
-            textInterface.printMessage(exception.toString());
+           // textInterface.printMessage(exception.toString());
         }
 
     }
@@ -130,7 +116,6 @@ public class Track implements TrackSpecification {
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
-
         scan.close();
 
         return trackList;
