@@ -61,7 +61,6 @@ import java.util.*;
 public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
-    private Game game;
     private TextInterface textInterface;
 
     private Map<PositionVector, Character> trackMap = new HashMap<>();
@@ -319,7 +318,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarPos(int carIndex) {
-        return game.getCarPosition(carIndex);
+        return carList.get(carIndex).getPosition();
     }
 
     /**
@@ -330,7 +329,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        return game.getCarVelocity(carIndex);
+        return carList.get(carIndex).getCurrentVelocity();
     }
 
     /**

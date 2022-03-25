@@ -19,9 +19,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class GameTest {
 
-    private final String SRC_TEST_TRACK_ONE_CAR = "src/test/resources/TestTrack_1C.txt";
-    private final String SRC_TEST_TRACK_TWO_CAR = "src/test/resources/TestTrack_2C.txt";
-    private final String SRC_TEST_TRACK_THREE_CAR = "src/test/resources/TestTrack_3C.txt";
+    private final static String SRC_TEST_TRACK_ONE_CAR = "src/test/resources/TestTrack_1C.txt";
+    private final static String SRC_TEST_TRACK_TWO_CAR = "src/test/resources/TestTrack_2C.txt";
+    private final static String SRC_TEST_TRACK_THREE_CAR = "src/test/resources/TestTrack_3C.txt";
     private Track track1C;
     private Track track2C;
     private Track track3C;
