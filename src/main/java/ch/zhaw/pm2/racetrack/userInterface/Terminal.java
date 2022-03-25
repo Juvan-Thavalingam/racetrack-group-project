@@ -204,7 +204,6 @@ public class Terminal {
     }
 
     public void closeGame() {
-        clearTerminal();
         textTerminal.printf(message.getInstruction("thanks"));
         textTerminal.read(false);
         textTerminal.dispose();
