@@ -59,15 +59,6 @@ public class TextInterface implements UserInterface {
     }
 
     /**
-     * This method prints a message.
-     *
-     * @param message defines the message.
-     */ //TODO this method is not used
-    public void printMessage(String message) {
-        terminal.printMessage(message);
-    }
-
-    /**
      * This method prints who's turn it is.
      *
      * @param carId is the char of the car.
@@ -131,7 +122,7 @@ public class TextInterface implements UserInterface {
      * @param fileType defines which kind of file can be selected.
      * @return the selcted file.
      */
-    @Override //TODO: Better names for clean code.
+    @Override
     public File selectFile(FileType fileType) throws FileNotFoundException {
 
         ArrayList<String> fileNameList = new ArrayList<>();
@@ -164,7 +155,7 @@ public class TextInterface implements UserInterface {
      *
      * @param file is the source path of the desired file.
      * @return the filename without extension.
-     */ // TODO @Philipp han ich die Methode richtig verstande?
+     */
     private String getFileNameWithoutExtension(File file) {
         String fileName = "";
 

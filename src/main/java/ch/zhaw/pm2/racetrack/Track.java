@@ -242,7 +242,6 @@ public class Track implements TrackSpecification {
      * @return carMap, where only cars were added.
      */
     public Map<Character, PositionVector> getCarsOfTrack() {
-        //TODO: Fertig machen.
         Map<Character, PositionVector> carMap = new HashMap<>();
         for (int indexLine = 0; indexLine < getMaxMapY(); indexLine++) {
             for (int indexColumn = 0; indexColumn < getMaxMapX(); indexColumn++) {
