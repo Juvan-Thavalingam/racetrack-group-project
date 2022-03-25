@@ -13,23 +13,37 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+/**
+ * This class handles the game process..
+ *
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
+ */
 public class GameController {
     private TextInterface textInterface;
     private Track track;
     private Game game;
     private boolean correctSetup;
 
+    /**
+     * This constructor creates a GameController object, which creates a new TextInterface.
+     */
     public GameController() {
         textInterface = new TextInterface();
     }
 
+    /**
+     * This method calls up the methods of the individual phases of the game.
+     */
     public void run() {
         setup();
         mainGame();
     }
 
-    //COMAND TEST
 
+    /**
+     * This method starts the main phase.
+     */
     private void mainGame() {
         if (correctSetup) {
             gamePlay();
@@ -38,6 +52,9 @@ public class GameController {
         }
     }
 
+    /**
+     * This method handles the setup phase.
+     */
     private void setup() {
         textInterface = new TextInterface();
         textInterface.printMessage(INFORMATION, "welcome");
@@ -46,6 +63,9 @@ public class GameController {
         initStrategy();
     }
 
+    /**
+     * This method handles the main phase.
+     */
     private void gamePlay() {
         do {
             Car activeCar = track.getCarList().get(game.getCurrentCarIndex());
@@ -60,6 +80,9 @@ public class GameController {
         askPlayerForNewGame();
     }
 
+    /**
+     * This method asks if the player want to start a new game.
+     */
     private void askPlayerForNewGame() {
         if (textInterface.askNewGame()) {
             textInterface.clearTerminal();
@@ -67,6 +90,9 @@ public class GameController {
         }
     }
 
+    /**
+     * This method assigns the move strategy to the player.
+     */
     private void initStrategy() {
         int countDoNotMoveCars = 0;
 
@@ -110,6 +136,9 @@ public class GameController {
         return true;
     }
 
+    /**
+     * This method selects the track for the game.
+     */
     private void initTrack() {
         File trackFile = textInterface.selectFile(TRACK_FILE);
 
