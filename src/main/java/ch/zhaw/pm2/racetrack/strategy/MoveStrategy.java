@@ -5,7 +5,7 @@ import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
 /**
  * This interface handles the MoveStrategies.
  *
- * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @author Labinot Ismaili
  * @version 1.0
  */
 public interface MoveStrategy {

@@ -4,7 +4,10 @@ import ch.zhaw.pm2.racetrack.PositionVector.Direction;
 import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 /**
- * Let the user decide the next move.
+ * this class let the user decide the next move.
+ *
+ * @author Labinot Ismaili, Philipp Schiess
+ * @version 1.0
  */
 public class UserMoveStrategy implements MoveStrategy {
 

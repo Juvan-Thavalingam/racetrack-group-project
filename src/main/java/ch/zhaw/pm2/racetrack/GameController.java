@@ -19,6 +19,12 @@ public class GameController {
     private Game game;
     private boolean correctSetup;
 
+    /**
+     * This class handles the gameflow and setup.
+     *
+     * @author Labinot Ismaili, Philipp Schiess
+     * @version 1.0
+     */
     public GameController() {
         textInterface = new TextInterface();
     }
@@ -93,7 +99,6 @@ public class GameController {
         correctSetup = checkDoNotMoveCars(countDoNotMoveCars);
     }
 
-    //TODO: return false wenn es so ist? clean code?
 
     /**
      * returns false if all cars have the DO_NOT_MOVE strategy selected
