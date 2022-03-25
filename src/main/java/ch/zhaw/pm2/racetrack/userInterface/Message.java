@@ -38,7 +38,6 @@ public class Message {
      */
     private void initInformation() {
         informationList.put("welcome", "\nWelcome to RaceTrack.");
-        informationList.put("thanks", "\nThank you for playing our RaceTrack game. To end press enter.");
         informationList.put("onlyDoNotCars", "\nOnly cars with the do not move strategy are still active on the track.");
     }
 
