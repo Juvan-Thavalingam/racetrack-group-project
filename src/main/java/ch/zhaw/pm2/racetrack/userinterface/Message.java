@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack.userInterface;
+package ch.zhaw.pm2.racetrack.userinterface;
 
 import java.util.HashMap;
 import java.util.Map;
