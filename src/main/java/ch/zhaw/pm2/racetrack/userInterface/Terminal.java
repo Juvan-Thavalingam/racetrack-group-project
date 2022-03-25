@@ -21,7 +21,6 @@ import java.util.Random;
  *
  * @author Philipp
  */
-
 public class Terminal {
     private final org.beryx.textio.TextIO textIO;
     private final TextTerminal<?> textTerminal;

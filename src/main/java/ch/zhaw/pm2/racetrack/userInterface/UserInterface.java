@@ -6,6 +6,7 @@ import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import java.io.File;
 
 public interface UserInterface {
+
     boolean askNewGame();
 
     void closeGame();
