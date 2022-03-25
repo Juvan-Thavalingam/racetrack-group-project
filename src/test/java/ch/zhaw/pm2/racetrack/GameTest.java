@@ -122,7 +122,9 @@ class GameTest {
     }
 
     /**
-     *
+     * This test tests if the correct car won.
+     *  - Win after crossing the finish line.
+     *  - Win for beeing the last one on track.
      */
     @Test
     void getWinner() throws InvalidTrackFormatException, IOException {
