@@ -3,7 +3,6 @@ package ch.zhaw.pm2.racetrack;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.GameSpecification;
 
-import javax.swing.text.Position;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,13 +35,9 @@ public class Game implements GameSpecification {
      */
     public Game (Track track) {
         this.track = track;
-        initCarList();
+        //initCarList();
         entryFinishLine = track.getEntryFinishLine();
         currentCar = carList.get(0);
-    }
-
-    public String trackToString() {
-        return track.toString();
     }
 
     private void initCarList() {

@@ -292,7 +292,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarPos(int carIndex) {
-        return game.getCarPosition(carIndex);
+        return carList.get(carIndex).getPosition();
     }
 
     /**
@@ -303,7 +303,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        return game.getCarVelocity(carIndex);
+        return carList.get(carIndex).getCurrentVelocity();
     }
 
     /**
