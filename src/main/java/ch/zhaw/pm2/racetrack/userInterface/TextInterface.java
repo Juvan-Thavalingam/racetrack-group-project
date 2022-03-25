@@ -126,22 +126,23 @@ public class TextInterface implements UserInterface {
     @Override //TODO: Better names for clean code.
     public File selectFile(FileType fileType) {
 
-        ArrayList<String> FileNameList = new ArrayList<>();
+        ArrayList<String> fileNameList = new ArrayList<>();
 
-        File[] FileList = getFileList(fileType);
+        File[] fileList;
+        fileList = getFileList(fileType);
 
-        for (File track : FileList) {
-            FileNameList.add(getFileNameWithoutExtension(track));
+        for (File track : fileList) {
+            fileNameList.add(getFileNameWithoutExtension(track));
         }
 
-        String trackName = terminal.getTrackName(FileNameList);
+        String trackName = terminal.getTrackName(fileNameList);
 
-        for (int i = 0; i < FileNameList.size(); i++) {
-            if (trackName.equals(getFileNameWithoutExtension(FileList[i]))) {
-                return FileList[i];
+        for (int i = 0; i < fileNameList.size(); i++) {
+            if (trackName.equals(getFileNameWithoutExtension(fileList[i]))) {
+                return fileList[i];
             }
         }
-        return FileList[EMPTY];
+        return fileList[EMPTY];
     }
 
     /**
@@ -152,15 +153,10 @@ public class TextInterface implements UserInterface {
     private String getFileNameWithoutExtension(File file) {
         String fileName = "";
 
-        try {
             if (file != null && file.exists()) {
                 String name = file.getName();
                 fileName = name.replaceFirst("[.][^.]+$", "");
             }
-        } catch (Exception exception) {
-            exception.printStackTrace();
-            fileName = "";
-        }
         return fileName;
     }
 
@@ -170,16 +166,16 @@ public class TextInterface implements UserInterface {
      * @return the file list.
      */
     private File[] getFileList(FileType fileType) {
-        File[] FileList = switch (fileType) {
+        File[] fileList = switch (fileType) {
             case TRACK_FILE -> new File("./tracks").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
             case MOVE_FILE -> new File("./moves").listFiles(pathname -> pathname.getName().toLowerCase().endsWith(".txt"));
         };
 
         try {
-            return FileList;
+            return fileList;
         } catch (NullPointerException exception) {
             printMessage(ERROR, "noFolder");
         }
-        return FileList;
+        return fileList;
     }
 }

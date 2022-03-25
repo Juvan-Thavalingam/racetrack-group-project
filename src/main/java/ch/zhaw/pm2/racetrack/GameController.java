@@ -28,8 +28,6 @@ public class GameController {
         mainGame();
     }
 
-    //COMAND TEST
-
     private void mainGame() {
         if (correctSetup) {
             gamePlay();
@@ -79,7 +77,7 @@ public class GameController {
                 case MOVE_LIST -> {
                     try {
                         track.getCarList().get(i).setMoveStrategy(new MoveListStrategy(textInterface.selectFile(MOVE_FILE)));
-                    } catch (Exception e) {
+                    } catch (FileNotFoundException exception) {
                         textInterface.printMessage(ERROR, "noMoveFileFound");
                     }
                 }
@@ -120,9 +118,6 @@ public class GameController {
             correctSetup = false;
         } catch (InvalidTrackFormatException exception) {
             textInterface.printMessage(ERROR, "invalidTrack");
-            correctSetup = false;
-        } catch (IOException e) {
-            e.printStackTrace();
             correctSetup = false;
         }
     }

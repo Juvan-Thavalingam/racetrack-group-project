@@ -2,7 +2,6 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
-import ch.zhaw.pm2.racetrack.userInterface.TextInterface;
 
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
@@ -62,7 +61,6 @@ public class Track implements TrackSpecification {
 
     public static final char CRASH_INDICATOR = 'X';
     private Game game;
-    private TextInterface textInterface;
 
     private Map<PositionVector, Character> trackMap = new HashMap<>();
     private List<Car> carList = new ArrayList<>();
@@ -74,8 +72,12 @@ public class Track implements TrackSpecification {
      * @throws FileNotFoundException       if the given track file could not be found
      * @throws InvalidTrackFormatException if the track file contains invalid data (no tracklines, ...)
      */
-    public Track(File trackFile) throws IOException, InvalidTrackFormatException {
-        initMap(trackFile);
+    public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+        try {
+            initMap(trackFile);
+        } catch (IOException exception) {
+            throw new InvalidTrackFormatException("IOException");
+        }
         createCarsForGame(getCarsOfTrack());
         removeCarsFromMap();
     }
@@ -84,22 +86,15 @@ public class Track implements TrackSpecification {
      * This method initialize the racetrack in a hashmap.
      *
      * @param trackFile is the desired track.
-     * @throws IOException
-     * @throws InvalidTrackFormatException if the track is invalid.
+     * @throws IOException when corrupted or some error occurred during reading the data
+     * @throws InvalidTrackFormatException when the track is not Valid for the game
      */
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
-
         createMap(scanFile(trackFile));
-
-        try {
-            checkValidTrack();
-        } catch (InvalidTrackFormatException exception) {
-            //textInterface.printMessage(exception.toString()); TODO Catch anderer Ort, ask Michi wo catchen
-        }
-
+        checkValidTrack();
     }
 
     /**
@@ -107,7 +102,7 @@ public class Track implements TrackSpecification {
      *
      * @param trackFile is the desired track
      * @return returns every line of the file as a String in a list.
-     * @throws IOException
+     * @throws IOException when corrupted or some error occurred during reading the data
      */
     private List<String> scanFile(File trackFile) throws IOException {
         List<String> trackList = new ArrayList<>();
@@ -116,7 +111,6 @@ public class Track implements TrackSpecification {
         while (scan.hasNextLine()) {
             trackList.add(scan.nextLine());
         }
-
         scan.close();
 
         return trackList;
@@ -128,7 +122,6 @@ public class Track implements TrackSpecification {
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
-//        List<String> trackWithoutCars = removeCars();
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
@@ -141,7 +134,7 @@ public class Track implements TrackSpecification {
     /**
      * This method creates the cars and put them in the carList.
      *
-     * @param carInfos is a map with the informations for the creation of the cars.
+     * @param carInfos is a map with the information for the creation of the cars.
      */
     private void createCarsForGame(Map<Character, PositionVector> carInfos) {
         for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
@@ -301,7 +294,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarPos(int carIndex) {
-        return game.getCarPosition(carIndex);
+        return carList.get(carIndex).getPosition();
     }
 
     /**
@@ -312,7 +305,7 @@ public class Track implements TrackSpecification {
      */
     @Override
     public PositionVector getCarVelocity(int carIndex) {
-        return game.getCarVelocity(carIndex);
+        return carList.get(carIndex).getCurrentVelocity();
     }
 
     /**
