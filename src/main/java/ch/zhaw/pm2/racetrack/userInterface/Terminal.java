@@ -10,9 +10,8 @@ import org.beryx.textio.TerminalProperties;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
 
-import java.awt.*;
+import java.awt.Color;
 import java.util.ArrayList;
-
 
 /**
  * This class is for all the input of the race game. It uses TextIO to read the input
