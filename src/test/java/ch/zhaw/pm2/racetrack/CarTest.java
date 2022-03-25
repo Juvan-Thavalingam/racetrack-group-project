@@ -11,19 +11,25 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * This class Tests the class car.
+ * This class tests the Car class.
  *
- * @author Labinot Ismaili
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
  * @version 1.0
  */
 public class CarTest {
     private Car newCar;
 
+    /**
+     * This method defines the setting for the tests.
+     */
     @BeforeEach
     void setup() {
         newCar = new Car('a', new PositionVector(5, 3));
     }
 
+    /**
+     * This test calculates the next position and checks it.
+     */
     @Test
     void nextPosition() {
         PositionVector startingPosition = new PositionVector(newCar.getPosition());
@@ -41,6 +47,9 @@ public class CarTest {
         assertEquals(startingPosition, endingPosition);
     }
 
+    /**
+     * This test tests if the acceleration is okay.
+     */
     @Test
     void accelerate() {
         PositionVector startingVelocity = new PositionVector(newCar.getCurrentVelocity());
@@ -58,6 +67,9 @@ public class CarTest {
         assertEquals(expectedVelocity, endingVelocity);
     }
 
+    /**
+     * This method tests if the car can move.
+     */
     @Test
     void testIfCarMove() {
         PositionVector endPosition = new PositionVector(4, 4);
@@ -68,6 +80,9 @@ public class CarTest {
         assertEquals(endPosition, actualEndposition);
     }
 
+    /**
+     * This test tests if the new setted position is now the current position.
+     */
     @Test
     void testSetPosition() {
         PositionVector newPosition = new PositionVector(3, 4);
@@ -75,6 +90,9 @@ public class CarTest {
         Assertions.assertEquals(newPosition, newCar.getPosition());
     }
 
+    /**
+     * This test tests if the car crashed correct.
+     */
     @Test
     void testCrash() {
         assertFalse(newCar.isCrashed());
@@ -82,6 +100,9 @@ public class CarTest {
         Assertions.assertTrue(newCar.isCrashed());
     }
 
+    /**
+     * This test tests if the car can move after a crash.
+     */
     @Test
     void testCarDontMoveAfterCrash() {
         new PositionVector(0, 0);
@@ -93,6 +114,9 @@ public class CarTest {
         assertFalse(isNewPosition);
     }
 
+    /**
+     * This test test if the velocity is correct.
+     */
     @Test
     void carVelocityTest() {
         new PositionVector(4, 4);
@@ -102,6 +126,9 @@ public class CarTest {
         assertEquals(expectedVelocity, resultVelocity);
     }
 
+    /**
+     * This test tests if the car has the right velocity after the change.
+     */
     @Test
     void carChangeVelocityTest() {
         new PositionVector(4, 4);
