@@ -4,6 +4,7 @@ import ch.zhaw.pm2.racetrack.PositionVector.*;
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 
 /**
  * This interface defines the interface for the UserInterface.
@@ -27,5 +28,5 @@ public interface UserInterface {
 
     Direction selectDirection();
 
-    File selectFile(FileType fileType);
+    File selectFile(FileType fileType) throws FileNotFoundException;
 }
