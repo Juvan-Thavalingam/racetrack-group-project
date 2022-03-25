@@ -19,7 +19,8 @@ import java.util.Random;
  * This class is for all the input of the race game. It uses TextIO to read the input
  * from the console.
  *
- * @author Philipp
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
  */
 public class Terminal {
     private final org.beryx.textio.TextIO textIO;

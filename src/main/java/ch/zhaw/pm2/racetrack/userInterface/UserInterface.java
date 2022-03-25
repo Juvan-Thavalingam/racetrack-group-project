@@ -5,6 +5,12 @@ import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 
 import java.io.File;
 
+/**
+ * This interface defines the interface for the UserInterface.
+ *
+ * @author Labinot Ismaili, Philipp Schiess, Juvan Thavalingam, Philemon Wildberger
+ * @version 1.0
+ */
 public interface UserInterface {
 
     boolean askNewGame();
