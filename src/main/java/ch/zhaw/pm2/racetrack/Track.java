@@ -2,6 +2,7 @@ package ch.zhaw.pm2.racetrack;
 
 import ch.zhaw.pm2.racetrack.given.ConfigSpecification.*;
 import ch.zhaw.pm2.racetrack.given.TrackSpecification;
+
 import static ch.zhaw.pm2.racetrack.given.ConfigSpecification.SpaceType.*;
 
 import java.io.File;
@@ -75,7 +76,7 @@ public class Track implements TrackSpecification {
         try {
             initMap(trackFile);
         } catch (IOException exception) {
-           throw new InvalidTrackFormatException("IOException");
+            throw new InvalidTrackFormatException("IOException");
         }
         createCarsForGame(getCarsOfTrack());
         removeCarsFromMap();
@@ -85,21 +86,15 @@ public class Track implements TrackSpecification {
      * This method initialize the racetrack in a hashmap.
      *
      * @param trackFile is the desired track.
-     * @throws IOException
-     * @throws InvalidTrackFormatException if the track is invalid.
+     * @throws IOException when corrupted or some error occurred during reading the data
+     * @throws InvalidTrackFormatException when the track is not Valid for the game
      */
-    private void initMap(File trackFile) throws IOException {
+    private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
         if (!trackFile.exists()) {
             throw new FileNotFoundException();
         }
-
-        try {
-            createMap(scanFile(trackFile));
-            checkValidTrack();
-        } catch (InvalidTrackFormatException exception) {
-           // textInterface.printMessage(exception.toString());
-        }
-
+        createMap(scanFile(trackFile));
+        checkValidTrack();
     }
 
     /**
@@ -107,7 +102,7 @@ public class Track implements TrackSpecification {
      *
      * @param trackFile is the desired track
      * @return returns every line of the file as a String in a list.
-     * @throws IOException
+     * @throws IOException when corrupted or some error occurred during reading the data
      */
     private List<String> scanFile(File trackFile) throws IOException {
         List<String> trackList = new ArrayList<>();
@@ -127,7 +122,6 @@ public class Track implements TrackSpecification {
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
-//        List<String> trackWithoutCars = removeCars();
         String lineText;
         for (int line = 0; line < trackList.size(); line++) {
             lineText = trackList.get(line);
@@ -140,7 +134,7 @@ public class Track implements TrackSpecification {
     /**
      * This method creates the cars and put them in the carList.
      *
-     * @param carInfos is a map with the informations for the creation of the cars.
+     * @param carInfos is a map with the information for the creation of the cars.
      */
     private void createCarsForGame(Map<Character, PositionVector> carInfos) {
         for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
