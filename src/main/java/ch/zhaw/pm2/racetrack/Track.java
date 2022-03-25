@@ -107,7 +107,7 @@ public class Track implements TrackSpecification {
     }
 
     /**
-     * This method reads the trackfile and return a list.
+     * This method reads the trackFile and return a list.
      *
      * @param trackFile is the chosen track
      * @return returns every line of the file as a String in a list.
@@ -128,7 +128,6 @@ public class Track implements TrackSpecification {
      * This method creates a hashmap of the Arraylist, which contains the track.
      * The hashmap contains the column & line, which will combined in a key.
      * The character of the SpaceType is the value.
-     *
      * @param trackList contains the trackFile
      */
     private void createMap(List<String> trackList) {
@@ -144,7 +143,7 @@ public class Track implements TrackSpecification {
     /**
      * This method creates the cars and put them in the carList.
      *
-     * @param carInfos is a map with the information for creation of the cars.
+     * @param carInfos is a map with the informations for the creation of the cars.
      */
     private void createCarsForGame(Map<Character, PositionVector> carInfos) {
         for (Map.Entry<Character, PositionVector> entry : carInfos.entrySet()) {
