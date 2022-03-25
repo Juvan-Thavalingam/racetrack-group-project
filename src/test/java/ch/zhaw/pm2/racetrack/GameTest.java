@@ -35,8 +35,6 @@ class GameTest {
             game3C = new Game(track3C);
         } catch (InvalidTrackFormatException | FileNotFoundException e) {
             e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
         }
 
     }
@@ -69,6 +67,7 @@ class GameTest {
         theoreticalXPositionList.add(new PositionVector(36, 2));
         theoreticalXPositionList.add(new PositionVector(37, 2));
         theoreticalXPositionList.add(new PositionVector(38, 2));
+        theoreticalXPositionList.add(new PositionVector(39, 2));
 
         assertEquals(theoreticalXPositionList, game1C.calculatePath(startXPosition, endXPosition));
 
@@ -78,6 +77,7 @@ class GameTest {
 
         List<PositionVector> theoreticalYPositionList = new ArrayList<>();
         theoreticalYPositionList.add(new PositionVector(35, 2));
+        theoreticalYPositionList.add(new PositionVector(35, 3));
 
         assertEquals(theoreticalYPositionList, game1C.calculatePath(startYPosition, endYPosition));
 
@@ -130,7 +130,8 @@ class GameTest {
     void getWinner() throws InvalidTrackFormatException, IOException {
 
         // Winning by crossing the finish line
-
+        track1C.getCar(0).setVelocity(new PositionVector(4, 0));
+        assertEquals(0, game1C.getWinner());
 
         // Win after a crash
 
@@ -149,4 +150,7 @@ class GameTest {
         assertEquals(2, game3C.getWinner());
 
     }
+
+    /*@Test
+    void*/
 }
