@@ -77,15 +77,13 @@ public class Track implements TrackSpecification {
         } catch (IOException exception) {
             throw new InvalidTrackFormatException("IOException");
         }
-        createCarsForGame(getCarsOfTrack());
-        removeCarsFromMap();
     }
 
     /**
      * This method initialize the racetrack in a hashmap.
      *
      * @param trackFile is the desired track.
-     * @throws IOException when corrupted or some error occurred during reading the data
+     * @throws IOException                 when corrupted or some error occurred during reading the data
      * @throws InvalidTrackFormatException when the track is not Valid for the game
      */
     private void initMap(File trackFile) throws IOException, InvalidTrackFormatException {
@@ -94,7 +92,14 @@ public class Track implements TrackSpecification {
         }
 
         createMap(scanFile(trackFile));
-        checkValidTrack();
+        createCarsForGame(getCarsOfTrack());
+        removeCarsFromMap();
+
+        try {
+            checkValidTrack();
+        } catch (NullPointerException exception) {
+            throw new InvalidTrackFormatException("NullPointerException");
+        }
     }
 
     /**
@@ -163,7 +168,6 @@ public class Track implements TrackSpecification {
                 throw new InvalidTrackFormatException("At least one line does not correspond to the remaining lines.");
             }
         }
-
         checkBorderOfTrack();
 
         // Case 5: Too many cars
@@ -186,6 +190,7 @@ public class Track implements TrackSpecification {
 
     /**
      * This method checks the border of the track.
+     *
      * @throws InvalidTrackFormatException is thrown if the border is not correct.
      */
     private void checkBorderOfTrack() throws InvalidTrackFormatException {
@@ -270,9 +275,10 @@ public class Track implements TrackSpecification {
 
     /**
      * Return a list with cars.
+     *
      * @return all cars.
      */
-    public List<Car> getCarList(){
+    public List<Car> getCarList() {
         return carList;
     }
 
@@ -364,7 +370,7 @@ public class Track implements TrackSpecification {
     @Override
     public String toString() {
         StringBuilder output = new StringBuilder();
-        boolean carPrinted = false;
+        boolean carPrinted;
 
         int width = getMaxMapX();
         int high = getMaxMapY();
@@ -378,7 +384,7 @@ public class Track implements TrackSpecification {
                     if (!createCrashCarList(carList).contains(car)) {
                         if (car.getPosition().getX() == x && car.getPosition().getY() == y) {
                             if (car.isCrashed()) {
-                                    output.append(CRASH_INDICATOR);
+                                output.append(CRASH_INDICATOR);
                             } else {
                                 output.append(car.getCarID());
                             }
@@ -403,6 +409,7 @@ public class Track implements TrackSpecification {
 
     /**
      * This method creates a list of cars which are crashed.
+     *
      * @param carList is the list of cars which are checked if they are crashed.
      * @return
      */
@@ -413,10 +420,8 @@ public class Track implements TrackSpecification {
         for (Car car : carList) {
             for (Car otherCar : carList) {
                 if (car != otherCar) {
-                    if (car.getPosition().equals(otherCar.getPosition())) {
-                        if (car.isCrashed()) {
-                            crashCarList.add(car);
-                        }
+                    if (car.getPosition().equals(otherCar.getPosition()) && car.isCrashed()) {
+                        crashCarList.add(car);
                     }
                 }
             }
